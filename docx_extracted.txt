@@ -1,0 +1,343 @@
+INSPIR SÉNÉGAL
+Réseau International pour les Droits de la Protection Sociale — Section Sénégal
+CAHIER DES CHARGES
+Plateforme Web Institutionnelle & Collaborative
+Site vitrine, blog multi-acteurs, médiathèque et espace institutionnel du Président
+Client
+INSPIR Sénégal
+Type de document
+Cahier des charges fonctionnel et technique
+Version
+1.0
+Date
+08 juillet 2026
+Rédigé par
+Sen-E-Carte
+Diffusion
+Confidentiel — usage interne INSPIR Sénégal
+Table des matières
+Table des matières
+1
+1. Présentation du projet
+1
+1.1 Contexte
+1
+1.2 Présentation d'INSPIR Sénégal
+1
+1.3 Objectifs du projet
+1
+1.4 Enjeux et valeur ajoutée
+1
+2. Périmètre du projet
+1
+2.1 Publics cibles
+1
+2.2 Portée fonctionnelle globale
+1
+3. Architecture de l'information — Arborescence du site
+1
+4. Spécifications fonctionnelles détaillées
+1
+4.1 Module Site vitrine institutionnel
+1
+4.2 Module « Le Mot du Président »
+1
+4.3 Module Blog & Tribunes collaboratives multi-acteurs
+1
+4.4 Module Médiathèque (images et vidéos)
+1
+4.5 Module Actualités, activités et agenda
+1
+4.6 Module Membres, partenaires et réseau international
+1
+4.7 Newsletter et mobilisation
+1
+4.8 Multilinguisme
+1
+4.9 Fonctionnalités modernes et intelligentes à forte valeur ajoutée
+1
+4.10 Back-office et gestion des rôles
+1
+4.11 Sécurité, confidentialité et conformité
+1
+4.12 Application mobile progressive (PWA)
+1
+4.13 Module de pétitions et mobilisation citoyenne
+1
+4.14 Carte interactive des membres et actions territoriales
+1
+4.15 Espace « Agir avec nous »
+1
+4.16 Transparence, redevabilité et confiance
+1
+5. Gestion des rôles et des permissions
+1
+6. Charte graphique et expérience utilisateur
+1
+7. Architecture technique recommandée
+1
+7.1 Approche technologique
+1
+7.2 Performance et disponibilité
+1
+7.3 Référencement (SEO) et visibilité
+1
+8. Livrables attendus
+1
+9. Planning prévisionnel
+1
+10. Maintenance et évolutions futures
+1
+11. Validation du cahier des charges
+1
+1. Présentation du projet
+1.1 Contexte
+INSPIR (International Network for Social Protection Rights) est un réseau international créé en 2008 qui défend la protection sociale universelle comme un droit humain. Il fédère aujourd'hui 178 organisations membres réparties au sein de 17 réseaux nationaux et 4 réseaux continentaux, en Afrique, en Asie, en Amérique latine/Caraïbes et en Europe.
+INSPIR Sénégal est le réseau national multi-acteurs porté par ce mouvement au Sénégal. Il rassemble organisations de la société civile, syndicats et acteurs concernés autour du plaidoyer pour l'amélioration des politiques et programmes de protection sociale. Le réseau a notamment initié des tables rondes avec la Délégation générale de la Protection sociale et de la Solidarité nationale (DGPSN), les syndicats et la société civile, portant sur la révision du cadre légal de la protection sociale et l'extension de la couverture aux travailleurs de l'économie informelle.
+Malgré la richesse de ses actions de plaidoyer, INSPIR Sénégal ne dispose pas aujourd'hui d'un outil numérique propre lui permettant de valoriser ses activités, de donner la parole à ses différents acteurs et de porter la vision de sa présidence auprès du grand public, des institutions et des partenaires techniques et financiers.
+1.2 Présentation d'INSPIR Sénégal
+Le réseau agit selon une approche fondée sur les droits, ancrée dans les réglementations nationales, régionales et internationales, et combine des mesures de prévention, de protection et de promotion pour améliorer l'accès aux prestations sociales. Il encourage la participation effective de multiples parties prenantes — État, société civile, secteur privé — pour transformer durablement les politiques publiques, et défend une approche fondée sur le cycle de vie, de la naissance à la mort.
+Il porte une attention particulière aux groupes suivants :
+Travailleurs et travailleuses de l'économie informelle
+Femmes
+Personnes âgées
+Jeunes
+Personnes migrantes
+Travailleurs domestiques
+Secteurs de l'industrie textile et minière
+1.3 Objectifs du projet
+Le présent cahier des charges définit les spécifications d'une plateforme web moderne destinée à :
+Faire la promotion des activités d'INSPIR Sénégal (tables rondes, plaidoyers, campagnes, partenariats institutionnels) ;
+Offrir un espace de blog et de tribunes collaboratives où les différents acteurs habilités du réseau (membres, syndicats, société civile, partenaires) peuvent publier des points de vue, articles, témoignages, images et vidéos ;
+Valoriser la présidence du réseau à travers un espace dédié : mot du Président, photo officielle, vision et objectifs en matière de protection sociale ;
+Renforcer la visibilité et la crédibilité institutionnelle d'INSPIR Sénégal auprès du grand public, des pouvoirs publics, des médias et des partenaires techniques et financiers ;
+Doter le réseau d'outils numériques modernes et intelligents apportant une réelle valeur ajoutée par rapport à un simple site vitrine statique.
+1.4 Enjeux et valeur ajoutée
+Au-delà d'un site institutionnel classique, la plateforme doit devenir un véritable espace vivant de plaidoyer numérique et de mobilisation citoyenne autour de la protection sociale, capable de :
+Centraliser et pérenniser la mémoire institutionnelle du réseau (actions, publications, prises de position) ;
+Faciliter la collecte et la publication de contenus par des contributeurs multiples, sans dépendre d'un seul administrateur technique ;
+Amplifier l'impact du plaidoyer grâce à des outils de diffusion et d'analyse modernes (recommandation de contenu, statistiques d'audience, partage social automatisé) ;
+Renforcer l'inclusion numérique (accessibilité, multilinguisme) en cohérence avec les valeurs du réseau.
+2. Périmètre du projet
+2.1 Publics cibles
+Grand public sénégalais, en particulier les groupes cibles du réseau (travailleurs informels, femmes, jeunes, personnes âgées, migrants) ;
+Organisations membres du réseau (syndicats, ONG, associations de la société civile) ;
+Institutions partenaires : DGPSN, ministères en charge du Travail et de la Protection sociale, IPRES, CSS, SEN-CSU ;
+Partenaires techniques et financiers, réseau international INSP!R et réseaux frères d'Afrique de l'Ouest (Bénin, Burkina Faso, Mali, Togo, Guinée) ;
+Journalistes et médias ;
+Chercheurs, étudiants et professionnels du secteur de la protection sociale.
+2.2 Portée fonctionnelle globale
+La plateforme comprend trois grands ensembles fonctionnels complémentaires :
+Un site vitrine institutionnel présentant le réseau, sa mission, sa gouvernance et ses actions ;
+Un blog et espace de tribunes collaboratives multi-acteurs, avec gestion fine des droits de publication ;
+Un espace institutionnel dédié à la Présidence (mot du Président, vision, objectifs, photo, messages vidéo).
+L'ensemble est piloté depuis un back-office (espace d'administration) unique, avec des rôles et permissions différenciés selon les profils d'utilisateurs.
+3. Architecture de l'information — Arborescence du site
+Accueil — actualités à la une, chiffres clés du réseau, derniers articles du blog, mot d'accueil du Président
+Qui sommes-nous — historique, mission, valeurs, gouvernance, organigramme
+Le Mot du Président — page dédiée (photo, biographie, vision, objectifs, messages vidéo)
+Nos activités — actualités, tables rondes, plaidoyers, campagnes, agenda des événements
+Blog & Tribunes — contributions des différents acteurs du réseau, classées par catégories
+Nos groupes cibles — pages thématiques (travail informel, femmes, jeunes, personnes âgées, migrants, etc.)
+Nos membres & partenaires — annuaire des organisations membres et partenaires institutionnels
+Médiathèque — galeries photos et vidéos des événements et activités
+Ressources & Documents — publications, rapports, notes de plaidoyer téléchargeables
+Carte interactive — localisation géographique des membres, partenaires et projets sur le territoire sénégalais
+Observatoire de la protection sociale — indicateurs clés et données ouvertes du secteur
+Pétitions & Campagnes — mobilisation citoyenne et plaidoyer en ligne
+Agir avec nous — dons en ligne, bénévolat, candidatures, ambassadeurs digitaux
+Transparence & Redevabilité — rapports financiers, FAQ, sécurité et lutte anti-escroquerie
+Application mobile (PWA) — accès installable, notifications et mode hors-ligne
+Newsletter — inscription et archives des lettres d'information
+Contact — formulaire, coordonnées, réseaux sociaux
+Espace membres (accès réservé) — back-office de contribution au blog
+4. Spécifications fonctionnelles détaillées
+4.1 Module Site vitrine institutionnel
+Page d'accueil dynamique mettant en avant l'actualité, les chiffres clés (nombre de membres, d'organisations partenaires, d'événements réalisés) et les derniers contenus publiés ;
+Pages de présentation (mission, historique, valeurs, gouvernance) entièrement éditables sans intervention technique ;
+Cartographie ou annuaire des membres et partenaires, avec fiche descriptive par organisation ;
+Pages thématiques dédiées à chaque groupe cible du réseau ;
+Formulaire de contact sécurisé avec anti-spam (captcha).
+4.2 Module « Le Mot du Président »
+Espace institutionnel valorisant la Présidence du réseau, administrable de façon autonome :
+Photo officielle du Président en haute définition, avec cadre graphique dédié ;
+Texte du « Mot du Président », éditable en ligne (éditeur de texte enrichi, mise à jour possible à tout moment) ;
+Section « Vision » présentant la vision du Président sur la protection sociale au Sénégal ;
+Section « Objectifs » présentant les priorités et engagements du mandat en matière de protection sociale ;
+Possibilité d'intégrer un message vidéo du Président (hébergé sur YouTube/Vimeo et intégré à la page) ;
+Historique des « mots du Président » (archivage des versions précédentes, par date ou par événement) ;
+Citations phares du Président réutilisables automatiquement dans les visuels de partage sur les réseaux sociaux.
+4.3 Module Blog & Tribunes collaboratives multi-acteurs
+Cœur de la plateforme, ce module permet à des contributeurs autorisés — représentants de syndicats, d'organisations membres, de partenaires institutionnels, experts invités — de publier leurs points de vue en toute autonomie, dans un cadre éditorial maîtrisé.
+Comptes contributeurs individuels avec profil (nom, fonction, organisation, photo, courte biographie) ;
+Éditeur d'article riche : texte, images, vidéos intégrées, citations, documents joints (PDF) ;
+Catégorisation par thématique (travail informel, genre, jeunesse, retraite, santé, plaidoyer, vie du réseau…) et par tags libres ;
+Workflow éditorial à validation : un article rédigé par un contributeur est soumis en « brouillon » puis validé par un modérateur/éditeur avant publication, afin de garantir la ligne éditoriale du réseau ;
+Signature systématique de chaque tribune (auteur, organisation, fonction) pour garantir la transparence des points de vue exprimés ;
+Commentaires modérés sous les articles, avec modération manuelle et pré-filtrage automatique (voir 4.9) ;
+Partage direct vers Facebook, WhatsApp, LinkedIn et X (Twitter) depuis chaque article ;
+Articles « à la une » mis en avant par l'équipe éditoriale sur la page d'accueil ;
+Historique et statistiques de publication par auteur et par organisation contributrice.
+4.4 Module Médiathèque (images et vidéos)
+Galeries photos organisées par événement, date ou thématique ;
+Intégration de vidéos (YouTube/Vimeo) sans alourdir le site ;
+Visionneuse plein écran avec légendes et crédits photo ;
+Possibilité de téléchargement des visuels officiels pour la presse (kit médias).
+4.5 Module Actualités, activités et agenda
+Fil d'actualités des activités du réseau (tables rondes, ateliers, missions de plaidoyer, participations à des rencontres nationales/internationales) ;
+Agenda des événements à venir, avec rappel automatique par newsletter ;
+Compte-rendu d'événements passés, enrichi de photos et de citations des participants.
+4.6 Module Membres, partenaires et réseau international
+Annuaire des organisations membres d'INSPIR Sénégal (syndicats, ONG, associations) ;
+Page de mise en relation avec le réseau international INSP!R et les réseaux ouest-africains partenaires ;
+Espace « Devenir membre » avec formulaire d'adhésion en ligne.
+4.7 Newsletter et mobilisation
+Inscription à la newsletter directement depuis le site ;
+Envoi automatisé d'une lettre d'information périodique reprenant les derniers articles, activités et prises de position du réseau ;
+Segmentation des abonnés (grand public, membres, partenaires, presse).
+4.8 Multilinguisme
+Site disponible en français (langue principale) et en anglais ;
+Prise en charge additionnelle du wolof envisageable pour les contenus clés (mot du Président, présentation du réseau), en cohérence avec l'ancrage local du réseau.
+4.9 Fonctionnalités modernes et intelligentes à forte valeur ajoutée
+Ces fonctionnalités distinguent la plateforme d'un simple site vitrine et renforcent l'impact du plaidoyer numérique d'INSPIR Sénégal :
+Modération intelligente des commentaires : pré-filtrage automatique des propos injurieux, discriminatoires ou hors-sujet avant validation humaine ;
+Recommandation de contenu : suggestion automatique d'articles similaires ou complémentaires en fin de lecture, pour augmenter l'engagement ;
+Recherche intelligente : moteur de recherche interne avec filtres (auteur, thématique, groupe cible, type de média, date) et tolérance aux fautes de frappe ;
+Résumé automatique des articles longs et rapports, généré pour faciliter la lecture rapide par les décideurs et journalistes ;
+Génération assistée de visuels de partage (citations du Président, chiffres clés) pour les réseaux sociaux, à partir des contenus publiés ;
+Tableau de bord analytique pour l'équipe éditoriale : audience, articles les plus lus, provenance du trafic, engagement par thématique et par contributeur ;
+Chatbot d'assistance basé sur la FAQ du site, pour orienter les visiteurs (comment adhérer, comment publier une tribune, où trouver un rapport…) ;
+Accessibilité numérique : lecture audio des articles, contrastes renforcés, navigation clavier, conformité aux standards WCAG, pour toucher notamment les personnes âgées et en situation de handicap, groupes cibles du réseau ;
+Notifications automatiques (email/WhatsApp) aux contributeurs lors de la validation ou du refus de leurs articles.
+Observatoire de la protection sociale : tableau de bord public d'indicateurs clés (taux de couverture, bénéficiaires par groupe cible, évolution dans le temps), sous forme de graphiques interactifs actualisés périodiquement ;
+Portail Open Data / API : mise à disposition des données publiques du réseau pour les chercheurs, journalistes et partenaires souhaitant les réutiliser ;
+Génération automatique d'infographies prêtes à partager à partir des données de l'observatoire ;
+Assistant conversationnel WhatsApp, complémentaire au chatbot web, pour toucher les publics peu familiers du web classique et relayer les campagnes ;
+Traduction assistée vers le wolof (traduction automatique relue par un contributeur humain) pour les contenus clés : mot du Président, campagnes, pétitions.
+4.10 Back-office et gestion des rôles
+Un espace d'administration unique permet de piloter l'ensemble du contenu, avec une gestion fine des droits d'accès détaillée au chapitre 5.
+4.11 Sécurité, confidentialité et conformité
+Hébergement sécurisé (certificat SSL, sauvegardes régulières automatisées) ;
+Gestion des données personnelles conforme à la loi sénégalaise sur la protection des données à caractère personnel ;
+Journalisation des actions d'administration (traçabilité des publications et modifications) ;
+Politique de mots de passe robuste et authentification à deux facteurs pour les comptes administrateurs.
+4.12 Application mobile progressive (PWA)
+Afin de toucher un public large, y compris dans des zones à connectivité limitée, la plateforme intègre une Progressive Web App (PWA), une application mobile installable directement depuis le navigateur, sans passage par un store d'applications :
+Installation en un clic sur l'écran d'accueil du smartphone (Android et iOS), avec icône et lancement en plein écran comme une application native ;
+Fonctionnement hors-ligne : mise en cache des derniers articles, du mot du Président et des pages essentielles pour une consultation même en cas de coupure réseau ;
+Notifications push : nouvelles publications, lancement de pétitions/campagnes, rappels d'événements et d'échéances de plaidoyer ;
+Accès rapide aux modules clés (actualités, blog, pétitions, carte, contact) depuis un menu mobile optimisé ;
+Synchronisation automatique des contenus dès le retour de la connexion internet ;
+Une évolution vers une application native complète (disponible sur Google Play / App Store) reste possible ultérieurement si le besoin se confirme (cf. chapitre 10).
+4.13 Module de pétitions et mobilisation citoyenne
+Inspiré des dispositifs de campagnes utilisés par des réseaux internationaux comme Oxfam, ce module permet à INSPIR Sénégal de transformer chaque prise de position en action de mobilisation concrète :
+Création de pétitions et campagnes par l'équipe éditoriale : titre, objectif chiffré, argumentaire, institution destinataire ;
+Signature en ligne sécurisée (nom, organisation, e-mail, consentement explicite conforme à la protection des données), avec compteur de signatures affiché en temps réel ;
+Partage automatique de la pétition sur Facebook, WhatsApp, LinkedIn et X, avec visuel généré automatiquement à partir du titre et du chiffre de signatures ;
+Tableau de bord de suivi des campagnes : nombre de signatures, évolution dans le temps, provenance géographique, taux de conversion des visiteurs en signataires ;
+Export officiel de la liste des signataires (PDF) en vue d'une remise aux autorités compétentes ;
+Kit de plaidoyer téléchargeable (arguments clés, visuels, messages-type) destiné aux relais et « ambassadeurs » du réseau.
+4.14 Carte interactive des membres et actions territoriales
+Inspirée de la cartographie du CONGAD, cette fonctionnalité donne une visibilité géographique concrète à l'action du réseau sur l'ensemble du territoire sénégalais :
+Carte interactive du Sénégal géolocalisant les organisations membres, partenaires et projets actifs d'INSPIR Sénégal ;
+Filtres par région, par thématique (protection sociale, genre, jeunesse, économie informelle…) et par type d'acteur (ONG, syndicat, institution) ;
+Fiche détaillée pour chaque point de carte : organisation, projet, zone d'intervention précise, contact ;
+Alimentation collaborative : chaque organisation membre peut, depuis son espace contributeur, mettre à jour sa fiche et localiser ses propres actions ;
+Vue d'ensemble précieuse pour les partenaires techniques et financiers souhaitant visualiser la couverture territoriale réelle du réseau avant d'engager un partenariat.
+4.15 Espace « Agir avec nous »
+Inspiré des espaces d'engagement du site d'Oxfam (dons, bénévolat, campagnes), ce module transforme les visiteurs en acteurs du réseau :
+Page de don en ligne sécurisée, avec paiement par mobile money (Wave, Orange Money) et carte bancaire ;
+Formulaires « Devenir bénévole » et « Rejoindre le réseau », avec suivi des candidatures depuis le back-office ;
+Espace « Offres & opportunités » : appels à candidature, stages, consultations ouvertes par le réseau ou ses membres ;
+Programme « Ambassadeurs digitaux » : inscription de relais bénévoles chargés de partager les contenus et campagnes, avec badges de reconnaissance (gamification légère valorisant les contributeurs les plus actifs).
+4.16 Transparence, redevabilité et confiance
+En cohérence avec les standards des grandes organisations internationales, cet espace renforce la crédibilité institutionnelle du réseau :
+Page dédiée aux rapports d'activités et financiers annuels, publiés et téléchargeables ;
+FAQ publique répondant aux questions courantes (fonctionnement du réseau, adhésion, dons, protection sociale) ;
+Page « Alerte à l'escroquerie » rappelant les canaux officiels de communication du réseau, pour protéger le public contre d'éventuelles usurpations ;
+Politique de confidentialité et charte éditoriale du blog, accessibles publiquement à tout moment.
+5. Gestion des rôles et des permissions
+Le tableau ci-dessous synthétise les profils d'utilisateurs de la plateforme et leurs droits respectifs.
+Rôle
+Description
+Droits principaux
+Super Administrateur
+Responsable technique de la plateforme (Sen-E-Carte / équipe IT désignée)
+Configuration technique, gestion des utilisateurs, sécurité, sauvegardes
+Administrateur éditorial
+Coordination/communication d'INSPIR Sénégal
+Gestion de toutes les pages, validation des articles, gestion de la newsletter et des médias
+Présidence
+Président du réseau ou son cabinet
+Gestion exclusive de l'espace « Mot du Président » (texte, photo, vision, objectifs, vidéo)
+Contributeur / Membre
+Représentants des organisations membres, syndicats, partenaires habilités
+Rédaction et soumission d'articles/tribunes, gestion de son profil auteur
+Modérateur
+Équipe de communication
+Validation ou refus des articles et commentaires soumis
+Visiteur / Grand public
+Internaute non connecté
+Consultation, inscription newsletter, commentaires (sous modération)
+6. Charte graphique et expérience utilisateur
+Identité visuelle cohérente avec celle du réseau international INSP!R, adaptée aux couleurs et à l'identité propre d'INSPIR Sénégal ;
+Design institutionnel, sobre et engageant, mettant en valeur la photo du Président et les visuels des activités de terrain ;
+Approche « mobile-first » : la majorité des visiteurs et des contributeurs accédera au site depuis un smartphone ;
+Navigation simple à trois niveaux maximum, pensée pour des utilisateurs aux profils numériques variés ;
+Pictogrammes et code couleur différenciant les groupes cibles du réseau (travail informel, femmes, jeunes, personnes âgées, migrants…).
+7. Architecture technique recommandée
+7.1 Approche technologique
+Développe le site à A à Z
+ headless ou semi-headless (ex. stack Next.js + CMS headless) permettant une autonomie éditoriale complète des équipes d'INSPIR Sénégal ;
+Back-office intuitif ne nécessitant aucune compétence en développement pour la publication de contenu courant ;
+Hébergement mutualisé ou cloud avec nom de domaine dédié (ex. inspirsenegal.org / .sn) ;
+Intégration native avec les réseaux sociaux (Facebook, WhatsApp, LinkedIn, X, YouTube) déjà utilisés par le réseau ;
+Compatibilité multi-navigateurs et multi-appareils (ordinateur, tablette, smartphone).
+7.2 Performance et disponibilité
+Temps de chargement optimisé (compression d'images, mise en cache) ;
+Disponibilité visée de 99,5 % hors maintenance planifiée ;
+Sauvegardes automatiques quotidiennes du contenu et de la base de données.
+7.3 Référencement (SEO) et visibilité
+Structure optimisée pour le référencement naturel (balises, temps de chargement, structure des URLs) ;
+Génération automatique d'un plan de site (sitemap) et intégration à Google Search Console ;
+Intégration d'outils de mesure d'audience (statistiques anonymisées, respectueuses de la vie privée).
+8. Livrables attendus
+Maquettes graphiques (desktop et mobile) validées par INSPIR Sénégal ;
+Plateforme web complète, incluant le site vitrine, le blog collaboratif et l'espace « Mot du Président » ;
+Back-office d'administration configuré avec les rôles définis au chapitre 5 ;
+Application web progressive (PWA) installable sur smartphone, avec notifications push et mode hors-ligne ;
+Modules de pétitions/campagnes et de cartographie interactive des membres, opérationnels et alimentés en données initiales ;
+Espace « Agir avec nous » configuré (dons en ligne, bénévolat, candidatures, ambassadeurs digitaux) ;
+Guide d'utilisation illustré à destination des administrateurs, contributeurs et modérateurs ;
+Formation pratique des équipes d'INSPIR Sénégal à la prise en main de la plateforme ;
+Documentation technique (hébergement, accès, procédures de sauvegarde) ;
+Période de garantie et d'accompagnement post-lancement.
+9. Planning prévisionnel
+Phase
+Contenu
+Durée indicative
+1
+Cadrage, validation de l'arborescence et de la charte graphique
+1 à 2 semaines
+2
+Développement du site vitrine et du back-office
+3 à 4 semaines
+3
+Développement du module blog collaboratif et de l'espace Président
+2 à 3 semaines
+4
+Intégration des fonctionnalités intelligentes (recherche, modération, analytics)
+2 semaines
+5
+Recette, tests, formation des équipes
+1 à 2 semaines
+6
+Mise en ligne et accompagnement post-lancement
+2 semaines
+Durée totale indicative : 10 à 13 semaines, ajustable selon la disponibilité des contenus (textes, photos, vidéos) fournis par INSPIR Sénégal.
+10. Maintenance et évolutions futures
+Maintenance corrective et mises à jour de sécurité régulières ;
+Évolutions envisageables : application mobile native complète publiée sur Google Play et l'App Store, espace membre enrichi (forum d'échange entre organisations), système d'alertes SMS pour les publics ruraux non équipés de smartphones, intelligence artificielle prédictive sur les tendances de la protection sociale, traçabilité des dons par registre numérique sécurisé ;
+Possibilité d'interconnexion future avec les plateformes du réseau international INSP!R (partage automatique d'articles régionaux).
+11. Validation du cahier des charges
+Le présent document sera soumis à la validation de la Présidence et de l'équipe de coordination d'INSPIR Sénégal avant le démarrage des travaux de conception graphique et de développement.
