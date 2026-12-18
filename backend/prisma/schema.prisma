@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,13 +5,117 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN_EDITION
+  PRESIDENCE
+  CONTRIBUTEUR
+  MODERATEUR
+  VISITEUR
+}
+
+enum PostStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
 }
 
 model User {
   id        Int      @id @default(autoincrement())
   email     String   @unique
+  password  String
+  firstName String?
+  lastName  String?
   name      String?
-  role      String   @default("CONTRIBUTOR")
+  role      Role     @default(VISITEUR)
+  orgId     Int?
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  organization Organization? @relation(fields: [orgId], references: [id])
+  auditLogs    AuditLog[]
+}
+
+model Organization {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  category  String?
+  logoUrl   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  members User[]
+}
+
+model Post {
+  id        Int        @id @default(autoincrement())
+  title     String
+  slug      String     @unique
+  excerpt   String?
+  content   String
+  coverUrl  String?
+  category  String?
+  authorId  Int?
+  status    PostStatus @default(DRAFT)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Petition {
+  id        Int        @id @default(autoincrement())
+  title     String
+  slug      String     @unique
+  summary   String?
+  content   String
+  goal      Int        @default(1000)
+  status    PostStatus @default(DRAFT)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  signatures Signature[]
+}
+
+model Signature {
+  id         Int      @id @default(autoincrement())
+  petitionId Int
+  name       String
+  email      String
+  createdAt  DateTime @default(now())
+
+  petition Petition @relation(fields: [petitionId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id        Int        @id @default(autoincrement())
+  title     String
+  fileUrl   String
+  category  String?
+  status    PostStatus @default(DRAFT)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Settings {
+  id   Int  @id @default(1)
+  data Json
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  userId     Int?
+  action     String
+  targetType String?
+  targetId   Int?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
 }

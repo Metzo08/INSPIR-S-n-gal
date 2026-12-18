@@ -1,0 +1,234 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { getToken, getStoredUser, clearSession, AuthUser } from "@/lib/api";
+import ThemeToggle from "@/components/ThemeToggle";
+
+/**
+ * Menu principal à 2 rangées, fidèle aux captures d'écran et à l'identité visuelle du logo INSP!R Sénégal
+ * Palette du logo : Vert forêt (#006837), Bleu ciel (#2B99D6) et Blanc (#FFFFFF)
+ */
+const NAV_ITEMS = [
+  { href: "/", label: "Accueil", aliases: ["/"] },
+  { href: "/mot-du-president", label: "Mot du président", aliases: ["/mot-du-president", "/president"] },
+  { href: "/actualites", label: "Actualités", aliases: ["/actualites", "/activities", "/agenda"] },
+  { href: "/publications", label: "Publications", aliases: ["/publications", "/blog", "/media"] },
+  { href: "/plaidoyers", label: "Plaidoyers", aliases: ["/plaidoyers", "/resources", "/about"] },
+  { href: "/carte", label: "Carte", aliases: ["/carte"] },
+  { href: "/mobilisation", label: "Mobilisation", aliases: ["/mobilisation", "/petitions", "/donate"] },
+  { href: "/partenaires", label: "Partenaires", aliases: ["/partenaires", "/members"] },
+];
+
+export default function PublicNavbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const token = getToken();
+    const storedUser = getStoredUser();
+    if (token && storedUser) setUser(storedUser);
+    else setUser(null);
+  }, [pathname]);
+
+  const handleLogout = () => {
+    clearSession();
+    setUser(null);
+    window.location.href = "/";
+  };
+
+  const isActive = (item: (typeof NAV_ITEMS)[number]) => {
+    if (item.href === "/") return pathname === "/";
+    return item.aliases.some((alias) => pathname === alias || pathname.startsWith(`${alias}/`));
+  };
+
+  return (
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-[#081528]/95 backdrop-blur-md text-slate-800 dark:text-slate-100 border-b border-slate-200/80 dark:border-slate-800 shadow-2xs transition-colors">
+      {/* Ligne supérieure fine : dégradé officiel Vert INSP!R (#006837) → Bleu ciel INSP!R (#2B99D6) */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#006837] via-[#058247] to-[#2b99d6]" />
+
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
+        {/* LIGNE 1 : Logo officiel INSP!R Sénégal à gauche | Mode Clair/Sombre & Espace membre unifié à droite */}
+        <div className="flex items-center justify-between py-2.5 gap-2">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3.5 group shrink min-w-0">
+            {/* Cartouche officiel du logo INSP!R Sénégal (fond vert #006837, INSP!R blanc/bleu ciel) */}
+            <div className="keep-white-text px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#006837] flex items-center gap-1 shadow-sm group-hover:scale-[1.02] transition-transform shrink-0">
+              <span className="text-base sm:text-xl font-black tracking-tight text-white">
+                INSP<span className="text-[#38b6ff]">!</span>R
+              </span>
+            </div>
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-baseline gap-1 sm:gap-1.5 tracking-tight leading-none">
+                <span className="text-lg sm:text-[23px] font-black text-[#006837] dark:text-white">
+                  INSP<span className="text-[#2b99d6]">!</span>R
+                </span>
+                <span className="text-lg sm:text-[23px] font-black text-[#2b99d6]">
+                  Sénégal
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:inline mt-0.5 truncate">
+                Réseau national pour le droit à la protection sociale
+              </span>
+            </div>
+          </Link>
+
+          {/* Actions haut-droite */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <ThemeToggle />
+
+            {user ? (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Link
+                  href="/admin"
+                  className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-[#006837]/10 dark:bg-[#10223b] hover:bg-[#006837] text-[#006837] hover:text-white dark:text-slate-100 border border-[#006837]/25 dark:border-slate-700 px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-semibold"
+                >
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="hidden sm:inline">{user.firstName || "Espace membre"}</span>
+                  <span className="sm:hidden text-xs">Espace</span>
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="btn-tactile text-xs text-slate-500 hover:text-red-600 font-medium px-2 py-1 rounded-lg"
+                >
+                  Déconnexion
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-[#10223b] hover:bg-[#006837] hover:text-white dark:hover:bg-[#006837] text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-semibold"
+                title="Accéder à l'espace membre et administration"
+              >
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span className="hidden sm:inline">Espace membre</span>
+              </Link>
+            )}
+
+            {/* Bouton menu mobile */}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+              aria-label="Ouvrir le menu"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                {mobileOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* LIGNE 2 : Menu horizontal principal à gauche | Nous contacter & INSP!R international à droite */}
+        <div className="hidden lg:flex items-center justify-between pb-2.5 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-[13.5px]">
+          <nav className="flex items-center gap-1.5" aria-label="Navigation principale">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={
+                    active
+                      ? "keep-white-text px-4 py-1.5 rounded-full bg-[#006837] text-white font-semibold shadow-2xs transition-all"
+                      : "px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-[#006837] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors"
+                  }
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-5 text-[13px] font-medium text-slate-600 dark:text-slate-300">
+            <Link
+              href="/contact"
+              className={`inline-flex items-center gap-1.5 hover:text-[#006837] transition-colors ${
+                pathname === "/contact" ? "text-[#006837] font-bold" : ""
+              }`}
+            >
+              <svg className="w-4 h-4 text-[#006837]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Nous contacter</span>
+            </Link>
+
+            <a
+              href="https://www.inspir.global/fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-[#2b99d6] transition-colors"
+            >
+              <svg className="w-4 h-4 text-[#2b99d6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>INSP!R international</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Menu déroulant mobile */}
+        {mobileOpen && (
+          <div className="lg:hidden py-3 border-t border-slate-200 dark:border-slate-800 space-y-1 max-h-[calc(100vh-5rem)] overflow-y-auto">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                    active
+                      ? "keep-white-text bg-[#006837] text-white shadow-2xs"
+                      : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span className="text-xs opacity-50">→</span>
+                </Link>
+              );
+            })}
+            {/* Raccourcis Espace membre & Super admin en mobile */}
+            <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5 pb-2">
+              <div className="grid grid-cols-2 gap-2 px-1">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="keep-white-text flex items-center justify-center gap-1.5 py-3 rounded-xl bg-[#006837] text-white text-xs font-bold text-center shadow-xs active:scale-[0.98] transition-transform"
+                >
+                  Espace membre
+                </Link>
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-1.5 py-3 rounded-xl bg-slate-100 dark:bg-[#10223b] text-slate-800 dark:text-slate-100 text-xs font-bold text-center border border-slate-200 dark:border-slate-700 active:scale-[0.98] transition-transform"
+                >
+                  Super admin
+                </Link>
+              </div>
+              <div className="flex items-center justify-between px-3.5 py-2 text-xs font-semibold bg-slate-50 dark:bg-[#0b192c] rounded-xl border border-slate-200/60 dark:border-slate-800">
+                <Link href="/contact" onClick={() => setMobileOpen(false)} className="text-[#006837] dark:text-emerald-400 font-bold">
+                  Nous contacter
+                </Link>
+                <a href="https://www.inspir.global/fr" target="_blank" rel="noopener noreferrer" className="text-[#2b99d6] font-bold">
+                  INSP!R international ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}

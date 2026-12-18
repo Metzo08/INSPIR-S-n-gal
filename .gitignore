@@ -1,4 +1,27 @@
+# Dependencies & build outputs
 node_modules/
-.env
-.DS_Store
+.next/
 dist/
+out/
+.vercel/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# OS & editor
+.DS_Store
+.vscode/
+
+# Unused root extraction / temporary artifacts
+/extracted_images/
+/public/
+/backend/uploads/
+/*.txt
+/*.docx
+/Bulletin d'information*.pdf
+/Cahier des charges*.pdf
+frontend/build-*.txt
+frontend/tsc-*.txt
