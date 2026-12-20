@@ -4,6 +4,7 @@ import "./globals.css";
 import PublicNavbar from "@/components/PublicNavbar";
 import Footer from "@/components/Footer";
 import ThemeInitializer from "@/components/ThemeInitializer";
+import InspirAssistantWidget from "@/components/InspirAssistantWidget";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -58,6 +59,7 @@ export default function RootLayout({
         <PublicNavbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <InspirAssistantWidget />
       </body>
     </html>
   );

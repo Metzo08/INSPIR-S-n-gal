@@ -1,0 +1,523 @@
+import { NextResponse } from "next/server";
+import { ALL_ORGANIZATIONS, INSPIR_SENEGAL_HUB } from "@/lib/organizations";
+import {
+  ACTIVITIES_ARTICLES,
+  BULLETINS_LIST,
+  CVC_REGIONS,
+  FOUR_STRATEGIC_MISSIONS,
+  PRESIDENT_DATA,
+  TEAM_MEMBERS,
+  THEMATIC_GROUPS,
+} from "@/lib/bulletinsData";
+
+interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+interface SourceLink {
+  title: string;
+  url: string;
+  type: "plateforme" | "web";
+}
+
+function normalize(str: string): string {
+  return str
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function extractKeywords(query: string): string[] {
+  const stop = new Set([
+    "le", "la", "les", "de", "du", "des", "un", "une", "et", "ou", "en", "au", "aux",
+    "pour", "par", "sur", "avec", "sans", "dans", "est", "sont", "qui", "que", "quoi",
+    "quel", "quelle", "quels", "quelles", "comment", "pourquoi", "ou", "peux", "peut",
+    "moi", "nous", "vous", "ils", "elles", "mon", "ma", "mes", "son", "sa", "ses",
+    "ce", "cet", "cette", "ces", "tout", "tous", "toute", "toutes", "plus", "tres",
+    "faire", "savoir", "bonjour", "salut", "merci", "stp", "svp",
+  ]);
+  return normalize(query)
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 2 && !stop.has(w));
+}
+
+function searchPlatformContext(query: string) {
+  const qNorm = normalize(query);
+  const kws = extractKeywords(query);
+  const links: SourceLink[] = [];
+  const facts: string[] = [];
+
+  const scoreText = (text: string) => {
+    const t = normalize(text);
+    let score = 0;
+    if (qNorm.length >= 4 && t.includes(qNorm)) score += 6;
+    for (const k of kws) {
+      if (t.includes(k)) score += k.length >= 4 ? 2 : 1;
+    }
+    return score;
+  };
+
+  // 1. Organisations
+  const matchedOrgs = ALL_ORGANIZATIONS.map((o) => ({
+    org: o,
+    score: scoreText(
+      `${o.name} ${o.shortName || ""} ${o.thematic} ${o.description} ${o.mission} ${o.region} ${o.president?.name || ""} ${o.focalPoint?.name || ""}`
+    ),
+  }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+
+  for (const { org } of matchedOrgs) {
+    facts.push(
+      `Organisation ${org.displayName} (${org.category}, ${org.region}) : ${org.description}` +
+        (org.president ? ` Direction : ${org.president.name} (${org.president.role}).` : "") +
+        (org.focalPoint ? ` Point focal : ${org.focalPoint.name} (${org.focalPoint.role}).` : "") +
+        (org.phone ? ` Tél. : ${org.phone}.` : "") +
+        (org.email ? ` Email : ${org.email}.` : "")
+    );
+    links.push({
+      title: `Fiche ${org.shortName || org.displayName}`,
+      url: `/partenaires/${org.slug}`,
+      type: "plateforme",
+    });
+  }
+
+  // 2. CVC
+  const matchedCvcs = CVC_REGIONS.map((c) => ({
+    cvc: c,
+    score: scoreText(`${c.name} ${c.region} ${c.summary} ${c.radioPartner || ""} ${c.highlights.join(" ")}`),
+  }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  for (const { cvc } of matchedCvcs) {
+    facts.push(
+      `${cvc.name} (${cvc.region}, statut : ${cvc.status}${cvc.radioPartner ? `, radio : ${cvc.radioPartner}` : ""}) : ${cvc.summary}`
+    );
+    links.push({
+      title: `Page dédiée ${cvc.name}`,
+      url: `/carte/cvc/${cvc.id}`,
+      type: "plateforme",
+    });
+  }
+
+  // 3. Missions & Groupes de plaidoyer
+  const matchedMissions = FOUR_STRATEGIC_MISSIONS.filter(
+    (m) => scoreText(`${m.title} ${m.mission} ${m.objectives.join(" ")}`) > 0
+  );
+  const matchedGroups = THEMATIC_GROUPS.filter(
+    (g) => scoreText(`${g.title} ${g.description} ${g.priorities.join(" ")} ${g.leadOrgs.join(" ")}`) > 0
+  );
+
+  if (matchedMissions.length > 0 || qNorm.includes("mission") || qNorm.includes("objectif")) {
+    const list = matchedMissions.length > 0 ? matchedMissions : FOUR_STRATEGIC_MISSIONS;
+    for (const m of list.slice(0, 4)) {
+      facts.push(`Mission ${m.number} (${m.title}) : ${m.mission} Objectifs : ${m.objectives.join(" ; ")}.`);
+    }
+    links.push({ title: "Plaidoyer, missions et objectifs", url: "/plaidoyers", type: "plateforme" });
+  }
+
+  if (matchedGroups.length > 0 || qNorm.includes("plaidoyer") || qNorm.includes("groupe")) {
+    const list = matchedGroups.length > 0 ? matchedGroups : THEMATIC_GROUPS;
+    for (const g of list.slice(0, 3)) {
+      facts.push(`Groupe de plaidoyer n°${g.number} (${g.title}) : ${g.description} Pilotes : ${g.leadOrgs.join(", ")}.`);
+    }
+    if (!links.some((l) => l.url === "/plaidoyers")) {
+      links.push({ title: "Les 5 groupes de plaidoyer", url: "/plaidoyers", type: "plateforme" });
+    }
+  }
+
+  // 4. Actualités & Bulletins
+  const matchedArticles = ACTIVITIES_ARTICLES.map((a) => ({
+    art: a,
+    score: scoreText(`${a.title} ${a.excerpt} ${a.location} ${a.category}`),
+  }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+
+  for (const { art } of matchedArticles) {
+    facts.push(`Actualité (${art.dateLabel}, ${art.location}, ${art.bulletinSource}) : ${art.title}. ${art.excerpt}`);
+    links.push({
+      title: art.title.slice(0, 65),
+      url: `/actualites?article=${art.slug}`,
+      type: "plateforme",
+    });
+  }
+
+  if (qNorm.includes("bulletin") || qNorm.includes("archive") || qNorm.includes("pdf") || qNorm.includes("publication")) {
+    for (const b of BULLETINS_LIST) {
+      facts.push(`${b.title} (${b.period}, ${b.pages} pages) : ${b.description}`);
+    }
+    links.push({ title: "Publications et archives des bulletins", url: "/publications", type: "plateforme" });
+  }
+
+  if (qNorm.includes("president") || qNorm.includes("moustapha") || qNorm.includes("mbengue") || qNorm.includes("equipe") || qNorm.includes("anna")) {
+    facts.push(
+      `Présidence : ${PRESIDENT_DATA.name} (${PRESIDENT_DATA.role}). Slogan : « ${PRESIDENT_DATA.slogan} ». Coordonnatrice nationale : Anna Gueye, téléphone : (+221) 77 554 56 80.`
+    );
+    links.push({ title: "Mot du président et équipe", url: "/mot-du-president", type: "plateforme" });
+  }
+
+  if (qNorm.includes("contact") || qNorm.includes("telephone") || qNorm.includes("numero") || qNorm.includes("adresse") || qNorm.includes("siege") || qNorm.includes("rejoindre") || qNorm.includes("adherer")) {
+    facts.push(
+      `Coordination nationale INSP!R Sénégal : ${INSPIR_SENEGAL_HUB.address}. Téléphone (Anna Gueye) : (+221) 77 554 56 80. Courriel : ${INSPIR_SENEGAL_HUB.email}. Formulaire de collecte pour les organisations : https://inspir-senegal-collecte.vercel.app.`
+    );
+    links.push({ title: "Nous contacter", url: "/contact", type: "plateforme" });
+  }
+
+  if (qNorm.includes("petition") || qNorm.includes("signer") || qNorm.includes("mobilisation")) {
+    links.push({ title: "Mobilisation et pétitions citoyennes", url: "/mobilisation", type: "plateforme" });
+  }
+
+  if (qNorm.includes("photo") || qNorm.includes("video") || qNorm.includes("mediatheque")) {
+    links.push({ title: "Médiathèque photos et vidéos", url: "/mediatheque", type: "plateforme" });
+  }
+
+  if (qNorm.includes("cvc") || qNorm.includes("carte") || qNorm.includes("kedougou")) {
+    if (qNorm.includes("kedougou")) {
+      facts.push("Précision officielle : dans la configuration actuelle d'INSP!R Sénégal, il n'y a pas de CVC Kédougou active à présenter.");
+    }
+    if (!links.some((l) => l.url.startsWith("/carte"))) {
+      links.push({ title: "Carte interactive et CVC", url: "/carte", type: "plateforme" });
+    }
+  }
+
+  // Deduplicate links
+  const uniqueLinks: SourceLink[] = [];
+  const seenUrls = new Set<string>();
+  for (const l of links) {
+    if (!seenUrls.has(l.url)) {
+      seenUrls.add(l.url);
+      uniqueLinks.push(l);
+    }
+  }
+
+  return { facts, links: uniqueLinks.slice(0, 5) };
+}
+
+async function searchWebLive(query: string): Promise<{ snippets: string[]; sources: SourceLink[] }> {
+  const snippets: string[] = [];
+  const sources: SourceLink[] = [];
+
+  const enrichedQuery =
+    normalize(query).includes("senegal") || normalize(query).includes("inspir")
+      ? query
+      : `${query} protection sociale Sénégal`;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4500);
+
+  try {
+    const [wikiRes, ddgRes] = await Promise.allSettled([
+      fetch(
+        `https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+          enrichedQuery
+        )}&utf8=&format=json&srlimit=3`,
+        { signal: controller.signal, headers: { "User-Agent": "INSPIR-Senegal-Assistant/1.0" } }
+      ),
+      fetch(
+        `https://html.duckduckgo.com/html/?q=${encodeURIComponent(enrichedQuery)}`,
+        {
+          signal: controller.signal,
+          headers: {
+            "User-Agent": "Mozilla/5.0 (compatible; INSPIRSenegalBot/1.0; +https://inspir-senegal.vercel.app)",
+            "Accept-Language": "fr-SN,fr;q=0.9",
+          },
+        }
+      ),
+    ]);
+
+    if (ddgRes.status === "fulfilled" && ddgRes.value.ok) {
+      const html = await ddgRes.value.text();
+      const resultRegex =
+        /<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?<a[^>]+class="result__snippet"[^>]*>([\s\S]*?)<\/a>/gi;
+      let match: RegExpExecArray | null;
+      let count = 0;
+      while ((match = resultRegex.exec(html)) !== null && count < 4) {
+        let rawUrl = match[1];
+        const uddg = rawUrl.match(/uddg=([^&]+)/);
+        if (uddg) rawUrl = decodeURIComponent(uddg[1]);
+        const title = match[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        const snippet = match[3].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        if (rawUrl.startsWith("http") && title && snippet) {
+          snippets.push(`[Web] ${title} : ${snippet}`);
+          sources.push({ title: title.slice(0, 70), url: rawUrl, type: "web" });
+          count++;
+        }
+      }
+    }
+
+    if (wikiRes.status === "fulfilled" && wikiRes.value.ok && snippets.length < 3) {
+      const data = (await wikiRes.value.json()) as {
+        query?: { search?: { title: string; snippet: string; pageid: number }[] };
+      };
+      for (const item of (data.query?.search || []).slice(0, 2)) {
+        const cleanSnippet = item.snippet.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        if (cleanSnippet) {
+          snippets.push(`[Encyclopédie] ${item.title} : ${cleanSnippet}`);
+          sources.push({
+            title: `${item.title} (Wikipédia)`,
+            url: `https://fr.wikipedia.org/?curid=${item.pageid}`,
+            type: "web",
+          });
+        }
+      }
+    }
+  } catch {
+    // Non-bloquant : la base INSP!R locale reste toujours disponible
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  return { snippets, sources };
+}
+
+function buildSystemContext(platformFacts: string[], webSnippets: string[]): string {
+  const today = new Date().toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Africa/Dakar",
+  });
+
+  return [
+    `Tu es l'Assistant Social officiel d'INSP!R Sénégal (Réseau national multi-acteurs pour le droit à la protection sociale au Sénégal).`,
+    `Date actuelle à Dakar : ${today}.`,
+    `Règles strictes :`,
+    `- Réponds avec bienveillance, clarté et précision en français (tu comprends aussi les salutations en wolof comme Nanga def, Salaam aleekum, Jërejëf).`,
+    `- N'utilise jamais de tiret long (—) ni d'étoiles décoratives.`,
+    `- Utilise en priorité les données officielles d'INSP!R Sénégal ci-dessous et complète avec les résultats de recherche web vérifiés.`,
+    `- Ne donne jamais de faux numéro ou de fausse information. En cas d'accompagnement humain ou de demande officielle, oriente vers la Coordination nationale (Anna Gueye, tél. : (+221) 77 554 56 80, siège au GRAIM à Thiès).`,
+    ``,
+    `FAITS OFFICIELS INSP!R SÉNÉGAL :`,
+    `- Effectif : 25 membres au total (13 membres actifs et 12 alliés). INSP!R Sénégal interagit avec l'ensemble des acteurs concernés (institutions publiques, collectivités, syndicats, mutuelles, société civile, partenaires techniques et réseaux internationaux).`,
+    `- Présidence : ${PRESIDENT_DATA.name} (${PRESIDENT_DATA.role}). Coordonnatrice nationale : Anna Gueye ((+221) 77 554 56 80).`,
+    `- CNTS : Secrétaire général Mody Guiro ; représentante et point focal CNTS : Seynabou Gueye.`,
+    `- AJE : Action Jeunesse et Environnement.`,
+    `- Partenaires et institutions clés : Union européenne, WSM (We Social Movements), Mutualité Chrétienne de Belgique, DGD, SEN-CSU, DGPSN, Ministère de la Famille, de l'Action sociale et des Solidarités, Réseau des Parlementaires pour la Protection Sociale (RPPS), INSP!R International.`,
+    `- 4 missions stratégiques : 1) Plaidoyer législatif et budgétaire (Loi d'orientation sur la protection sociale) ; 2) Extension de la CSU et consolidation des mutuelles (avec la SEN-CSU) ; 3) Travail décent, économie informelle, jeunes, femmes et transition juste ; 4) Veille citoyenne territoriale (CVC) et synergies multi-acteurs.`,
+    `- 5 groupes de plaidoyer : 1) Assurance santé et protection sociale ; 2) Économie informelle, apprentissage et insertion professionnelle ; 3) Formalisation et syndicalisation ; 4) Action politique et cadre légal ; 5) Genre, inclusion sociale et environnement (transition juste).`,
+    `- Rubriques de la plateforme : Accueil (/), Présidence (/mot-du-president), Actualités (/actualites), Publications et archives (/publications), Médiathèque (/mediatheque), Plaidoyer (/plaidoyers), Carte et pages dédiées des CVC (/carte), Mobilisation et pétitions (/mobilisation), Membres et partenaires (/partenaires), Recherche (/recherche), Contact (/contact).`,
+    `- Équipe et points focaux : ${TEAM_MEMBERS.map((t) => `${t.name} (${t.role}, ${t.organization})`).join(" ; ")}.`,
+    ``,
+    platformFacts.length > 0 ? `EXTRAITS PERTINENTS DE LA PLATEFORME :\n${platformFacts.join("\n")}` : "",
+    webSnippets.length > 0 ? `RÉSULTATS DE RECHERCHE INTERNET EN DIRECT :\n${webSnippets.join("\n")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+async function askGeminiWithGrounding(
+  systemPrompt: string,
+  history: ChatMessage[],
+  message: string
+): Promise<{ reply: string; webSources: SourceLink[] } | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  const contents = [
+    ...history.slice(-6).map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    })),
+    { role: "user", parts: [{ text: message }] },
+  ];
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 14000);
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          tools: [{ google_search: {} }],
+          generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
+        }),
+      }
+    );
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      candidates?: Array<{
+        content?: { parts?: Array<{ text?: string }> };
+        groundingMetadata?: {
+          groundingChunks?: Array<{ web?: { uri?: string; title?: string } }>;
+        };
+      }>;
+    };
+    const cand = data.candidates?.[0];
+    const reply = (cand?.content?.parts || [])
+      .map((p) => p.text || "")
+      .join("")
+      .replace(/—/g, ",")
+      .trim();
+    if (!reply) return null;
+
+    const webSources: SourceLink[] = [];
+    for (const chunk of cand?.groundingMetadata?.groundingChunks || []) {
+      if (chunk.web?.uri && chunk.web?.title) {
+        webSources.push({ title: chunk.web.title, url: chunk.web.uri, type: "web" });
+      }
+    }
+    return { reply, webSources: webSources.slice(0, 4) };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function buildSmartFallbackReply(
+  message: string,
+  platformFacts: string[],
+  webSnippets: string[]
+): string {
+  const q = normalize(message);
+
+  // Salutations FR / Wolof
+  if (/^(bonjour|bonsoir|salut|hello|salam|salaam|nanga def|naka nga def|as salam)/.test(q) && q.length < 40) {
+    return (
+      "Bonjour et bienvenue sur la plateforme officielle d'INSP!R Sénégal ! " +
+      "Je suis votre Assistant social numérique. Je connais l'ensemble de la plateforme (nos 25 membres : 13 membres actifs et 12 alliés, nos 4 missions, nos 5 groupes de plaidoyer, les Cellules de veille citoyenne, les bulletins n°3 et n°4) et je peux également effectuer des recherches en ligne sur la protection sociale au Sénégal (CSU / SEN-CSU, DGPSN, RNU, mutuelles de santé, IPM, retraites, droits sociaux).\n\n" +
+      "Comment puis-je vous aider aujourd'hui ?"
+    );
+  }
+
+  if (q.includes("merci") || q.includes("jerejef") || q.includes("diereudieuf")) {
+    return (
+      "Avec plaisir ! N'hésitez pas si vous avez d'autres questions sur INSP!R Sénégal ou sur vos droits à la protection sociale. " +
+      "Pour un échange direct avec la coordination nationale, vous pouvez joindre Anna Gueye au (+221) 77 554 56 80."
+    );
+  }
+
+  const parts: string[] = [];
+
+  if (platformFacts.length > 0) {
+    parts.push("Voici les informations officielles issues de la plateforme INSP!R Sénégal :");
+    for (const f of platformFacts.slice(0, 4)) {
+      parts.push(`• ${f}`);
+    }
+  } else if (
+    q.includes("inspir") ||
+    q.includes("reseau") ||
+    q.includes("plateforme") ||
+    q.includes("membre")
+  ) {
+    parts.push(
+      "INSP!R Sénégal est le réseau national multi-acteurs pour le droit à la protection sociale au Sénégal. " +
+        "Il regroupe 25 membres (13 membres actifs et 12 alliés) et interagit avec l'ensemble des acteurs concernés : institutions publiques (SEN-CSU, DGPSN, Ministère de la Famille et des Solidarités, Réseau des Parlementaires), partenaires (Union européenne, WSM, Mutualité Chrétienne, DGD) et réseaux internationaux (INSP!R International)."
+    );
+    parts.push(
+      "Nos travaux s'articulent autour de 4 missions stratégiques, 5 groupes de plaidoyer et des Cellules de veille citoyenne (CVC) dans les régions."
+    );
+  }
+
+  if (webSnippets.length > 0) {
+    parts.push(
+      platformFacts.length > 0
+        ? "\nCompléments issus de la recherche en ligne :"
+        : "Voici les résultats de ma recherche en ligne sur la protection sociale au Sénégal :"
+    );
+    for (const s of webSnippets.slice(0, 3)) {
+      parts.push(`• ${s.replace(/^\[(Web|Encyclopédie)\]\s*/, "")}`);
+    }
+  }
+
+  if (parts.length === 0) {
+    parts.push(
+      "Je suis l'Assistant social d'INSP!R Sénégal. Je n'ai pas trouvé de correspondance exacte pour cette formulation, mais je peux vous renseigner sur :\n" +
+        "• Les 25 membres (13 membres actifs et 12 alliés), partenaires (Union européenne, WSM, DGD, MC) et institutions (SEN-CSU, DGPSN, MFS)\n" +
+        "• Nos 4 missions stratégiques et nos 5 groupes de plaidoyer\n" +
+        "• Les Cellules de veille citoyenne (CVC) et les bulletins n°3 et n°4\n" +
+        "• La protection sociale au Sénégal (CSU, mutuelles de santé, bourses de sécurité familiale, Carte d'égalité des chances, IPM, IPRES, CSS)\n\n" +
+        "Pour un accompagnement personnalisé, contactez la coordination nationale (Anna Gueye) au (+221) 77 554 56 80."
+    );
+  } else {
+    parts.push(
+      "\nPour un accompagnement humain ou une orientation officielle, la coordination nationale INSP!R Sénégal (Anna Gueye) est joignable au (+221) 77 554 56 80."
+    );
+  }
+
+  return parts.join("\n").replace(/—/g, ",");
+}
+
+export async function POST(req: Request) {
+  try {
+    const body = (await req.json()) as {
+      message?: string;
+      history?: ChatMessage[];
+      enableWebSearch?: boolean;
+    };
+    const message = String(body?.message || "").trim().slice(0, 1000);
+    const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
+    const enableWebSearch = body?.enableWebSearch !== false;
+
+    if (!message) {
+      return NextResponse.json({ error: "Veuillez saisir votre question." }, { status: 400 });
+    }
+
+    const platform = searchPlatformContext(message);
+
+    // Recherche web en direct si la question est substantielle (hors simple bonjour/merci)
+    const isSmallTalk =
+      /^(bonjour|bonsoir|salut|hello|salam|salaam|nanga def|merci|jerejef)/i.test(message) &&
+      message.length < 35;
+
+    const web =
+      enableWebSearch && !isSmallTalk
+        ? await searchWebLive(message)
+        : { snippets: [], sources: [] };
+
+    const systemPrompt = buildSystemContext(platform.facts, web.snippets);
+    const geminiResult = await askGeminiWithGrounding(systemPrompt, history, message);
+
+    const reply =
+      geminiResult?.reply ||
+      buildSmartFallbackReply(message, platform.facts, web.snippets);
+
+    const allSources: SourceLink[] = [
+      ...platform.links,
+      ...(geminiResult?.webSources || []),
+      ...web.sources,
+    ];
+    const dedupSources: SourceLink[] = [];
+    const seen = new Set<string>();
+    for (const s of allSources) {
+      if (!seen.has(s.url)) {
+        seen.add(s.url);
+        dedupSources.push(s);
+      }
+    }
+
+    return NextResponse.json({
+      reply,
+      sources: dedupSources.slice(0, 6),
+      webUsed: Boolean(
+        (geminiResult?.webSources && geminiResult.webSources.length > 0) ||
+          web.sources.length > 0
+      ),
+    });
+  } catch (err) {
+    console.error("[api/assistant] error:", err);
+    return NextResponse.json(
+      {
+        reply:
+          "Une erreur temporaire s'est produite. Vous pouvez réessayer dans un instant ou contacter directement la coordination nationale d'INSP!R Sénégal (Anna Gueye) au (+221) 77 554 56 80.",
+        sources: [{ title: "Nous contacter", url: "/contact", type: "plateforme" }],
+        webUsed: false,
+      },
+      { status: 200 }
+    );
+  }
+}
