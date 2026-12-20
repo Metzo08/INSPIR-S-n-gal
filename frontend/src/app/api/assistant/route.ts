@@ -28,14 +28,29 @@ function normalize(str: string): string {
     .toLowerCase();
 }
 
+function decodeHtmlEntities(str: string): string {
+  return str
+    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function extractKeywords(query: string): string[] {
   const stop = new Set([
     "le", "la", "les", "de", "du", "des", "un", "une", "et", "ou", "en", "au", "aux",
     "pour", "par", "sur", "avec", "sans", "dans", "est", "sont", "qui", "que", "quoi",
-    "quel", "quelle", "quels", "quelles", "comment", "pourquoi", "ou", "peux", "peut",
+    "quel", "quelle", "quels", "quelles", "comment", "pourquoi", "peux", "peut",
     "moi", "nous", "vous", "ils", "elles", "mon", "ma", "mes", "son", "sa", "ses",
     "ce", "cet", "cette", "ces", "tout", "tous", "toute", "toutes", "plus", "tres",
-    "faire", "savoir", "bonjour", "salut", "merci", "stp", "svp",
+    "faire", "savoir", "bonjour", "salut", "merci", "stp", "svp", "fonctionne",
+    "fonctionnement", "senegal", "senegalais", "senegalaise", "inspir", "reseau",
+    "plateforme", "protection", "sociale", "social", "organisation", "organisations",
+    "droit", "droits", "aide", "aides", "info", "infos", "information", "informations",
   ]);
   return normalize(query)
     .replace(/[^a-z0-9\s-]/g, " ")
@@ -59,16 +74,85 @@ function searchPlatformContext(query: string) {
     return score;
   };
 
-  // 1. Organisations
-  const matchedOrgs = ALL_ORGANIZATIONS.map((o) => ({
-    org: o,
-    score: scoreText(
+  // 0. Connaissances prioritaires : gouvernance, missions, protection sociale au Sénégal
+  if (
+    qNorm.includes("coordonnatrice") ||
+    qNorm.includes("coordinatrice") ||
+    qNorm.includes("anna") ||
+    qNorm.includes("president") ||
+    qNorm.includes("moustapha") ||
+    qNorm.includes("mbengue") ||
+    qNorm.includes("equipe")
+  ) {
+    facts.push(
+      `Gouvernance INSP!R Sénégal : Président ${PRESIDENT_DATA.name} (${PRESIDENT_DATA.role}). Coordonnatrice nationale : Anna Gueye, téléphone : (+221) 77 554 56 80.`
+    );
+    links.push({ title: "Mot du président et équipe", url: "/mot-du-president", type: "plateforme" });
+  }
+
+  if (qNorm.includes("mission") || qNorm.includes("objectif") || qNorm.includes("axe")) {
+    for (const m of FOUR_STRATEGIC_MISSIONS) {
+      facts.push(`Mission ${m.number} (${m.title}) : ${m.mission} Objectifs : ${m.objectives.join(" ; ")}.`);
+    }
+    links.push({ title: "Plaidoyer, missions et objectifs", url: "/plaidoyers", type: "plateforme" });
+  }
+
+  if (qNorm.includes("plaidoyer") || qNorm.includes("groupe")) {
+    for (const g of THEMATIC_GROUPS.slice(0, 5)) {
+      facts.push(`Groupe de plaidoyer n°${g.number} (${g.title}) : ${g.description} Pilotes : ${g.leadOrgs.join(", ")}.`);
+    }
+    links.push({ title: "Les 5 groupes de plaidoyer", url: "/plaidoyers", type: "plateforme" });
+  }
+
+  if (qNorm.includes("membre") || qNorm.includes("allie") || qNorm.includes("combien")) {
+    facts.push(
+      `Effectif officiel INSP!R Sénégal : 25 membres au total (13 membres actifs et 12 alliés), interagissant avec l'ensemble des acteurs concernés (institutions publiques, collectivités, partenaires techniques et réseaux internationaux).`
+    );
+    links.push({ title: "Membres, alliés et partenaires", url: "/partenaires", type: "plateforme" });
+  }
+
+  if (qNorm.includes("bourse") || qNorm.includes("bsf") || qNorm.includes("rnu") || qNorm.includes("familiale")) {
+    facts.push(
+      `Bourse de sécurité familiale (BSF) et Registre national unique (RNU) : programme national piloté par la DGPSN offrant une allocation financière trimestrielle aux ménages vulnérables inscrits au RNU, assortie d'un accompagnement social (scolarisation, vaccination, état civil) et de l'enrôlement à la CSU.`
+    );
+    links.push({ title: "Fiche DGPSN", url: "/partenaires/dgpsn", type: "plateforme" });
+  }
+
+  if (qNorm.includes("csu") || qNorm.includes("cmu") || qNorm.includes("mutuelle") || qNorm.includes("sen-csu") || qNorm.includes("sante")) {
+    facts.push(
+      `SEN-CSU (Couverture sanitaire universelle) : agence nationale chargée de l'extension de la protection sociale en santé au Sénégal via les mutuelles de santé communautaires (prise en charge jusqu'à 80 % des soins et médicaments essentiels) et les initiatives de gratuité (enfants de 0 à 5 ans, Plan Sésame +60 ans, césarienne, dialyse).`
+    );
+    links.push({ title: "Fiche SEN-CSU", url: "/partenaires/sen-csu", type: "plateforme" });
+  }
+
+  if (qNorm.includes("handicap") || qNorm.includes("egalite des chances") || qNorm.includes("cec")) {
+    facts.push(
+      `Carte d'égalité des chances (CEC) : dispositif du Ministère de la Famille, de l'Action sociale et des Solidarités facilitant l'accès des personnes en situation de handicap aux soins, à l'éducation, aux transports et aux aides sociales. INSP!R Sénégal agit avec l'ANHMS et la FNPVH pour son effectivité.`
+    );
+    links.push({ title: "Fiche Ministère de la Famille (MFS)", url: "/partenaires/mfs", type: "plateforme" });
+  }
+
+  if (qNorm.includes("ipres") || qNorm.includes("retraite") || qNorm.includes("css") || qNorm.includes("ipm") || qNorm.includes("informel")) {
+    facts.push(
+      `Protection sociale des travailleurs au Sénégal : les salariés du secteur formel relèvent de l'IPRES (retraite), de la CSS (prestations familiales et accidents du travail) et des IPM (assurance maladie). INSP!R Sénégal et ses alliés syndicaux (CNTS, UDTS) plaident pour l'extension de la protection sociale aux travailleurs de l'économie informelle.`
+    );
+    links.push({ title: "Plaidoyer et travail décent", url: "/plaidoyers", type: "plateforme" });
+  }
+
+  // 1. Organisations (seuil strict pour éviter les faux positifs)
+  const matchedOrgs = ALL_ORGANIZATIONS.map((o) => {
+    const exactId =
+      (o.shortName && qNorm.includes(normalize(o.shortName))) ||
+      qNorm.includes(normalize(o.slug)) ||
+      qNorm.includes(normalize(o.displayName));
+    const baseScore = scoreText(
       `${o.name} ${o.shortName || ""} ${o.thematic} ${o.description} ${o.mission} ${o.region} ${o.president?.name || ""} ${o.focalPoint?.name || ""}`
-    ),
-  }))
-    .filter((x) => x.score > 0)
+    );
+    return { org: o, score: exactId ? baseScore + 10 : baseScore };
+  })
+    .filter((x) => x.score >= 4)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 4);
+    .slice(0, 3);
 
   for (const { org } of matchedOrgs) {
     facts.push(
@@ -85,14 +169,15 @@ function searchPlatformContext(query: string) {
     });
   }
 
-  // 2. CVC
-  const matchedCvcs = CVC_REGIONS.map((c) => ({
-    cvc: c,
-    score: scoreText(`${c.name} ${c.region} ${c.summary} ${c.radioPartner || ""} ${c.highlights.join(" ")}`),
-  }))
-    .filter((x) => x.score > 0)
+  // 2. CVC (seuil strict)
+  const matchedCvcs = CVC_REGIONS.map((c) => {
+    const exactRegion = qNorm.includes(normalize(c.region));
+    const baseScore = scoreText(`${c.name} ${c.region} ${c.summary} ${c.radioPartner || ""} ${c.highlights.join(" ")}`);
+    return { cvc: c, score: exactRegion ? baseScore + 8 : baseScore };
+  })
+    .filter((x) => x.score >= 4)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .slice(0, 2);
 
   for (const { cvc } of matchedCvcs) {
     facts.push(
@@ -131,14 +216,14 @@ function searchPlatformContext(query: string) {
     }
   }
 
-  // 4. Actualités & Bulletins
+  // 4. Actualités & Bulletins (seuil strict)
   const matchedArticles = ACTIVITIES_ARTICLES.map((a) => ({
     art: a,
     score: scoreText(`${a.title} ${a.excerpt} ${a.location} ${a.category}`),
   }))
-    .filter((x) => x.score > 0)
+    .filter((x) => x.score >= 4)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .slice(0, 2);
 
   for (const { art } of matchedArticles) {
     facts.push(`Actualité (${art.dateLabel}, ${art.location}, ${art.bulletinSource}) : ${art.title}. ${art.excerpt}`);
@@ -197,7 +282,7 @@ function searchPlatformContext(query: string) {
     }
   }
 
-  return { facts, links: uniqueLinks.slice(0, 5) };
+  return { facts: Array.from(new Set(facts)), links: uniqueLinks.slice(0, 5) };
 }
 
 async function searchWebLive(query: string): Promise<{ snippets: string[]; sources: SourceLink[] }> {
@@ -242,8 +327,8 @@ async function searchWebLive(query: string): Promise<{ snippets: string[]; sourc
         let rawUrl = match[1];
         const uddg = rawUrl.match(/uddg=([^&]+)/);
         if (uddg) rawUrl = decodeURIComponent(uddg[1]);
-        const title = match[2].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-        const snippet = match[3].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        const title = decodeHtmlEntities(match[2].replace(/<[^>]+>/g, ""));
+        const snippet = decodeHtmlEntities(match[3].replace(/<[^>]+>/g, ""));
         if (rawUrl.startsWith("http") && title && snippet) {
           snippets.push(`[Web] ${title} : ${snippet}`);
           sources.push({ title: title.slice(0, 70), url: rawUrl, type: "web" });
@@ -256,15 +341,21 @@ async function searchWebLive(query: string): Promise<{ snippets: string[]; sourc
       const data = (await wikiRes.value.json()) as {
         query?: { search?: { title: string; snippet: string; pageid: number }[] };
       };
-      for (const item of (data.query?.search || []).slice(0, 2)) {
-        const cleanSnippet = item.snippet.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-        if (cleanSnippet) {
-          snippets.push(`[Encyclopédie] ${item.title} : ${cleanSnippet}`);
+      const kws = extractKeywords(query);
+      for (const item of (data.query?.search || []).slice(0, 3)) {
+        const cleanTitle = decodeHtmlEntities(item.title);
+        const cleanSnippet = decodeHtmlEntities(item.snippet.replace(/<[^>]+>/g, ""));
+        const combinedNorm = normalize(`${cleanTitle} ${cleanSnippet}`);
+        const isRelevant =
+          kws.length === 0 || kws.some((k) => k.length >= 3 && combinedNorm.includes(k));
+        if (cleanSnippet && isRelevant) {
+          snippets.push(`[Encyclopédie] ${cleanTitle} : ${cleanSnippet}`);
           sources.push({
-            title: `${item.title} (Wikipédia)`,
+            title: `${cleanTitle} (Wikipédia)`,
             url: `https://fr.wikipedia.org/?curid=${item.pageid}`,
             type: "web",
           });
+          if (snippets.length >= 3) break;
         }
       }
     }
@@ -405,7 +496,7 @@ function buildSmartFallbackReply(
 
   if (platformFacts.length > 0) {
     parts.push("Voici les informations officielles issues de la plateforme INSP!R Sénégal :");
-    for (const f of platformFacts.slice(0, 4)) {
+    for (const f of platformFacts.slice(0, 6)) {
       parts.push(`• ${f}`);
     }
   } else if (
