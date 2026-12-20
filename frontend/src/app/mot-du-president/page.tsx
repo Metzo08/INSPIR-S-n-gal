@@ -863,25 +863,25 @@ export default function MotDuPresidentPage() {
          ══════════════════════════════════════════════════════════════════════ */}
       {lightboxIndex !== null && lightboxPhotos[lightboxIndex] && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-w-5xl w-full bg-[#071426] border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+            className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto bg-[#071426] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Barre supérieure Lightbox */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/15 bg-[#040d1a]">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/15 bg-[#040d1a] shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <span
                   style={{ backgroundColor: '#006837', color: '#ffffff' }}
-                  className="rounded-full px-3 py-1 text-xs font-bold"
+                  className="rounded-full px-2.5 py-0.5 text-[11px] font-bold truncate"
                 >
                   {lightboxPhotos[lightboxIndex].source}
                 </span>
                 {lightboxPhotos.length > 1 && (
-                  <span style={{ color: '#94a3b8' }} className="text-xs font-semibold">
-                    Photo {lightboxIndex + 1} sur {lightboxPhotos.length}
+                  <span style={{ color: '#94a3b8' }} className="text-xs font-semibold shrink-0">
+                    {lightboxIndex + 1} / {lightboxPhotos.length}
                   </span>
                 )}
               </div>
@@ -889,18 +889,18 @@ export default function MotDuPresidentPage() {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 style={{ backgroundColor: 'rgba(255,255,255,0.12)', color: '#ffffff' }}
-                className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold hover:bg-rose-600 transition-colors"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold hover:bg-rose-600 transition-colors shrink-0 cursor-pointer"
               >
-                Fermer <X className="w-4 h-4" />
+                Fermer <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            {/* Image en grand */}
-            <div className="relative bg-black/60 flex items-center justify-center min-h-[360px] sm:min-h-[500px] max-h-[72vh]">
+            {/* Image en grand, contenue dans le viewport */}
+            <div className="relative bg-black/70 flex items-center justify-center p-3 sm:p-4">
               <img
                 src={lightboxPhotos[lightboxIndex].src}
                 alt={lightboxPhotos[lightboxIndex].title}
-                className="max-h-[70vh] w-auto max-w-full object-contain mx-auto"
+                className="max-h-[56vh] w-auto max-w-full object-contain mx-auto rounded-lg"
               />
 
               {lightboxPhotos.length > 1 && (

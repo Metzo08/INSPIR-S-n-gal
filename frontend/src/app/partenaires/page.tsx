@@ -112,7 +112,7 @@ const PARTNER_HERO_THEMES: Record<
   },
   INSTITUTIONNEL: {
     badge: "3 partenaires institutionnels & réseau mondial • DGPSN, Ministère (MFS), INSP!R Global",
-    title: "Relations institutionnelles et réseau international INSP!R",
+    title: "Relations institutionnelles et réseaux internationaux",
     subtitle:
       "La DGPSN, le Ministère de la Famille, de l'Action sociale et des Solidarités (MFS) et le réseau mondial INSP!R International (www.inspir.global/fr) dialoguent avec la coalition autour des réformes de protection sociale.",
     bgImage: "/bulletins/b3/p7_26.jpg",
@@ -290,11 +290,11 @@ export default function PartenairesPage() {
                 {(
                   [
                     { id: "ALL", label: `Tous (${allOrganizations.length})` },
-                    { id: "ALLIE", label: `Alliés (${allOrganizations.filter((o) => o.category === "ALLIE").length})` },
                     {
                       id: "MEMBRE_ACTIF",
                       label: `Membres actifs (${MEMBRES_ACTIFS.length})`,
                     },
+                    { id: "ALLIE", label: `Alliés (${allOrganizations.filter((o) => o.category === "ALLIE").length})` },
                     {
                       id: "PARTENAIRE",
                       label: `Partenaires (${PARTENAIRES.length})`,
@@ -513,38 +513,12 @@ export default function PartenairesPage() {
           </section>
         ) : (
           <div className="space-y-14">
-            {/* 1. ALLIÉS */}
+            {/* 1. MEMBRES ACTIFS */}
             <section>
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                    1. Alliés du réseau
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Organisations syndicales, faîtières mutualistes, fédérations professionnelles et associations alliées du plaidoyer.
-                  </p>
-                </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#006837]/10 text-[#006837] dark:bg-[#0d5c46] dark:text-[#4ade80]">
-                  {filterList(ALLIES).length} organismes
-                </span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filterList(ALLIES).map((org) => (
-                  <PartnerCard
-                    key={org.slug}
-                    org={org}
-                    onSelect={(o) => setSelectedOrg(o)}
-                  />
-                ))}
-              </div>
-            </section>
-
-            {/* 2. MEMBRES ACTIFS */}
-            <section>
-              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
-                <div>
-                  <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                    2. Membres actifs
+                    1. Membres actifs
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
                     Les 5 organisations piliers assurant la gouvernance, la coordination et l&apos;animation des groupes thématiques d&apos;INSP!R Sénégal.
@@ -565,7 +539,33 @@ export default function PartenairesPage() {
               </div>
             </section>
 
-            {/* 3. PARTENAIRES */}
+            {/* 2. ALLIÉS */}
+            <section>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+                <div>
+                  <h2 className="text-2xl font-black text-slate-900 dark:text-white">
+                    2. Alliés du réseau
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                    Organisations syndicales, faîtières mutualistes, fédérations professionnelles et associations alliées du plaidoyer.
+                  </p>
+                </div>
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#006837]/10 text-[#006837] dark:bg-[#0d5c46] dark:text-[#4ade80]">
+                  {filterList(ALLIES).length} organismes
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filterList(ALLIES).map((org) => (
+                  <PartnerCard
+                    key={org.slug}
+                    org={org}
+                    onSelect={(o) => setSelectedOrg(o)}
+                  />
+                ))}
+              </div>
+            </section>
+
+            {/* 3. PARTENAIRES TECHNIQUES ET FINANCIERS */}
             <section>
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <div>
@@ -591,15 +591,15 @@ export default function PartenairesPage() {
               </div>
             </section>
 
-            {/* 4. PARTENAIRES INSTITUTIONNELS */}
+            {/* 4. RELATIONS INSTITUTIONNELLES ET RÉSEAUX INTERNATIONAUX */}
             <section>
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                    4. Relations institutionnelles et réseau international
+                    4. Relations institutionnelles et réseaux internationaux
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Institutions publiques nationales (DGPSN, Ministère de la Famille, de l&apos;Action sociale et des Solidarités) et réseau international INSP!R associés aux tables rondes, à la loi d&apos;orientation et à la carte interactive.
+                    Institutions publiques nationales (DGPSN, Ministère de la Famille, de l&apos;Action sociale et des Solidarités) et réseaux internationaux associés aux tables rondes, à la loi d&apos;orientation et au plaidoyer.
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-200/80 text-slate-700 dark:bg-[#1e3a5f] dark:text-[#93c5fd]">
@@ -656,35 +656,35 @@ export default function PartenairesPage() {
       {/* Lightbox plein écran */}
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#071526] border border-white/20 rounded-3xl overflow-hidden shadow-2xl"
+            className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto bg-[#071526] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative max-h-[75vh] bg-black flex items-center justify-center">
+            <div className="relative bg-black flex items-center justify-center p-2">
               <img
                 src={lightbox.src}
                 alt={lightbox.title}
-                className="max-h-[75vh] w-auto object-contain"
+                className="max-h-[60vh] w-auto max-w-full object-contain"
               />
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
-                className="absolute top-4 right-4 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                className="absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer"
                 style={{ backgroundColor: "#006837", color: "#ffffff" }}
               >
                 Fermer ✕
               </button>
             </div>
-            <div className="p-5 text-white">
+            <div className="p-4 text-white">
               {lightbox.subtitle && (
                 <p className="text-xs font-bold text-emerald-400">
                   {lightbox.subtitle}
                 </p>
               )}
-              <h3 className="text-base font-black mt-0.5">{lightbox.title}</h3>
+              <h3 className="text-sm sm:text-base font-black mt-0.5">{lightbox.title}</h3>
             </div>
           </div>
         </div>

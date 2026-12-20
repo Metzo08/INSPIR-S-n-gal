@@ -104,7 +104,7 @@ const GALSEN_14_REGIONS: GalsenRegionPin[] = [
     btnX: 342,
     btnY: 218,
     fillColor: "#0284c7",
-    zone: "Zone Ouest • Coordination nationale GRAIM",
+    zone: "Zone Ouest • Siège de coordination INSP!R Sénégal",
   },
   {
     pcode: "SN03",
@@ -294,7 +294,10 @@ export default function CartePage() {
       : `${selectedCVC.summary} Départements couverts : ${activeGalsenGeo.departements.join(", ")}.`;
 
   const heroBgImage =
-    selectedRegion === "ALL" ? "/bulletins/b8_36.png" : selectedCVC.image;
+    selectedRegion === "ALL" ? "/bulletins/cvc/cvc-thies.png" : selectedCVC.image;
+
+  const isNationalCvcIllustration =
+    selectedCVC.image.startsWith("/bulletins/b3/p4_");
 
   const heroGallery =
     selectedRegion === "ALL"
@@ -304,26 +307,28 @@ export default function CartePage() {
             label: "CVC Saint-Louis • Rapport alternatif",
           },
           {
-            src: "/bulletins/b8_36.png",
-            label: "Tournée CVC Déc. 2025 • 5 régions",
+            src: "/bulletins/cvc/cvc-thies.png",
+            label: "CVC Thiès • Coorkat FM 90.2",
           },
           {
-            src: "/bulletins/b8_38.jpg",
-            label: "Émissions radios communautaires",
+            src: "/bulletins/cvc/cvc-saint-louis.png",
+            label: "CVC Saint-Louis • Sud-FM",
           },
         ]
       : [
           {
             src: selectedCVC.image,
-            label: `${selectedCVC.name} • Terrain`,
+            label: isNationalCvcIllustration
+              ? `${selectedCVC.name} • Dispositif national 14 CVC`
+              : `${selectedCVC.name} • Terrain (${selectedCVC.radioPartner || selectedCVC.region})`,
           },
           {
-            src: "/bulletins/b8_36.png",
-            label: "Suivi citoyen des politiques publiques",
+            src: "/bulletins/cvc/cvc-thies.png",
+            label: "Émissions radios des CVC (Bulletin n°4)",
           },
           {
             src: "/bulletins/b9_42.png",
-            label: "Réseau national des 14 CVC",
+            label: "Suivi citoyen des politiques publiques",
           },
         ];
 
@@ -897,34 +902,34 @@ export default function CartePage() {
       {/* Lightbox plein écran */}
       {lightboxImage && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
           onClick={() => setLightboxImage(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#071526] border border-white/20 rounded-3xl overflow-hidden shadow-2xl"
+            className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto bg-[#071526] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative max-h-[75vh] bg-black flex items-center justify-center">
+            <div className="relative bg-black flex items-center justify-center p-2">
               <img
                 src={lightboxImage.src}
                 alt={lightboxImage.title}
-                className="max-h-[75vh] w-auto object-contain"
+                className="max-h-[60vh] w-auto max-w-full object-contain"
               />
               <button
                 type="button"
                 onClick={() => setLightboxImage(null)}
-                className="absolute top-4 right-4 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                className="absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer"
                 style={{ backgroundColor: "#006837", color: "#ffffff" }}
               >
                 Fermer ✕
               </button>
             </div>
-            <div className="p-5 flex items-center justify-between gap-4 text-white">
+            <div className="p-4 flex items-center justify-between gap-4 text-white">
               <div>
                 <p className="text-xs font-bold text-emerald-400">
                   {lightboxImage.subtitle}
                 </p>
-                <h3 className="text-base font-black mt-0.5">
+                <h3 className="text-sm sm:text-base font-black mt-0.5">
                   {lightboxImage.title}
                 </h3>
               </div>

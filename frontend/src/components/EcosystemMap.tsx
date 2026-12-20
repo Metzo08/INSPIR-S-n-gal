@@ -15,8 +15,14 @@ export default function EcosystemMap() {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [selectedOrg, setSelectedOrg] = useState<Organization | null>(null);
 
+  // Exclure INSP!R International des orbites : seul INSP!R Sénégal figure au centre de la carte
+  const mapOrganizations = useMemo(
+    () => ORGANIZATIONS.filter((o) => o.slug !== "inspir-int"),
+    []
+  );
+
   const filteredOrgs = useMemo(() => {
-    return ORGANIZATIONS.filter((o) => {
+    return mapOrganizations.filter((o) => {
       if (filter !== "ALL" && o.category !== filter) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
@@ -29,16 +35,16 @@ export default function EcosystemMap() {
       }
       return true;
     });
-  }, [filter, search]);
+  }, [mapOrganizations, filter, search]);
 
   // Calcul des coordonnées sur 3 orbites concentriques autour du centre (500, 360)
   const nodes = useMemo(() => {
     const cx = 500;
     const cy = 360;
 
-    const ring1 = ORGANIZATIONS.filter((o) => o.category === "MEMBRE_ACTIF");
-    const ring2 = ORGANIZATIONS.filter((o) => o.category === "PARTENAIRE");
-    const ring3 = ORGANIZATIONS.filter(
+    const ring1 = mapOrganizations.filter((o) => o.category === "MEMBRE_ACTIF");
+    const ring2 = mapOrganizations.filter((o) => o.category === "PARTENAIRE");
+    const ring3 = mapOrganizations.filter(
       (o) => o.category === "ALLIE" || o.category === "INSTITUTIONNEL"
     );
 
@@ -63,7 +69,7 @@ export default function EcosystemMap() {
       ...placeRing(ring2, 275, 198, -30),
       ...placeRing(ring3, 415, 285, -75),
     ];
-  }, []);
+  }, [mapOrganizations]);
 
   const nodeMap = useMemo(() => {
     const m = new Map<string, { org: Organization; x: number; y: number }>();
@@ -117,11 +123,11 @@ export default function EcosystemMap() {
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {(
             [
-              { id: "ALL", label: `Tous (${ORGANIZATIONS.length})` },
-              { id: "MEMBRE_ACTIF", label: "Membres actifs (5)" },
-              { id: "PARTENAIRE", label: "Partenaires (3)" },
-              { id: "ALLIE", label: "Alliés (11)" },
-              { id: "INSTITUTIONNEL", label: "Institutionnels (3)" },
+              { id: "ALL", label: `Tous (${mapOrganizations.length})` },
+              { id: "MEMBRE_ACTIF", label: `Membres actifs (${mapOrganizations.filter((o) => o.category === "MEMBRE_ACTIF").length})` },
+              { id: "ALLIE", label: `Alliés (${mapOrganizations.filter((o) => o.category === "ALLIE").length})` },
+              { id: "PARTENAIRE", label: `Partenaires (${mapOrganizations.filter((o) => o.category === "PARTENAIRE").length})` },
+              { id: "INSTITUTIONNEL", label: `Institutionnels (${mapOrganizations.filter((o) => o.category === "INSTITUTIONNEL").length})` },
             ] as const
           ).map((tab) => (
             <button
@@ -284,15 +290,14 @@ export default function EcosystemMap() {
             );
           })}
 
-          {/* Nœud central : INSP!R Sénégal */}
+          {/* Nœud central unique : INSP!R Sénégal */}
           <g
             transform="translate(500, 360)"
             className="cursor-pointer"
-            onClick={() =>
-              setSelectedOrg(
-                ORGANIZATIONS.find((o) => o.slug === "inspir-int") || null
-              )
-            }
+            onClick={(e) => {
+              e.stopPropagation();
+              setHoveredSlug(null);
+            }}
           >
             <circle
               r="52"

@@ -401,19 +401,21 @@ export default function MobilisationPage() {
               </div>
             </div>
 
-            {/* Right: Formulaire d'engagement citoyen */}
+            {/* Right: Formulaire d'engagement citoyen (compact et lisible) */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-[#f8fafc] dark:bg-[#0b192c] border border-slate-200/80 dark:border-[#223c61] p-6 sm:p-8 space-y-5">
-                <div className="text-xs font-semibold text-[#006837] dark:text-emerald-400">
-                  Formulaire d&apos;engagement citoyen ou syndical
+              <div className="rounded-2xl sm:rounded-3xl bg-[#f8fafc] dark:bg-[#0b192c] border border-slate-200/80 dark:border-[#223c61] p-5 sm:p-6 space-y-4">
+                <div>
+                  <div className="text-xs font-semibold text-[#006837] dark:text-emerald-400">
+                    Formulaire d&apos;engagement citoyen ou syndical
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+                    Rejoindre la mobilisation INSP!R Sénégal
+                  </h3>
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                  Rejoindre la mobilisation INSP!R Sénégal
-                </h3>
 
                 {volunteerSubmitted ? (
-                  <div className="animate-drawer-enter rounded-2xl bg-[#006837]/10 border border-[#006837]/30 p-5 text-center space-y-2">
-                    <div className="font-bold text-slate-900 dark:text-white">
+                  <div className="animate-drawer-enter rounded-2xl bg-[#006837]/10 border border-[#006837]/30 p-4 text-center space-y-1.5">
+                    <div className="font-bold text-sm text-slate-900 dark:text-white">
                       Demande transmise avec succès
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300">
@@ -422,7 +424,7 @@ export default function MobilisationPage() {
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleVolunteerSubmit} className="space-y-4">
+                  <form onSubmit={handleVolunteerSubmit} className="space-y-3">
                     <div>
                       <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                         Nom complet ou organisation *
@@ -433,10 +435,10 @@ export default function MobilisationPage() {
                         value={volunteerName}
                         onChange={(e) => setVolunteerName(e.target.value)}
                         placeholder="Ex. Fatou Diouf / Mutuelle de santé..."
-                        className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                        className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3 py-2 text-sm text-slate-900 dark:text-white"
                       />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                           Courriel ou téléphone *
@@ -447,7 +449,7 @@ export default function MobilisationPage() {
                           value={volunteerContact}
                           onChange={(e) => setVolunteerContact(e.target.value)}
                           placeholder="email@domaine.sn ou +221 77..."
-                          className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                          className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3 py-2 text-sm text-slate-900 dark:text-white"
                         />
                       </div>
                       <div>
@@ -457,7 +459,7 @@ export default function MobilisationPage() {
                         <select
                           value={volunteerRegion}
                           onChange={(e) => setVolunteerRegion(e.target.value)}
-                          className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                          className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3 py-2 text-sm text-slate-900 dark:text-white"
                         >
                           {CVC_REGIONS.map((r) => (
                             <option key={r.id} value={r.region}>
@@ -474,7 +476,7 @@ export default function MobilisationPage() {
                       <select
                         value={volunteerMode}
                         onChange={(e) => setVolunteerMode(e.target.value)}
-                        className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                        className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-3 py-2 text-sm text-slate-900 dark:text-white"
                       >
                         <option>Rejoindre une cellule de veille citoyenne</option>
                         <option>Devenir organisation alliée d&apos;INSP!R Sénégal</option>
@@ -484,7 +486,7 @@ export default function MobilisationPage() {
                     </div>
                     <button
                       type="submit"
-                      className="btn-tactile w-full rounded-full font-semibold py-3 text-sm text-white bg-[#006837] hover:bg-[#00542c] cursor-pointer"
+                      className="btn-tactile w-full rounded-full font-semibold py-2.5 text-sm text-white bg-[#006837] hover:bg-[#00542c] cursor-pointer"
                     >
                       Envoyer mon engagement →
                     </button>
@@ -496,15 +498,15 @@ export default function MobilisationPage() {
         </div>
       </section>
 
-      {/* MODALE DE SIGNATURE RÉELLE (PostgreSQL) */}
+      {/* MODALE DE SIGNATURE RÉELLE (compacte et responsive) */}
       {signingPetition && (
         <div
           onClick={() => setSigningPetition(null)}
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-modal-enter max-w-lg w-full rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-700 p-6 sm:p-8 shadow-2xl space-y-5"
+            className="animate-modal-enter max-w-md w-full max-h-[90vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4 my-auto"
           >
             <div className="space-y-1">
               <span className="text-xs font-bold text-[#006837] dark:text-emerald-400">

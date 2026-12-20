@@ -168,7 +168,7 @@ export default function OfficialVideoCard({
             {[
               {
                 title: 'Coordination opérationnelle',
-                desc: 'Pilotage depuis le siège du GRAIM à Thiès en lien avec les 21 organisations.',
+                desc: "Pilotage de la coordination nationale d'INSP!R Sénégal en lien avec les organisations membres et alliées.",
               },
               {
                 title: 'Animation des 14 CVC régionales',
