@@ -298,6 +298,42 @@ async function searchWebLive(query: string): Promise<{ snippets: string[]; sourc
   const timeout = setTimeout(() => controller.abort(), 4500);
 
   try {
+    const braveKey = process.env.BRAVE_SEARCH_API_KEY;
+    if (braveKey) {
+      try {
+        const braveRes = await fetch(
+          `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(
+            enrichedQuery
+          )}&count=4&search_lang=fr&country=SN`,
+          {
+            signal: controller.signal,
+            headers: {
+              Accept: "application/json",
+              "X-Subscription-Token": braveKey,
+            },
+          }
+        );
+        if (braveRes.ok) {
+          const bData = (await braveRes.json()) as {
+            web?: { results?: Array<{ title?: string; url?: string; description?: string }> };
+          };
+          for (const r of (bData.web?.results || []).slice(0, 4)) {
+            const title = decodeHtmlEntities(r.title || "");
+            const desc = decodeHtmlEntities((r.description || "").replace(/<[^>]+>/g, ""));
+            if (r.url && title && desc) {
+              snippets.push(`[Web] ${title} : ${desc}`);
+              sources.push({ title: title.slice(0, 70), url: r.url, type: "web" });
+            }
+          }
+          if (snippets.length > 0) {
+            return { snippets, sources };
+          }
+        }
+      } catch {
+        // Fallback DuckDuckGo / Wikipedia si Brave indisponible
+      }
+    }
+
     const [wikiRes, ddgRes] = await Promise.allSettled([
       fetch(
         `https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
@@ -401,6 +437,66 @@ function buildSystemContext(platformFacts: string[], webSnippets: string[]): str
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+async function askOpenAICompatibleLLM(
+  systemPrompt: string,
+  history: ChatMessage[],
+  message: string
+): Promise<{ reply: string; model: string } | null> {
+  const apiKey = process.env.LLM_API_KEY || process.env.GROQ_API_KEY || process.env.OPENAI_API_KEY;
+  if (!apiKey) return null;
+
+  const baseUrl = (
+    process.env.LLM_BASE_URL ||
+    (process.env.GROQ_API_KEY ? "https://api.groq.com/openai/v1" : "https://api.openai.com/v1")
+  ).replace(/\/+$/, "");
+
+  const model =
+    process.env.LLM_MODEL ||
+    (baseUrl.includes("groq.com") ? "llama-3.3-70b-versatile" : "gpt-4o-mini");
+
+  const messages = [
+    { role: "system", content: systemPrompt },
+    ...history.slice(-6).map((m) => ({
+      role: m.role === "assistant" ? "assistant" : "user",
+      content: m.content,
+    })),
+    { role: "user", content: message },
+  ];
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 16000);
+  try {
+    const res = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.3,
+        max_tokens: 750,
+      }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const reply = (data.choices?.[0]?.message?.content || "")
+      .replace(/—/g, ",")
+      .replace(/[★☆✨⭐]/g, "")
+      .trim();
+    if (!reply) return null;
+    return { reply, model };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function askGeminiWithGrounding(
@@ -571,10 +667,23 @@ export async function POST(req: Request) {
         : { snippets: [], sources: [] };
 
     const systemPrompt = buildSystemContext(platform.facts, web.snippets);
+
+    // 1. Priorité Gemini 2.5 Flash (+ Google Search Grounding) si GEMINI_API_KEY configurée
+    // 2. Sinon LLM OpenAI-compatible (LLM_API_KEY / Groq / OpenAI) avec RAG INSP!R + Brave Search
+    // 3. Fallback intelligent hors-ligne garanti 100% disponible
     const geminiResult = await askGeminiWithGrounding(systemPrompt, history, message);
+    const openAiResult = !geminiResult
+      ? await askOpenAICompatibleLLM(systemPrompt, history, message)
+      : null;
+
+    const llmUsed = Boolean(geminiResult || openAiResult);
+    const llmModel = geminiResult
+      ? "gemini-2.5-flash"
+      : openAiResult?.model || "rag-local";
 
     const reply =
       geminiResult?.reply ||
+      openAiResult?.reply ||
       buildSmartFallbackReply(message, platform.facts, web.snippets);
 
     const allSources: SourceLink[] = [
@@ -598,6 +707,8 @@ export async function POST(req: Request) {
         (geminiResult?.webSources && geminiResult.webSources.length > 0) ||
           web.sources.length > 0
       ),
+      llmUsed,
+      model: llmModel,
     });
   } catch (err) {
     console.error("[api/assistant] error:", err);
