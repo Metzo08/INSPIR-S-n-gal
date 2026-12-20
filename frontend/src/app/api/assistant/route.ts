@@ -301,10 +301,14 @@ async function searchWebLive(query: string): Promise<{ snippets: string[]; sourc
     const braveKey = process.env.BRAVE_SEARCH_API_KEY;
     if (braveKey) {
       try {
+        const compactKws = extractKeywords(query).slice(0, 6).join(" ");
+        const braveQuery = compactKws
+          ? `${compactKws} Sénégal protection sociale`
+          : enrichedQuery.slice(0, 120);
         const braveRes = await fetch(
           `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(
-            enrichedQuery
-          )}&count=4&search_lang=fr&country=SN`,
+            braveQuery
+          )}&count=4&search_lang=fr`,
           {
             signal: controller.signal,
             headers: {
