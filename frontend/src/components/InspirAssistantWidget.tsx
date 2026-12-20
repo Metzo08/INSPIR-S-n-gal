@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Bot,
   ExternalLink,
   Globe,
   Loader2,
-  MessageCircle,
   RotateCcw,
   Send,
   X,
 } from "lucide-react";
+
+const ASSISTANT_AVATAR = "/images/assistant-social-virtuel.jpg";
 
 interface SourceLink {
   title: string;
@@ -39,7 +39,7 @@ const WELCOME_MSG: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Bonjour ! Je suis l'Assistant social d'INSP!R Sénégal. Je connais toute la plateforme (25 membres, 4 missions, 5 groupes de plaidoyer, CVC, bulletins n°3 et n°4) et j'ai accès à internet pour répondre à toutes vos questions sur la protection sociale au Sénégal. Comment puis-je vous aider ?",
+    "Bonjour ! Je suis votre Assistant social virtuel d'INSP!R Sénégal. Je connais toute la plateforme (25 membres, 4 missions, 5 groupes de plaidoyer, CVC, bulletins n°3 et n°4) et j'ai accès à internet pour répondre à toutes vos questions sur la protection sociale au Sénégal. Comment puis-je vous aider ?",
   sources: [
     { title: "Missions & plaidoyer", url: "/plaidoyers", type: "plateforme" },
     { title: "Membres & partenaires", url: "/partenaires", type: "plateforme" },
@@ -125,19 +125,23 @@ export default function InspirAssistantWidget() {
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
       {open && (
         <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[80dvh] rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
-          {/* En-tête Assistant Social */}
+          {/* En-tête Assistant Social Virtuel */}
           <div className="keep-white-text shrink-0 bg-gradient-to-r from-[#0b2545] to-[#006837] px-4 py-3.5 text-white flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-                <Bot className="w-5 h-5 text-emerald-300" />
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="relative shrink-0">
+                <img
+                  src={ASSISTANT_AVATAR}
+                  alt="Assistant social virtuel INSP!R Sénégal"
+                  className="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white/50 shadow-md"
+                />
+                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#0b2545]" />
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-extrabold leading-tight truncate">
-                  Assistant social INSP!R
+                  Assistant social virtuel
                 </p>
                 <p className="text-[11px] text-emerald-200 flex items-center gap-1 truncate">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-                  Plateforme &amp; recherche internet actives
+                  INSP!R Sénégal • En ligne &amp; recherche web
                 </p>
               </div>
             </div>
@@ -189,10 +193,17 @@ export default function InspirAssistantWidget() {
             {messages.map((m) => (
               <div
                 key={m.id}
-                className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
+                className={`flex items-end gap-2 ${m.role === "user" ? "justify-end" : "justify-start"}`}
               >
+                {m.role === "assistant" && (
+                  <img
+                    src={ASSISTANT_AVATAR}
+                    alt="Assistant social virtuel"
+                    className="w-7 h-7 rounded-full object-cover object-top shrink-0 ring-1 ring-emerald-200 dark:ring-emerald-800 shadow-2xs"
+                  />
+                )}
                 <div
-                  className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
+                  className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line ${
                     m.role === "user"
                       ? "keep-white-text bg-[#006837] text-white rounded-br-md"
                       : "bg-white dark:bg-[#0b192c] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-bl-md shadow-2xs"
@@ -236,9 +247,16 @@ export default function InspirAssistantWidget() {
             ))}
 
             {loading && (
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 px-2">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#006837]" />
-                <span>Recherche sur la plateforme et sur internet...</span>
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
+                <img
+                  src={ASSISTANT_AVATAR}
+                  alt="Assistant social virtuel"
+                  className="w-7 h-7 rounded-full object-cover object-top shrink-0 ring-1 ring-emerald-200 dark:ring-emerald-800"
+                />
+                <div className="inline-flex items-center gap-2 rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-800 px-3 py-2">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#006837]" />
+                  <span>Je recherche sur la plateforme et sur internet...</span>
+                </div>
               </div>
             )}
 
@@ -291,22 +309,32 @@ export default function InspirAssistantWidget() {
         </div>
       )}
 
-      {/* Bouton flottant d'ouverture */}
+      {/* Bouton flottant d'ouverture avec visage humain */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Ouvrir l'Assistant social INSP!R Sénégal"
-        className="keep-white-text inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#006837] to-[#0b2545] hover:brightness-110 text-white font-bold px-4 sm:px-5 py-3 shadow-xl border border-white/20 cursor-pointer transition-transform active:scale-95"
+        aria-label="Ouvrir l'Assistant social virtuel INSP!R Sénégal"
+        className="keep-white-text inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#006837] to-[#0b2545] hover:brightness-110 text-white font-bold pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xl border border-white/25 cursor-pointer transition-transform active:scale-95"
       >
         {open ? (
-          <>
+          <div className="flex items-center gap-2 px-2.5 py-1.5">
             <X className="w-5 h-5" />
             <span className="text-xs sm:text-sm">Fermer</span>
-          </>
+          </div>
         ) : (
           <>
-            <MessageCircle className="w-5 h-5 text-emerald-300" />
-            <span className="text-xs sm:text-sm">Assistant social INSP!R</span>
+            <div className="relative shrink-0">
+              <img
+                src={ASSISTANT_AVATAR}
+                alt="Assistant social virtuel INSP!R Sénégal"
+                className="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white/80 shadow-sm"
+              />
+              <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#006837]" />
+            </div>
+            <div className="text-left leading-tight">
+              <span className="block text-xs sm:text-sm font-extrabold">Assistant social virtuel</span>
+              <span className="block text-[10px] text-emerald-200 font-medium">INSP!R Sénégal • En ligne</span>
+            </div>
           </>
         )}
       </button>
