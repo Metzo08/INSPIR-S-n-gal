@@ -30,7 +30,7 @@ function normalize(str: string): string {
 
 function decodeHtmlEntities(str: string): string {
   return str
-    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&#0*39;|&#x27;|&apos;/gi, "'")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
@@ -533,8 +533,11 @@ async function askGeminiWithGrounding(
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents,
-          tools: [{ google_search: {} }],
-          generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
+          generationConfig: {
+            temperature: 0.35,
+            maxOutputTokens: 1000,
+            thinkingConfig: { thinkingBudget: 0 },
+          },
         }),
       }
     );
