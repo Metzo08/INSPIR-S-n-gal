@@ -334,10 +334,10 @@ export default function CartePage() {
         ];
 
   return (
-    <div className="min-h-screen bg-[#f4f7f9] dark:bg-[#06101e] text-slate-900 dark:text-white" suppressHydrationWarning>
-      <div className="max-w-[1360px] mx-auto px-3 sm:px-8 py-6 sm:py-10 space-y-8 sm:space-y-12 w-full min-w-0 max-w-full overflow-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-[#f4f7f9] dark:bg-[#06101e] text-slate-900 dark:text-white" suppressHydrationWarning>
+      <div className="max-w-[1360px] mx-auto px-3 sm:px-8 py-5 sm:py-10 space-y-6 sm:space-y-12 w-full min-w-0">
         {/* HERO DYNAMIQUE EFFET WOW SELON LA RÉGION / LE TITRE */}
-        <section className="keep-white-text relative rounded-2xl sm:rounded-[2rem] overflow-hidden border border-slate-200/80 dark:border-white/15 shadow-2xl min-h-[360px] sm:min-h-[420px] flex flex-col justify-between w-full min-w-0 max-w-full">
+        <section className="keep-white-text relative rounded-2xl sm:rounded-[2rem] overflow-hidden border border-slate-200/80 dark:border-white/15 shadow-2xl min-h-[320px] sm:min-h-[420px] flex flex-col justify-between w-full min-w-0">
           <div className="absolute inset-0">
             <img
               key={heroBgImage}
@@ -349,8 +349,8 @@ export default function CartePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#04101f] via-transparent to-[#04101f]/40" />
           </div>
 
-          <div className="relative z-10 p-4 sm:p-8 lg:p-12 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
+          <div className="relative z-10 p-4 sm:p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center min-w-0">
+            <div className="lg:col-span-7 space-y-3 sm:space-y-4 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wide shadow-md"
@@ -433,7 +433,7 @@ export default function CartePage() {
             </div>
 
             {/* Mosaïque visuelle dynamique à droite du Hero */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() =>
@@ -491,9 +491,9 @@ export default function CartePage() {
         </section>
 
         {/* SECTION 1 : Vraie carte géographique du Sénégal et des 14 CVC */}
-        <section className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start w-full min-w-0 max-w-full overflow-hidden">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start w-full min-w-0">
           {/* Colonne gauche : Vraie carte du Sénégal avec boutons cliquables géolocalisés */}
-          <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0b1d35] border border-slate-200/90 dark:border-white/20 p-4 sm:p-6 shadow-xs w-full min-w-0 max-w-full overflow-hidden">
+          <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0b1d35] border border-slate-200/90 dark:border-white/20 p-3.5 sm:p-6 shadow-xs w-full min-w-0 overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <div className="inline-flex items-center gap-2 text-[11px] font-bold text-[#006837] dark:text-emerald-400 mb-0.5">
@@ -523,8 +523,8 @@ export default function CartePage() {
               </button>
             </div>
 
-            {/* Barre des 14 boutons régionaux synchronisés avec la carte (scroll fluide sur mobile) */}
-            <div className="flex items-center gap-1.5 mb-4 pb-2.5 border-b border-slate-200/80 dark:border-white/10 overflow-x-auto w-full min-w-0">
+            {/* Barre des 14 boutons régionaux synchronisés avec la carte (wrap propre sur mobile, zéro débordement) */}
+            <div className="flex flex-wrap items-center gap-1.5 mb-4 pb-2.5 border-b border-slate-200/80 dark:border-white/10 w-full min-w-0">
               {GALSEN_14_REGIONS.map((r) => {
                 const isActive =
                   selectedRegion === r.region ||
@@ -714,9 +714,9 @@ export default function CartePage() {
           </div>
 
           {/* Colonne droite : Détail de la CVC sélectionnée + Données GalsenAPI + Organisations */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6 w-full min-w-0">
             {selectedCVC && (
-              <div className="rounded-3xl bg-white dark:bg-[#10233d] border border-slate-200/90 dark:border-white/25 overflow-hidden shadow-xs">
+              <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#10233d] border border-slate-200/90 dark:border-white/25 overflow-hidden shadow-xs w-full min-w-0">
                 <div
                   className="keep-white-text relative h-52 w-full cursor-pointer group"
                   onClick={() =>
@@ -744,21 +744,21 @@ export default function CartePage() {
                       Cliquer pour agrandir
                     </span>
                   </div>
-                  <div className="absolute bottom-3 left-5 right-5 flex items-end justify-between gap-2">
-                    <div>
+                  <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
+                    <div className="min-w-0">
                       <span
                         className="px-2.5 py-0.5 rounded-full text-[11px] font-bold"
                         style={{ backgroundColor: "#006837", color: "#ffffff" }}
                       >
                         {selectedCVC.status}
                       </span>
-                      <h3 className="text-2xl font-black text-white mt-1">
+                      <h3 className="text-xl sm:text-2xl font-black text-white mt-1 leading-tight">
                         {selectedCVC.name}
                       </h3>
                     </div>
                     {selectedCVC.radioPartner && (
                       <span
-                        className="px-3 py-1 rounded-full text-xs font-semibold border border-sky-300/40"
+                        className="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border border-sky-300/40 shrink-0"
                         style={{
                           backgroundColor: "rgba(11, 37, 69, 0.85)",
                           color: "#ffffff",
@@ -770,30 +770,30 @@ export default function CartePage() {
                   </div>
                 </div>
 
-                <div className="p-6 space-y-4">
+                <div className="p-4 sm:p-6 space-y-4">
                   {/* Indicateurs territoriaux GalsenAPI de la région */}
-                  <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#f4f7f9] dark:bg-[#081528] border border-slate-200/80 dark:border-white/10 p-3 text-center">
-                    <div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2 rounded-2xl bg-[#f4f7f9] dark:bg-[#081528] border border-slate-200/80 dark:border-white/10 p-2.5 sm:p-3 text-center">
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 truncate">
                         Code GalsenAPI
                       </div>
-                      <div className="text-xs font-black text-[#006837] dark:text-emerald-400">
+                      <div className="text-[11px] sm:text-xs font-black text-[#006837] dark:text-emerald-400 break-words">
                         {activeGalsenGeo.pcode} ({activeGalsenGeo.isoCode})
                       </div>
                     </div>
-                    <div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
-                        Population (RGPH-5)
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                        Population
                       </div>
-                      <div className="text-xs font-black text-slate-900 dark:text-white">
+                      <div className="text-[11px] sm:text-xs font-black text-slate-900 dark:text-white break-words">
                         {activeGalsenGeo.populationRGPH5}
                       </div>
                     </div>
-                    <div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 truncate">
                         Superficie
                       </div>
-                      <div className="text-xs font-black text-[#2b99d6]">
+                      <div className="text-[11px] sm:text-xs font-black text-[#2b99d6] break-words">
                         {activeGalsenGeo.superficieKm2}
                       </div>
                     </div>
@@ -844,9 +844,9 @@ export default function CartePage() {
             )}
 
             {/* Organisations présentes dans la région sélectionnée */}
-            <div className="rounded-3xl bg-white dark:bg-[#0d1e36] border border-slate-200/90 dark:border-white/15 p-6 shadow-xs">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-black text-slate-900 dark:text-white">
+            <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0d1e36] border border-slate-200/90 dark:border-white/15 p-4 sm:p-6 shadow-xs w-full min-w-0 overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white min-w-0">
                   Organismes intervenant à :{" "}
                   <span className="text-[#006837] dark:text-teal-300">
                     {selectedRegion === "ALL"
@@ -854,7 +854,7 @@ export default function CartePage() {
                       : selectedRegion}
                   </span>
                 </h3>
-                <span className="text-xs text-slate-500 dark:text-slate-400">
+                <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                   {filteredOrgsByRegion.length} organismes
                 </span>
               </div>
@@ -864,9 +864,9 @@ export default function CartePage() {
                     key={org.slug}
                     type="button"
                     onClick={() => setSelectedOrg(org)}
-                    className="w-full text-left rounded-xl bg-[#f4f7f9] dark:bg-[#142b4b] hover:bg-slate-200/70 dark:hover:bg-[#1b3860] border border-slate-200/80 dark:border-white/15 p-3 flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                    className="w-full text-left rounded-xl bg-[#f4f7f9] dark:bg-[#142b4b] hover:bg-slate-200/70 dark:hover:bg-[#1b3860] border border-slate-200/80 dark:border-white/15 p-2.5 sm:p-3 flex items-center justify-between gap-2 sm:gap-3 transition-colors cursor-pointer min-w-0"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                       {org.logoUrl ? (
                         <img
                           src={org.logoUrl}
@@ -878,7 +878,7 @@ export default function CartePage() {
                           {org.initials}
                         </span>
                       )}
-                      <div className="truncate">
+                      <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                           {org.displayName}
                         </p>
@@ -887,7 +887,7 @@ export default function CartePage() {
                         </p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-[#006837]/10 text-[#006837] dark:bg-[#0d5c46] dark:text-[#4ade80] shrink-0">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-[10.5px] font-bold bg-[#006837]/10 text-[#006837] dark:bg-[#0d5c46] dark:text-[#4ade80] shrink-0">
                       {CATEGORY_LABELS[org.category]}
                     </span>
                   </button>
