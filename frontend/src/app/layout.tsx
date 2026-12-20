@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "INSP!R Sénégal — Réseau National Multi-Acteurs de Protection Sociale",
+  title: "INSP!R Sénégal, Réseau National Multi-Acteurs de Protection Sociale",
   description:
     "Plateforme officielle d'INSP!R Sénégal : plaidoyer pour la protection sociale universelle, Cellules de Veille Citoyenne (CVC), pétitions citoyennes, bulletins d'information et carte interactive des partenaires.",
 };

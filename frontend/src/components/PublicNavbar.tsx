@@ -12,14 +12,14 @@ import ThemeToggle from "@/components/ThemeToggle";
  */
 const NAV_ITEMS = [
   { href: "/", label: "Accueil", aliases: ["/"] },
-  { href: "/mot-du-president", label: "Mot du président", aliases: ["/mot-du-president", "/president"] },
+  { href: "/mot-du-president", label: "Présidence", aliases: ["/mot-du-president", "/president"] },
   { href: "/actualites", label: "Actualités", aliases: ["/actualites", "/activities", "/agenda"] },
   { href: "/publications", label: "Publications", aliases: ["/publications", "/blog"] },
   { href: "/mediatheque", label: "Médiathèque", aliases: ["/mediatheque", "/media"] },
   { href: "/plaidoyers", label: "Plaidoyer", aliases: ["/plaidoyers", "/resources", "/about"] },
   { href: "/carte", label: "Carte", aliases: ["/carte"] },
   { href: "/mobilisation", label: "Mobilisation", aliases: ["/mobilisation", "/petitions", "/donate"] },
-  { href: "/partenaires", label: "Membres & partenaires", aliases: ["/partenaires", "/members"] },
+  { href: "/partenaires", label: "Membres", aliases: ["/partenaires", "/members"] },
 ];
 
 export default function PublicNavbar() {
@@ -139,9 +139,9 @@ export default function PublicNavbar() {
           </div>
         </div>
 
-        {/* LIGNE 2 : Menu horizontal principal à gauche | Nous contacter & INSP!R international à droite */}
-        <div className="hidden lg:flex items-center justify-between pb-2.5 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-[13.5px]">
-          <nav className="flex items-center gap-1.5" aria-label="Navigation principale">
+        {/* LIGNE 2 : Menu horizontal principal sur une seule ligne propre */}
+        <div className="hidden lg:flex items-center justify-between gap-4 pb-2.5 pt-1.5 border-t border-slate-100 dark:border-slate-800/80 text-[13px]">
+          <nav className="flex items-center gap-1 flex-nowrap" aria-label="Navigation principale">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item);
               return (
@@ -150,8 +150,8 @@ export default function PublicNavbar() {
                   href={item.href}
                   className={
                     active
-                      ? "keep-white-text px-4 py-1.5 rounded-full bg-[#006837] text-white font-semibold shadow-2xs transition-all"
-                      : "px-3.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-[#006837] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors"
+                      ? "keep-white-text whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#006837] text-white font-semibold shadow-2xs transition-all"
+                      : "whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-[#006837] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors"
                   }
                 >
                   {item.label}
@@ -160,27 +160,27 @@ export default function PublicNavbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-5 text-[13px] font-medium text-slate-600 dark:text-slate-300">
+          <div className="flex items-center gap-4 text-[12.5px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
             <Link
               href="/contact"
-              className={`inline-flex items-center gap-1.5 hover:text-[#006837] transition-colors ${
+              className={`whitespace-nowrap inline-flex items-center gap-1.5 hover:text-[#006837] transition-colors ${
                 pathname === "/contact" ? "text-[#006837] font-bold" : ""
               }`}
             >
-              <svg className="w-4 h-4 text-[#006837]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="w-3.5 h-3.5 text-[#006837] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-              <span>Nous contacter</span>
+              <span>Contact</span>
             </Link>
 
             <a
               href="https://www.inspir.global/fr"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[#2b99d6] transition-colors"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 hover:text-[#2b99d6] transition-colors"
             >
-              <svg className="w-4 h-4 text-[#2b99d6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="w-3.5 h-3.5 text-[#2b99d6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="2" y1="12" x2="22" y2="12" />
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />

@@ -16,7 +16,6 @@ import {
   Download,
   TrendingUp,
   CheckCircle2,
-  Sparkles,
   Globe,
   Activity,
   Lock,
@@ -1238,7 +1237,7 @@ export default function AdminPage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide shadow-md"
                   style={{ backgroundColor: '#006837', color: '#ffffff' }}
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  
                   Back-office super administrateur
                 </span>
                 <span

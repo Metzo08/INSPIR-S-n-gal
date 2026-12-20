@@ -33,7 +33,7 @@ const initialPetitions: PetitionRecord[] = [
     signatures: [
       {
         id: 101,
-        name: "Coordination des 14 CVC — INSP!R Sénégal",
+        name: "Coordination des 14 CVC, INSP!R Sénégal",
         email: "cvc@inspir-senegal.org",
         createdAt: "2026-01-15T09:30:00.000Z",
       },

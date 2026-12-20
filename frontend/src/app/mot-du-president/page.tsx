@@ -14,7 +14,6 @@ import {
   ShieldCheck,
   Users,
   FileText,
-  Sparkles,
   CheckCircle2,
   Download,
   ArrowRight,
@@ -210,7 +209,7 @@ export default function MotDuPresidentPage() {
                 {/* Légende d'instruction */}
                 <div className="mt-3.5 mb-2 flex items-center justify-between text-xs">
                   <span style={{ color: '#e2e8f0' }} className="font-semibold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                    
                     Cliquez sur les photos ci-dessous pour les voir en grand :
                   </span>
                 </div>
@@ -808,33 +807,49 @@ export default function MotDuPresidentPage() {
           <OfficialVideoCard className="mb-8" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-            {filteredTeam.map((member) => (
+            {filteredTeam.map((member) => {
+              const initials = member.name
+                .split(' ')
+                .map((w) => w[0])
+                .join('')
+                .slice(0, 2)
+                .toUpperCase();
+              return (
               <div
                 key={member.name}
-                onClick={() =>
+                onClick={() => {
+                  if (!member.photo) return;
                   openSinglePhoto({
                     src: member.photo,
                     title: member.name,
                     subtitle: `${member.role}, ${member.organization}`,
                     source: 'Galerie officielle INSP!R Sénégal (Bulletins n°3 et n°4)',
-                  })
-                }
-                className="group cursor-pointer rounded-3xl bg-[#f4f7f9] dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] overflow-hidden flex flex-col hover:border-[#006837] transition-all duration-300 hover:-translate-y-1 shadow-2xs hover:shadow-lg"
+                  });
+                }}
+                className={`group rounded-3xl bg-[#f4f7f9] dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] overflow-hidden flex flex-col hover:border-[#006837] transition-all duration-300 hover:-translate-y-1 shadow-2xs hover:shadow-lg ${member.photo ? 'cursor-pointer' : ''}`}
               >
-                <div className="relative h-60 bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <img
-                    src={member.photo}
-                    alt={member.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span
-                      style={{ backgroundColor: '#006837', color: '#ffffff' }}
-                      className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-md"
-                    >
-                      <Maximize2 className="w-3 h-3" /> Agrandir
-                    </span>
-                  </div>
+                <div className="relative h-60 bg-slate-200 dark:bg-slate-800 overflow-hidden flex items-center justify-center">
+                  {member.photo ? (
+                    <>
+                      <img
+                        src={member.photo}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span
+                          style={{ backgroundColor: '#006837', color: '#ffffff' }}
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold shadow-md"
+                        >
+                          <Maximize2 className="w-3 h-3" /> Agrandir
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#006837] to-[#0b2545] text-white flex items-center justify-center text-2xl font-black shadow-md">
+                      {initials}
+                    </div>
+                  )}
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between bg-white dark:bg-[#0b192c]">
                   <div>
@@ -853,7 +868,8 @@ export default function MotDuPresidentPage() {
                   </p>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

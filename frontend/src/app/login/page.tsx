@@ -10,7 +10,6 @@ import {
   PenSquare,
   Send,
   CheckCircle2,
-  Sparkles,
   LogOut,
   Clock,
   XCircle,
@@ -528,7 +527,7 @@ export default function LoginPage() {
               <div className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-10 shadow-xl space-y-6">
                 <div className="border-b border-slate-100 dark:border-[#1d3354] pb-5 space-y-2">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold bg-[#006837]/10 text-[#006837] dark:text-emerald-400 border border-[#006837]/25">
-                    <Sparkles className="w-3.5 h-3.5" />
+                    
                     Grand formulaire de rédaction confort
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">

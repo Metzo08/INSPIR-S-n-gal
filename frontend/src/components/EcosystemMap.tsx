@@ -291,7 +291,7 @@ export default function EcosystemMap() {
             );
           })}
 
-          {/* Nœud central unique : INSP!R Sénégal — ouvre la fiche et le formulaire dédiés */}
+          {/* Nœud central unique : INSP!R Sénégal, ouvre la fiche et le formulaire dédiés */}
           <g
             transform="translate(500, 360)"
             className="cursor-pointer"

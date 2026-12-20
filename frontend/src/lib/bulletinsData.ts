@@ -71,7 +71,7 @@ export const PRESIDENT_DATA = {
     "« La transition juste ne pourra être une réalité que si elle s'appuie sur une protection sociale forte et une approche intégrée de la santé. »",
   editorialBulletin4: [
     "Chers membres, chers alliés, chers partenaires et chers lecteurs,",
-    "La protection sociale est bien plus qu'un ensemble de dispositifs techniques : elle constitue un engagement collectif en faveur de la dignité humaine, de la solidarité et de la justice sociale. Fort de ses 25 membres — 13 membres actifs et 12 alliés — le réseau INSP!R Sénégal interagit avec l'ensemble des acteurs concernés : institutions publiques nationales, collectivités territoriales, syndicats, mutuelles de santé, société civile, partenaires techniques et réseaux internationaux.",
+    "La protection sociale est bien plus qu'un ensemble de dispositifs techniques : elle constitue un engagement collectif en faveur de la dignité humaine, de la solidarité et de la justice sociale. Fort de ses 25 membres, 13 membres actifs et 12 alliés, le réseau INSP!R Sénégal interagit avec l'ensemble des acteurs concernés : institutions publiques nationales, collectivités territoriales, syndicats, mutuelles de santé, société civile, partenaires techniques et réseaux internationaux.",
     "Les derniers mois ont confirmé la pertinence de notre démarche multi-acteurs. À travers nos 5 groupes de plaidoyer et le déploiement des Cellules de veille citoyenne (CVC) dans les régions, des cadres permanents de dialogue, de suivi citoyen et de redevabilité ont été consolidés. Ces actions ont permis d'informer les citoyens sur leurs droits, de renforcer les mutuelles de santé en lien avec la SEN-CSU et de produire des contributions rigoureuses pour la Loi d'orientation relative à la protection sociale.",
     "Ces résultats rappellent une conviction fondatrice : lorsque les citoyens et leurs organisations sont associés aux décisions publiques, les politiques de protection sociale gagnent en efficacité, en transparence et en impact durable. Les communautés ne sont pas de simples bénéficiaires : elles sont des actrices incontournables du changement.",
     "À l'approche du nouveau cycle stratégique 2027-2031, les défis restent importants : pérennisation du financement de la protection sociale, extension de la couverture aux travailleurs de l'économie informelle et aux groupes vulnérables, transition écologique juste et gouvernance locale inclusive.",
@@ -540,7 +540,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Seynabou Gueye",
     role: "Représentante & point focal CNTS",
     organization: "CNTS",
-    photo: "/bulletins/b15_54.jpg",
+    photo: "",
   },
   {
     name: "Aminata",

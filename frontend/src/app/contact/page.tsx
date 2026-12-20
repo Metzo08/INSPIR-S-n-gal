@@ -53,7 +53,7 @@ export default function ContactPage() {
               </h1>
 
               <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-                Contactez le secrétariat exécutif national d&apos;INSP!R Sénégal à Thiès, nos 5 groupes thématiques ou l&apos;une de nos 14 cellules de veille citoyenne régionales.
+                Contactez le secrétariat exécutif national d&apos;INSP!R Sénégal à Thiès, nos 5 groupes de plaidoyer ou l&apos;une de nos Cellules de veille citoyenne régionales.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-bold">
@@ -147,7 +147,7 @@ export default function ContactPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <span className="absolute bottom-2 left-2.5 right-2.5 text-[11px] font-bold text-white leading-tight">
-                  Synergie des 21 organisations
+                  Synergie des 25 membres
                 </span>
               </button>
             </div>

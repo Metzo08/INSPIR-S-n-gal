@@ -204,7 +204,7 @@ export default function MobilisationPage() {
         </div>
       </section>
 
-      {/* SECTION PÉTITIONS CITOYENNES — 100% CONNECTÉE À POSTGRESQL */}
+      {/* SECTION PÉTITIONS CITOYENNES, 100% CONNECTÉE À POSTGRESQL */}
       <section className="mx-auto max-w-[1360px] w-full px-4 sm:px-8 py-14 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>

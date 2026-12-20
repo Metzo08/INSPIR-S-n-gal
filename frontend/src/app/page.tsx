@@ -57,7 +57,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-sm sm:text-lg lg:text-xl text-white/90 leading-relaxed max-w-2xl font-normal">
-                INSP!R Sénégal rassemble <strong>25 membres</strong> (13 membres actifs et 12 alliés) et interagit avec l&apos;ensemble des acteurs concernés — institutions publiques, collectivités, partenaires techniques et réseaux internationaux — pour bâtir une protection sociale universelle, solidaire et durable au Sénégal.
+                INSP!R Sénégal rassemble <strong>25 membres</strong> (13 membres actifs et 12 alliés) et interagit avec l&apos;ensemble des acteurs concernés, institutions publiques, collectivités, partenaires techniques et réseaux internationaux, pour bâtir une protection sociale universelle, solidaire et durable au Sénégal.
               </p>
 
               {/* Boutons d'action épurés adaptés mobile */}

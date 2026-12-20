@@ -63,7 +63,7 @@ export default function Footer() {
                 <strong className="text-slate-900 dark:text-white">Adresse :</strong> Quartier Carrière Thiès, avenue Abdou Aziz Sy Dabakh, rue 1, villa n°59, B.P. 3055, Thiès (Sénégal)
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Téléphone (Coordination — Anna Gueye) :</strong> (+221) 77 554 56 80
+                <strong className="text-slate-900 dark:text-white">Téléphone (Coordination, Anna Gueye) :</strong> (+221) 77 554 56 80
               </p>
               <p>
                 <strong className="text-slate-900 dark:text-white">Réseau international :</strong>{' '}
