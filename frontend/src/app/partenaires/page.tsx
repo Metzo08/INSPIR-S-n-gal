@@ -27,10 +27,10 @@ const PARTNER_HERO_THEMES: Record<
   }
 > = {
   ALL: {
-    badge: "Réseau national multi-acteurs • 18 organismes + 3 partenaires institutionnels",
-    title: "Partenaires, membres actifs et alliés d'INSP!R Sénégal",
+    badge: "Réseau national multi-acteurs • 25 membres (13 actifs & 12 alliés) et partenaires",
+    title: "Membres actifs, alliés et partenaires d'INSP!R Sénégal",
     subtitle:
-      "Découvrez les 21 organisations (membres actifs, alliés thématiques, partenaires internationaux et institutions publiques) qui composent la coalition INSP!R Sénégal. Cliquez sur une fiche pour consulter ses actions et sources officielles.",
+      "Découvrez les membres actifs, les alliés, les partenaires (Union européenne, WSM, MC, DGD) et les institutions publiques (SEN-CSU, DGPSN, MFS) qui composent la coalition INSP!R Sénégal. Cliquez sur une fiche pour consulter ses actions et sources officielles.",
     bgImage: "/bulletins/b12_47.jpg",
     gallery: [
       {
