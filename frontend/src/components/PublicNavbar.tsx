@@ -50,22 +50,22 @@ export default function PublicNavbar() {
       {/* Ligne supérieure fine : dégradé officiel Vert INSP!R (#006837) → Bleu ciel INSP!R (#2B99D6) */}
       <div className="h-1 w-full bg-gradient-to-r from-[#006837] via-[#058247] to-[#2b99d6]" />
 
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
+      <div className="max-w-[1360px] mx-auto px-3 sm:px-8">
         {/* LIGNE 1 : Logo officiel INSP!R Sénégal à gauche | Mode Clair/Sombre & Espace membre unifié à droite */}
-        <div className="flex items-center justify-between py-2.5 gap-2">
-          <Link href="/" className="flex items-center gap-2 sm:gap-3.5 group shrink min-w-0">
+        <div className="flex items-center justify-between py-2 sm:py-2.5 gap-1.5 sm:gap-2">
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-3.5 group shrink min-w-0 overflow-hidden">
             {/* Cartouche officiel du logo INSP!R Sénégal (fond vert #006837, INSP!R blanc/bleu ciel) */}
-            <div className="keep-white-text px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#006837] flex items-center gap-1 shadow-sm group-hover:scale-[1.02] transition-transform shrink-0">
-              <span className="text-base sm:text-xl font-black tracking-tight text-white">
+            <div className="keep-white-text px-2 sm:px-3.5 py-1 sm:py-2 rounded-lg sm:rounded-xl bg-[#006837] flex items-center gap-1 shadow-sm group-hover:scale-[1.02] transition-transform shrink-0">
+              <span className="text-xs sm:text-xl font-black tracking-tight text-white">
                 INSP<span className="text-[#38b6ff]">!</span>R
               </span>
             </div>
             <div className="flex flex-col min-w-0">
-              <div className="flex items-baseline gap-1 sm:gap-1.5 tracking-tight leading-none">
-                <span className="text-lg sm:text-[23px] font-black text-[#006837] dark:text-white">
+              <div className="flex items-baseline gap-1 sm:gap-1.5 tracking-tight leading-none whitespace-nowrap">
+                <span className="text-[15px] sm:text-[23px] font-black text-[#006837] dark:text-white">
                   INSP<span className="text-[#2b99d6]">!</span>R
                 </span>
-                <span className="text-lg sm:text-[23px] font-black text-[#2b99d6]">
+                <span className="text-[15px] sm:text-[23px] font-black text-[#2b99d6]">
                   Sénégal
                 </span>
               </div>
@@ -76,10 +76,10 @@ export default function PublicNavbar() {
           </Link>
 
           {/* Actions haut-droite */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <Link
               href="/recherche"
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-[#10223b] hover:bg-[#006837] hover:text-white text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold transition-colors"
+              className="btn-tactile inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-[#10223b] hover:bg-[#006837] hover:text-white text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 w-8 h-8 md:w-auto md:h-auto md:px-3 md:py-1.5 text-xs font-semibold transition-colors"
               title="Rechercher sur toute la plateforme INSP!R Sénégal"
             >
               <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -94,7 +94,7 @@ export default function PublicNavbar() {
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <Link
                   href="/admin"
-                  className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-[#006837]/10 dark:bg-[#10223b] hover:bg-[#006837] text-[#006837] hover:text-white dark:text-slate-100 border border-[#006837]/25 dark:border-slate-700 px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-semibold"
+                  className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-[#006837]/10 dark:bg-[#10223b] hover:bg-[#006837] text-[#006837] hover:text-white dark:text-slate-100 border border-[#006837]/25 dark:border-slate-700 px-2.5 sm:px-4 py-1.5 text-xs sm:text-[13px] font-semibold"
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                   <span className="hidden sm:inline">{user.firstName || "Espace membre"}</span>
@@ -110,7 +110,7 @@ export default function PublicNavbar() {
             ) : (
               <Link
                 href="/login"
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-[#10223b] hover:bg-[#006837] hover:text-white dark:hover:bg-[#006837] text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 px-3 sm:px-4 py-1.5 text-xs sm:text-[13px] font-semibold"
+                className="btn-tactile inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-[#10223b] hover:bg-[#006837] hover:text-white dark:hover:bg-[#006837] text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 w-8 h-8 sm:w-auto sm:h-auto sm:px-4 sm:py-1.5 text-xs sm:text-[13px] font-semibold"
                 title="Accéder à l'espace membre et administration"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -125,7 +125,7 @@ export default function PublicNavbar() {
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
               aria-label="Ouvrir le menu"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

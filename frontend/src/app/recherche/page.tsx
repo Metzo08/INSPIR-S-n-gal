@@ -159,11 +159,17 @@ export default function RecherchePage() {
                   href={`/partenaires/${org.slug}`}
                   className="flex items-center gap-3 rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-800 p-4 hover:border-[#006837] transition-colors"
                 >
-                  <img
-                    src={org.logoUrl}
-                    alt={org.shortName}
-                    className="w-12 h-12 rounded-xl object-contain bg-white p-1 border border-slate-200 shrink-0"
-                  />
+                  {org.logoUrl ? (
+                    <img
+                      src={org.logoUrl}
+                      alt={org.shortName}
+                      className="w-12 h-12 rounded-xl object-contain bg-white p-1 border border-slate-200 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-xs bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#006837] dark:text-emerald-300 shrink-0">
+                      {org.initials || (org.shortName || org.displayName).slice(0, 4)}
+                    </div>
+                  )}
                   <div className="min-w-0">
                     <p className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
                       {org.displayName}

@@ -24,7 +24,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   }, [theme, mounted]);
 
   if (!mounted) {
-    return <div className={`w-9 h-9 ${className}`} aria-hidden />;
+    return <div className={`w-8 h-8 sm:w-9 sm:h-9 ${className}`} aria-hidden />;
   }
 
   return (
@@ -33,7 +33,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}
       title={theme === "dark" ? "Passer en mode clair" : "Passer en mode sombre"}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className={`inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#10223b] text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-[#162d4c] shadow-2xs transition-all ${className}`}
+      className={`inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#10223b] text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-[#162d4c] shadow-2xs transition-all ${className}`}
     >
       {theme === "light" ? (
         /* Icône Lune pour passer en mode sombre */
