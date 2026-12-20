@@ -492,7 +492,7 @@ export const ORGANIZATIONS: Organization[] = [
     thematic: "Mutuelles de santé communautaires & CSU",
     thematicGroup: "Assurance santé et protection sociale",
     description:
-      "Faîtière nationale des mutuelles de santé communautaires du Sénégal et membre actif d'INSP!R Sénégal, l'UNAMUSC a son siège national à Kaolack et mobilise les acteurs mutualistes sur l'ensemble des 14 régions pour rendre effective la Couverture Sanitaire Universelle (CSU).",
+      "Faîtière nationale des mutuelles de santé communautaires du Sénégal et membre actif d'INSP!R Sénégal, l'UNAMUSC a son siège national à Kaolack et mobilise les acteurs mutualistes sur l'ensemble des 14 régions pour rendre effective la Couverture Sanitaire Universelle (CSU) et accompagner la digitalisation des mutuelles (notamment avec des plateformes comme SenMutuelles : carte de santé numérique QR/NFC, cotisations Mobile Money et suivi des soins).",
     mission:
       "Fédérer, professionnaliser et défendre les mutuelles de santé communautaires pour garantir l'accès financier aux soins de santé de toutes les populations.",
     president: {
@@ -667,9 +667,11 @@ export const ORGANIZATIONS: Organization[] = [
     thematic: "Couverture sanitaire universelle (CSU), mutuelles de santé & gratuités de soins",
     thematicGroup: "Assurance santé et protection sociale",
     description:
-      "Partenaire institutionnel clé d'INSP!R Sénégal pour la généralisation de la Couverture sanitaire universelle (CSU), la consolidation des mutuelles de santé communautaires et le suivi effectif des politiques de gratuité des soins.",
+      "Partenaire institutionnel clé d'INSP!R Sénégal pour la généralisation de la Couverture sanitaire universelle (CSU), la consolidation des mutuelles de santé communautaires et le suivi effectif des politiques de gratuité des soins. La modernisation numérique de la CSU s'appuie également sur des solutions innovantes comme SenMutuelles (senmutuelles.cloud), offrant carte de santé numérique QR/NFC, adhésion et cotisations par Wave et Orange Money, télémédecine, bons de pharmacie et assistance vocale IA multilingue (français et wolof).",
     mission:
-      "Piloter la politique nationale de Couverture sanitaire universelle au Sénégal en articulation avec les mutuelles de santé, les collectivités territoriales et les structures sanitaires.",
+      "Piloter la politique nationale de Couverture sanitaire universelle au Sénégal en articulation avec les mutuelles de santé, les collectivités territoriales, les structures sanitaires et les outils numériques de proximité comme SenMutuelles.",
+    secondaryUrl: "https://senmutuelles.cloud",
+    secondaryLabel: "Découvrir SenMutuelles (CSU numérique)",
     joinedYear: "2018",
     lat: 14.7167,
     lng: -17.4677,

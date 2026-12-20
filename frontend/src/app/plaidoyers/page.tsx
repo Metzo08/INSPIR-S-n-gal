@@ -37,8 +37,8 @@ const TARGET_GROUPS = [
   },
   {
     title: '6. Adhérents des mutuelles de santé communautaires',
-    orgs: 'UNAMUSC, FNMS, Réseau Oyofal Paj (ROP)',
-    desc: "Apurement de la dette de l'État envers les mutuelles et les structures sanitaires, digitalisation et portabilité des droits sur tout le territoire.",
+    orgs: 'UNAMUSC, FNMS, Réseau Oyofal Paj (ROP), SenMutuelles',
+    desc: "Apurement de la dette de l'État envers les mutuelles et les structures sanitaires, digitalisation et portabilité des droits sur tout le territoire grâce à des solutions comme SenMutuelles (carte de santé numérique QR/NFC, cotisations Wave et Orange Money, télémédecine et bons de pharmacie).",
     image: '/bulletins/b8_40.png',
   },
   {
@@ -502,6 +502,64 @@ export default function PlaidoyersPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Mise en valeur SenMutuelles : Innovation numérique au service de la CSU */}
+      <section className="py-12 bg-[#f4f7f9] dark:bg-[#06101e]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
+          <div className="rounded-3xl bg-gradient-to-br from-[#0b2545] via-[#0d335c] to-[#006837] p-6 sm:p-10 text-white shadow-xl border border-white/10">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="space-y-3 max-w-2xl">
+                <span className="inline-block rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-xs font-bold text-emerald-200">
+                  Innovation numérique au service de la CSU au Sénégal
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-black leading-tight">
+                  SenMutuelles : la plateforme digitale des mutuelles de santé et de la CSU
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Pour accélérer l&apos;enrôlement des familles, des artisans et des travailleurs de l&apos;économie informelle dans la Couverture sanitaire universelle, la plateforme sénégalaise <strong>SenMutuelles</strong> (conçue par Sen-E-Carte) modernise le quotidien des assurés et des mutuelles communautaires.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <a
+                  href="https://senmutuelles.cloud"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-white text-[#006837] hover:bg-emerald-50 font-extrabold px-6 py-3 text-xs sm:text-sm shadow-lg transition-colors"
+                >
+                  Découvrir SenMutuelles (senmutuelles.cloud) ↗
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+              <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1.5">
+                <p className="text-sm font-extrabold text-white">Carte de santé numérique QR/NFC</p>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Identification instantanée et sécurisée de l&apos;assuré et de ses ayants droit dans les postes de santé, hôpitaux et pharmacies partenaires.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1.5">
+                <p className="text-sm font-extrabold text-white">Adhésion &amp; cotisations Mobile Money</p>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Paiement simple des cotisations par Wave et Orange Money avec reçu numérique immédiat et suivi transparent des droits ouverts.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1.5">
+                <p className="text-sm font-extrabold text-white">Télémédecine &amp; bons de pharmacie</p>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Accès simplifié aux consultations à distance, lettres de garantie, bons de pharmacie et suivi du parcours de soins jusqu&apos;à 80 % de prise en charge.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1.5">
+                <p className="text-sm font-extrabold text-white">Assistante IA Zahara (FR / Wolof)</p>
+                <p className="text-xs text-slate-200 leading-relaxed">
+                  Accompagnement vocal et écrit en français et en wolof pour guider les ménages, plus un tableau de bord de gestion pour chaque mutuelle communautaire.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

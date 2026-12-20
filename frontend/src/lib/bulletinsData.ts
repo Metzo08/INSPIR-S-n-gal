@@ -589,6 +589,7 @@ export const FOUR_STRATEGIC_MISSIONS = [
       "Garantir l'intégration pleine et durable des mutuelles de santé dans l'architecture de la CSU",
       "Améliorer l'effectivité des politiques de gratuité (maternité, enfants de moins de 5 ans, Plan Sésame, Carte d'égalité des chances)",
       "Accompagner l'enrôlement des ménages ruraux, artisans et travailleurs de l'économie informelle",
+      "Moderniser et digitaliser les mutuelles de santé grâce à des solutions telles que SenMutuelles (carte de santé numérique QR/NFC, cotisations Wave et Orange Money, télémédecine, bons de pharmacie et accompagnement IA en français et wolof)",
     ],
   },
   {
@@ -627,6 +628,7 @@ export const THEMATIC_GROUPS: ThematicGroup[] = [
       "Intégration pleine des mutuelles de santé dans l'architecture de la couverture sanitaire universelle",
       "Apurement de la dette de l'État envers les structures sanitaires et mutuelles",
       "Extension des régimes d'assurance maladie aux ménages ruraux et vulnérables",
+      "Digitalisation des mutuelles communautaires via SenMutuelles (senmutuelles.cloud) : carte de santé numérique QR/NFC, adhésion et cotisations Wave/Orange Money, télémédecine, bons de pharmacie et assistante IA français/wolof",
     ],
     image: "/bulletins/b6_26.jpg",
   },

@@ -118,11 +118,15 @@ function searchPlatformContext(query: string) {
     links.push({ title: "Fiche DGPSN", url: "/partenaires/dgpsn", type: "plateforme" });
   }
 
-  if (qNorm.includes("csu") || qNorm.includes("cmu") || qNorm.includes("mutuelle") || qNorm.includes("sen-csu") || qNorm.includes("sante")) {
+  if (qNorm.includes("csu") || qNorm.includes("cmu") || qNorm.includes("mutuelle") || qNorm.includes("sen-csu") || qNorm.includes("senmutuelle") || qNorm.includes("sante")) {
     facts.push(
       `SEN-CSU (Couverture sanitaire universelle) : agence nationale chargée de l'extension de la protection sociale en santé au Sénégal via les mutuelles de santé communautaires (prise en charge jusqu'à 80 % des soins et médicaments essentiels) et les initiatives de gratuité (enfants de 0 à 5 ans, Plan Sésame +60 ans, césarienne, dialyse).`
     );
+    facts.push(
+      `SenMutuelles (https://senmutuelles.cloud) : plateforme numérique sénégalaise dédiée aux mutuelles de santé et à la CSU, offrant la carte de santé numérique QR/NFC vérifiable en un scan, l'adhésion et le paiement des cotisations par Wave et Orange Money avec reçu instantané, la télémédecine, les bons de pharmacie, l'assistante vocale IA Zahara en français et en wolof, ainsi qu'un espace de gestion transparent pour les mutuelles communautaires.`
+    );
     links.push({ title: "Fiche SEN-CSU", url: "/partenaires/sen-csu", type: "plateforme" });
+    links.push({ title: "SenMutuelles • CSU numérique", url: "https://senmutuelles.cloud", type: "web" });
   }
 
   if (qNorm.includes("handicap") || qNorm.includes("egalite des chances") || qNorm.includes("cec")) {
@@ -424,6 +428,7 @@ function buildSystemContext(platformFacts: string[], webSnippets: string[]): str
     `- N'utilise jamais de tiret long (—) ni d'étoiles décoratives.`,
     `- Utilise en priorité les données officielles d'INSP!R Sénégal ci-dessous et complète avec les résultats de recherche web vérifiés.`,
     `- Ne donne jamais de faux numéro ou de fausse information. En cas d'accompagnement humain ou de demande officielle, oriente vers la Coordination nationale (Anna Gueye, tél. : (+221) 77 554 56 80, siège au GRAIM à Thiès).`,
+    `- Dès qu'une question porte sur la CSU, la SEN-CSU, les mutuelles de santé ou l'assurance maladie au Sénégal, mets aussi en valeur la plateforme numérique SenMutuelles (https://senmutuelles.cloud) et ses fonctionnalités clés : carte de santé numérique QR/NFC, adhésion et cotisations par Wave et Orange Money, télémédecine, bons de pharmacie, assistante vocale IA Zahara (français et wolof) et gestion digitale des mutuelles communautaires.`,
     ``,
     `FAITS OFFICIELS INSP!R SÉNÉGAL :`,
     `- Effectif : 25 membres au total (13 membres actifs et 12 alliés). INSP!R Sénégal interagit avec l'ensemble des acteurs concernés (institutions publiques, collectivités, syndicats, mutuelles, société civile, partenaires techniques et réseaux internationaux).`,
