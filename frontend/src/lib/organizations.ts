@@ -372,8 +372,8 @@ export const ORGANIZATIONS: Organization[] = [
   // ══════════════════════════════════════════════════════════════════════════
   {
     slug: "aje",
-    name: "AJE, Action Jeunesse et Enfance",
-    displayName: "AJE, Action Jeunesse et Enfance",
+    name: "AJE, Action Jeunesse et Environnement",
+    displayName: "AJE, Action Jeunesse et Environnement",
     shortName: "AJE",
     initials: "AJE",
     category: "MEMBRE_ACTIF",
@@ -384,15 +384,15 @@ export const ORGANIZATIONS: Organization[] = [
     address: "Siège AJE, Daral Peulh / Dakar & Thiès, Sénégal",
     phone: "(+221) 33 837 14 00 / (+221) 77 645 82 11",
     email: "ajesenegal@gmail.com",
-    thematic: "Jeunesse, enfance, employabilité & environnement",
+    thematic: "Jeunesse, environnement, employabilité & insertion professionnelle",
     thematicGroup: "Économie informelle, apprentissage et insertion professionnelle",
     description:
-      "Membre actif pilier d'INSP!R Sénégal, Action Jeunesse et Enfance (AJE) œuvre pour la protection de l'enfance, la formation et l'insertion socio-professionnelle des jeunes vulnérables. AJE a notamment accueilli à Daral Peulh la rencontre stratégique du réseau du 22 décembre 2025.",
+      "Membre actif pilier d'INSP!R Sénégal, Action Jeunesse et Environnement (AJE) œuvre pour l'environnement, la formation, l'employabilité et l'insertion socio-professionnelle des jeunes. AJE a notamment accueilli à Daral Peulh la rencontre stratégique du réseau du 22 décembre 2025.",
     mission:
-      "Promouvoir les droits des enfants et des jeunes, leur employabilité décente et leur accès à la protection sociale.",
+      "Promouvoir l'engagement des jeunes pour l'environnement, leur employabilité décente et leur accès à la protection sociale.",
     president: {
       name: "Judith MUKAMANA",
-      role: "Coordonnatrice d'Action Jeunesse et Enfance (AJE)",
+      role: "Coordonnatrice d'Action Jeunesse et Environnement (AJE)",
       photoUrl: "/bulletins/b15_60.jpg",
     },
     focalPoint: {
@@ -533,7 +533,7 @@ export const ORGANIZATIONS: Organization[] = [
     president: {
       name: "Lobé CISSOKHO",
       role: "Coordinatrice du Réseau Oyofal Paj (ROP)",
-      photoUrl: "/bulletins/b15_59.jpg",
+      photoUrl: "/bulletins/b15_67.jpg",
     },
     focalPoint: {
       name: "Aminata",
@@ -714,6 +714,43 @@ export const ORGANIZATIONS: Organization[] = [
   },
 ];
 
+export const INSPIR_SENEGAL_HUB: Organization = {
+  slug: "inspir-senegal",
+  name: "INSP!R Sénégal",
+  displayName: "INSP!R Sénégal",
+  shortName: "INSP!R Sénégal",
+  initials: "INSP!R",
+  category: "MEMBRE_ACTIF",
+  logoUrl: "/logos/inspir.png",
+  logoStatus: "confirmed",
+  sourceLabel: "Chaîne YouTube officielle @INSPIR-Senegal",
+  website: "https://www.youtube.com/@INSPIR-Senegal",
+  region: "National (14 régions)",
+  address: "Quartier Carrière Thiès, avenue Abdou Aziz Sy Dabakh, rue 1, villa n°59, B.P. 3055, Thiès",
+  phone: "(+221) 77 552 50 29",
+  email: "contact@inspir-senegal.org",
+  thematic: "Réseau national multi-acteurs pour le droit à la protection sociale",
+  thematicGroup: "5 groupes thématiques & 14 Cellules de Veille Citoyenne (CVC)",
+  description:
+    "INSP!R Sénégal est le réseau national multi-acteurs pour le droit à la protection sociale. Il fédère 5 membres actifs (GRAIM, CNTS, AJE, UNAMUSC, ROP), 11 organisations alliées, 3 partenaires techniques et financiers et 14 Cellules de Veille Citoyenne (CVC) présentes dans toutes les régions du Sénégal.",
+  mission:
+    "Œuvrer pour une protection sociale inclusive des travailleurs ruraux, des travailleurs de l'économie informelle, des groupes vulnérables et des personnes indigentes au Sénégal.",
+  president: {
+    name: "Moustapha MBENGUE",
+    role: "Président d'INSP!R-Sénégal",
+    photoUrl: "/bulletins/b15_59.jpg",
+  },
+  focalPoint: {
+    name: "Anna GUEYE",
+    role: "Coordonnatrice INSP!R-Sénégal",
+    photoUrl: "/bulletins/b15_56.jpg",
+  },
+  joinedYear: "2016",
+  lat: 14.7914,
+  lng: -16.9256,
+  relatedSlugs: ["graim", "cnts", "aje", "unamusc", "rop", "wsm", "mcb", "dgd"],
+};
+
 export const ALL_ORGANIZATIONS = ORGANIZATIONS;
 export const ALLIES = ORGANIZATIONS.filter((o) => o.category === "ALLIE");
 export const MEMBRES_ACTIFS = ORGANIZATIONS.filter((o) => o.category === "MEMBRE_ACTIF");
@@ -721,5 +758,6 @@ export const PARTENAIRES = ORGANIZATIONS.filter((o) => o.category === "PARTENAIR
 export const INSTITUTIONNELS = ORGANIZATIONS.filter((o) => o.category === "INSTITUTIONNEL");
 
 export function getOrganizationBySlug(slug: string): Organization | undefined {
+  if (slug === "inspir-senegal") return INSPIR_SENEGAL_HUB;
   return ORGANIZATIONS.find((o) => o.slug === slug);
 }

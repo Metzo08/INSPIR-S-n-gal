@@ -25,7 +25,7 @@ const STUDIES_AND_REPORTS = [
       "Étude sur l'employabilité, le travail décent et la protection sociale des jeunes au Sénégal",
     category: 'Étude thématique',
     date: 'Octobre 2024',
-    author: 'Action Jeunesse et Enfance (AJE) et INSP!R Sénégal',
+    author: 'Action Jeunesse et Environnement (AJE) et INSP!R Sénégal',
     description:
       "Analyse des obstacles à l'insertion professionnelle des jeunes en apprentissage et dans l'économie informelle, avec propositions de mécanismes adaptés de couverture sociale.",
     pdfUrl: '/documents/bulletin-inspir-senegal-n3-2025.pdf',

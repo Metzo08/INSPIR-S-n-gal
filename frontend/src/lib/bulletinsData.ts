@@ -150,9 +150,9 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     bulletinSource: "Bulletin n°4 (2025-2026)",
     image: "/bulletins/b10_44.png",
     excerpt:
-      "Réunis le 22 décembre 2025 au siège d'Action Jeunesse et Enfance (AJE) à Daral Peulh, les membres du réseau ont dressé le bilan 2025 et défini les stratégies d'adaptation et d'action pour l'année 2026.",
+      "Réunis le 22 décembre 2025 au siège d'Action Jeunesse et Environnement (AJE) à Daral Peulh, les membres du réseau ont dressé le bilan 2025 et défini les stratégies d'adaptation et d'action pour l'année 2026.",
     content: [
-      "Une rencontre de réflexion a réuni les membres du Réseau INSP!R le 22 décembre 2025 au siège de l'Association Jeunesse et Enfance (AJE) à Daral Peulh. Cette rencontre a permis de faire le bilan des actions réalisées en 2025 et de définir les principales orientations stratégiques pour l'année 2026.",
+      "Une rencontre de réflexion a réuni les membres du Réseau INSP!R le 22 décembre 2025 au siège d'Action Jeunesse et Environnement (AJE) à Daral Peulh. Cette rencontre a permis de faire le bilan des actions réalisées en 2025 et de définir les principales orientations stratégiques pour l'année 2026.",
       "Dans un contexte marqué par des contraintes financières, des retards dans les décaissements et des évolutions importantes du paysage institutionnel de la protection sociale au Sénégal, le Réseau INSP!R a engagé une réflexion collective sur les stratégies à adopter pour poursuivre efficacement sa mission auprès des travailleurs de l'informel et des groupes vulnérables.",
     ],
     orgsInvolved: ["aje", "graim", "cnts", "unamusc", "rop"],
@@ -515,7 +515,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Judith Mukamana",
     role: "Coordonnatrice AJE",
-    organization: "AJE, Action Jeunesse et Enfance",
+    organization: "AJE, Action Jeunesse et Environnement",
     photo: "/bulletins/b15_60.jpg",
   },
   {
@@ -527,7 +527,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     name: "Pascaline Mylia Diatta",
     role: "Point focal AJE",
-    organization: "AJE, Action Jeunesse et Enfance",
+    organization: "AJE, Action Jeunesse et Environnement",
     photo: "/bulletins/b15_57.jpg",
   },
   {

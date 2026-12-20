@@ -50,7 +50,7 @@ export default function OrganizationDrawer({
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-white dark:bg-[#0b192e] text-slate-900 dark:text-white border-l border-slate-200 dark:border-white/20 h-full overflow-y-auto p-6 sm:p-8 shadow-2xl"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#0b192e] text-slate-900 dark:text-white border-l border-slate-200 dark:border-white/20 h-full overflow-y-auto p-4 sm:p-7 shadow-2xl"
         aria-label={`Fiche détaillée de ${org.name}`}
       >
         {/* En-tête fiche */}
@@ -145,7 +145,7 @@ export default function OrganizationDrawer({
                 <img
                   src={org.president.photoUrl}
                   alt={org.president.name}
-                  className="w-14 h-14 rounded-full object-cover border-2 border-[#006837] shrink-0 shadow-sm"
+                  className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#006837] shrink-0 shadow-sm"
                 />
               ) : (
                 <div className="w-14 h-14 rounded-full bg-[#006837]/15 text-[#006837] dark:text-emerald-400 font-black text-xl flex items-center justify-center shrink-0 border border-[#006837]/30">
@@ -171,7 +171,7 @@ export default function OrganizationDrawer({
                 <img
                   src={org.focalPoint.photoUrl}
                   alt={org.focalPoint.name}
-                  className="w-14 h-14 rounded-full object-cover border-2 border-[#2b99d6] shrink-0 shadow-sm"
+                  className="w-14 h-14 rounded-full object-cover object-top border-2 border-[#2b99d6] shrink-0 shadow-sm"
                 />
               ) : (
                 <div className="w-14 h-14 rounded-full bg-[#2b99d6]/15 text-[#2b99d6] dark:text-sky-400 font-black text-xl flex items-center justify-center shrink-0 border border-[#2b99d6]/30">
@@ -234,11 +234,13 @@ export default function OrganizationDrawer({
                 </a>
               )}
               <Link
-                href={`/partenaires/${org.slug}`}
+                href={org.slug === "inspir-senegal" ? "/mot-du-president" : `/partenaires/${org.slug}`}
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#006837]/10 hover:bg-[#006837]/20 text-[#006837] dark:text-teal-200 border border-[#006837]/25 px-4 py-2 text-xs font-semibold transition-colors"
               >
-                Ouvrir la page dédiée complète
+                {org.slug === "inspir-senegal"
+                  ? "Voir la présidence et l'équipe"
+                  : "Ouvrir la page dédiée complète"}
               </Link>
               <Link
                 href={`/carte?org=${org.slug}`}

@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import {
   ORGANIZATIONS,
+  INSPIR_SENEGAL_HUB,
   CATEGORY_LABELS,
   type Organization,
   type OrgCategory,
@@ -290,13 +291,13 @@ export default function EcosystemMap() {
             );
           })}
 
-          {/* Nœud central unique : INSP!R Sénégal */}
+          {/* Nœud central unique : INSP!R Sénégal — ouvre la fiche et le formulaire dédiés */}
           <g
             transform="translate(500, 360)"
             className="cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
-              setHoveredSlug(null);
+              setSelectedOrg(INSPIR_SENEGAL_HUB);
             }}
           >
             <circle

@@ -13,7 +13,7 @@ const TARGET_GROUPS = [
   },
   {
     title: "2. Jeunes en apprentissage et chercheurs d'emploi",
-    orgs: 'AJE (Action Jeunesse et Enfance), ANPEJ',
+    orgs: 'AJE (Action Jeunesse et Environnement), ANPEJ',
     desc: "Sécurisation des parcours d'apprentissage, reconnaissance des compétences, entrepreneuriat social et accès à une couverture médicale dès la formation.",
     image: '/bulletins/b3/p6_22.jpg',
   },
