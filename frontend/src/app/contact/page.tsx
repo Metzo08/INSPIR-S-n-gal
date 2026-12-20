@@ -321,35 +321,35 @@ export default function ContactPage() {
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-hidden"
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-[#071526] border border-white/20 rounded-3xl overflow-hidden shadow-2xl"
+            className="relative max-w-2xl w-full max-h-[86dvh] bg-[#071526] border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative max-h-[75vh] bg-black flex items-center justify-center">
-              <img
-                src={lightbox.src}
-                alt={lightbox.title}
-                className="max-h-[75vh] w-auto object-contain"
-              />
+            <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/15 bg-[#040d1a]">
+              <span className="text-xs font-bold text-emerald-400 truncate">
+                {lightbox.subtitle || 'Illustration • INSP!R Sénégal'}
+              </span>
               <button
                 type="button"
                 onClick={() => setLightbox(null)}
-                className="absolute top-4 right-4 px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                className="shrink-0 px-3 py-1 rounded-full text-xs font-bold cursor-pointer"
                 style={{ backgroundColor: '#006837', color: '#ffffff' }}
               >
                 Fermer ✕
               </button>
             </div>
-            <div className="p-5 text-white">
-              {lightbox.subtitle && (
-                <p className="text-xs font-bold text-emerald-400">
-                  {lightbox.subtitle}
-                </p>
-              )}
-              <h3 className="text-base font-black mt-0.5">{lightbox.title}</h3>
+            <div className="relative flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-3 overflow-hidden">
+              <img
+                src={lightbox.src}
+                alt={lightbox.title}
+                className="max-h-[52dvh] max-w-full w-auto h-auto object-contain rounded-lg"
+              />
+            </div>
+            <div className="shrink-0 px-4 py-3 text-white border-t border-white/15 max-h-[20dvh] overflow-y-auto">
+              <h3 className="text-xs sm:text-sm font-black leading-snug">{lightbox.title}</h3>
             </div>
           </div>
         </div>

@@ -404,11 +404,11 @@ export default function HomePage() {
       {/* Fenêtre de lecture d'un article */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden"
           onClick={() => setSelectedArticleId(null)}
         >
           <div
-            className="bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#243f66] rounded-2xl sm:rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-8 shadow-2xl space-y-4 sm:space-y-5"
+            className="bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#243f66] rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[86dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4">

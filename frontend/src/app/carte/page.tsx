@@ -902,37 +902,37 @@ export default function CartePage() {
       {/* Lightbox plein écran */}
       {lightboxImage && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-hidden"
           onClick={() => setLightboxImage(null)}
         >
           <div
-            className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto bg-[#071526] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl my-auto"
+            className="relative max-w-2xl w-full max-h-[86dvh] bg-[#071526] border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative bg-black flex items-center justify-center p-2">
-              <img
-                src={lightboxImage.src}
-                alt={lightboxImage.title}
-                className="max-h-[60vh] w-auto max-w-full object-contain"
-              />
+            <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/15 bg-[#040d1a]">
+              <span className="text-xs font-bold text-emerald-400 truncate">
+                {lightboxImage.subtitle || 'Cartographie • INSP!R Sénégal'}
+              </span>
               <button
                 type="button"
                 onClick={() => setLightboxImage(null)}
-                className="absolute top-3 right-3 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                className="shrink-0 px-3 py-1 rounded-full text-xs font-bold cursor-pointer"
                 style={{ backgroundColor: "#006837", color: "#ffffff" }}
               >
                 Fermer ✕
               </button>
             </div>
-            <div className="p-4 flex items-center justify-between gap-4 text-white">
-              <div>
-                <p className="text-xs font-bold text-emerald-400">
-                  {lightboxImage.subtitle}
-                </p>
-                <h3 className="text-sm sm:text-base font-black mt-0.5">
-                  {lightboxImage.title}
-                </h3>
-              </div>
+            <div className="relative flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-3 overflow-hidden">
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.title}
+                className="max-h-[52dvh] max-w-full w-auto h-auto object-contain rounded-lg"
+              />
+            </div>
+            <div className="shrink-0 px-4 py-3 text-white border-t border-white/15 max-h-[20dvh] overflow-y-auto">
+              <h3 className="text-xs sm:text-sm font-black leading-snug">
+                {lightboxImage.title}
+              </h3>
             </div>
           </div>
         </div>

@@ -967,11 +967,11 @@ export default function ActualitesPage() {
          ══════════════════════════════════════════════════════════════════════ */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-hidden"
           onClick={() => setActiveArticle(null)}
         >
           <div
-            className="bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#243f66] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5"
+            className="bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#243f66] rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[86dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1069,17 +1069,17 @@ export default function ActualitesPage() {
          ══════════════════════════════════════════════════════════════════════ */}
       {lightboxIndex !== null && lightboxPhotos[lightboxIndex] && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-hidden"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-w-5xl w-full bg-[#071426] border border-white/20 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+            className="relative max-w-2xl w-full max-h-[86dvh] bg-[#071426] border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/15 bg-[#040d1a]">
+            <div className="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/15 bg-[#040d1a]">
               <span
                 style={{ backgroundColor: '#006837', color: '#ffffff' }}
-                className="rounded-full px-3.5 py-1 text-xs font-bold"
+                className="rounded-full px-3 py-1 text-[11px] font-bold truncate"
               >
                 Illustration grand format • Photo {lightboxIndex + 1} sur {lightboxPhotos.length}
               </span>
@@ -1087,17 +1087,17 @@ export default function ActualitesPage() {
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 style={{ backgroundColor: 'rgba(255,255,255,0.12)', color: '#ffffff' }}
-                className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold hover:bg-rose-600 transition-colors"
+                className="shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold hover:bg-rose-600 transition-colors cursor-pointer"
               >
-                Fermer <X className="w-4 h-4" />
+                Fermer <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="relative bg-black/65 flex items-center justify-center min-h-[340px] sm:min-h-[480px] max-h-[72vh]">
+            <div className="relative flex-1 min-h-0 bg-black/75 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
               <img
                 src={lightboxPhotos[lightboxIndex].src}
                 alt={lightboxPhotos[lightboxIndex].caption}
-                className="max-h-[70vh] w-auto max-w-full object-contain mx-auto"
+                className="max-h-[52dvh] max-w-full w-auto h-auto object-contain mx-auto rounded-lg"
               />
 
               {lightboxPhotos.length > 1 && (
@@ -1111,25 +1111,25 @@ export default function ActualitesPage() {
                       )
                     }
                     style={{ backgroundColor: 'rgba(0, 104, 55, 0.9)', color: '#ffffff' }}
-                    className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center shadow-lg border border-white/30"
+                    className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg border border-white/30 cursor-pointer"
                   >
-                    <ChevronLeft className="w-6 h-6" />
+                    <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
                     type="button"
                     aria-label="Photo suivante"
                     onClick={() => setLightboxIndex((lightboxIndex + 1) % lightboxPhotos.length)}
                     style={{ backgroundColor: 'rgba(0, 104, 55, 0.9)', color: '#ffffff' }}
-                    className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center shadow-lg border border-white/30"
+                    className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shadow-lg border border-white/30 cursor-pointer"
                   >
-                    <ChevronRight className="w-6 h-6" />
+                    <ChevronRight className="w-5 h-5" />
                   </button>
                 </>
               )}
             </div>
 
-            <div className="p-5 bg-[#071426] border-t border-white/15">
-              <p style={{ color: '#ffffff' }} className="text-sm sm:text-base font-bold">
+            <div className="shrink-0 px-4 py-3 bg-[#071426] border-t border-white/15 max-h-[20dvh] overflow-y-auto">
+              <p style={{ color: '#ffffff' }} className="text-xs sm:text-sm font-bold leading-snug">
                 {lightboxPhotos[lightboxIndex].caption}
               </p>
             </div>

@@ -863,15 +863,15 @@ export default function MotDuPresidentPage() {
          ══════════════════════════════════════════════════════════════════════ */}
       {lightboxIndex !== null && lightboxPhotos[lightboxIndex] && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-hidden"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto bg-[#071426] border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col my-auto"
+            className="relative max-w-2xl w-full max-h-[86dvh] bg-[#071426] border border-white/20 rounded-2xl overflow-hidden shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Barre supérieure Lightbox */}
-            <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/15 bg-[#040d1a] shrink-0">
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/15 bg-[#040d1a] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 <span
                   style={{ backgroundColor: '#006837', color: '#ffffff' }}
@@ -896,11 +896,11 @@ export default function MotDuPresidentPage() {
             </div>
 
             {/* Image en grand, contenue dans le viewport */}
-            <div className="relative bg-black/70 flex items-center justify-center p-3 sm:p-4">
+            <div className="relative flex-1 min-h-0 bg-black/75 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
               <img
                 src={lightboxPhotos[lightboxIndex].src}
                 alt={lightboxPhotos[lightboxIndex].title}
-                className="max-h-[56vh] w-auto max-w-full object-contain mx-auto rounded-lg"
+                className="max-h-[52dvh] max-w-full w-auto h-auto object-contain mx-auto rounded-lg"
               />
 
               {lightboxPhotos.length > 1 && (
