@@ -230,7 +230,7 @@ export default function OrganizationDetailPage() {
                   </div>
                 )}
                 <div>
-                  <span className="text-[11px] font-bold text-[#006837] dark:text-[#19c37d] uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-[#006837] dark:text-[#19c37d] tracking-normal">
                     Présidence / Direction
                   </span>
                   <div className="text-sm font-bold text-slate-900 dark:text-white">{org.president.name}</div>
@@ -253,7 +253,7 @@ export default function OrganizationDetailPage() {
                   </div>
                 )}
                 <div>
-                  <span className="text-[11px] font-bold text-[#2b99d6] dark:text-sky-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-[#2b99d6] dark:text-sky-400 tracking-normal">
                     Représentant &amp; Point focal
                   </span>
                   <div className="text-sm font-bold text-slate-900 dark:text-white">{org.focalPoint.name}</div>

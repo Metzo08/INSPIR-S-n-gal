@@ -216,7 +216,7 @@ export default function PlaidoyersPage() {
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase shadow-md"
+                  className="px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide shadow-md"
                   style={{ backgroundColor: '#006837', color: '#ffffff' }}
                 >
                   Plaidoyer politique et législatif • Horizon 2027-2031

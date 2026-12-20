@@ -242,7 +242,7 @@ export default function LoginPage() {
             <div className="lg:col-span-8 space-y-3 sm:space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wide uppercase shadow-md"
+                  className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold tracking-wide shadow-md"
                   style={{ backgroundColor: '#006837', color: '#ffffff' }}
                 >
                   Portail extranet collaboratif

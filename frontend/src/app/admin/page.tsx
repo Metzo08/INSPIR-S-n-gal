@@ -1014,7 +1014,7 @@ export default function AdminPage() {
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase shadow-md"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide shadow-md"
                     style={{ backgroundColor: '#006837', color: '#ffffff' }}
                   >
                     <Lock className="w-3.5 h-3.5" />
@@ -1043,7 +1043,7 @@ export default function AdminPage() {
               <div className="lg:col-span-5">
                 <div className="rounded-3xl bg-[#061325]/85 border border-white/20 p-5 backdrop-blur-xl shadow-2xl space-y-3">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+                    <span className="text-xs font-extrabold tracking-normal text-emerald-300 flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4" />
                       Sécurité RBAC & 2FA
                     </span>
@@ -1096,7 +1096,7 @@ export default function AdminPage() {
 
                 {/* Encadré pratique avec remplissage en 1 clic */}
                 <div className="rounded-2xl bg-black/25 border border-white/20 p-4 space-y-2.5 backdrop-blur-sm">
-                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-200">
+                  <div className="text-[11px] font-extrabold tracking-normal text-emerald-200">
                     Compte officiel Super Admin :
                   </div>
                   <div className="text-xs text-white/95 space-y-1 font-mono">
@@ -1129,7 +1129,7 @@ export default function AdminPage() {
             {/* Colonne droite : Formulaire de connexion */}
             <div className="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#006837] dark:text-emerald-400 mb-1">
+                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-normal text-[#006837] dark:text-emerald-400 mb-1">
                   <Lock className="w-3.5 h-3.5" />
                   Vérification d&apos;identité
                 </div>
@@ -1235,7 +1235,7 @@ export default function AdminPage() {
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide uppercase shadow-md"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide shadow-md"
                   style={{ backgroundColor: '#006837', color: '#ffffff' }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -1307,7 +1307,7 @@ export default function AdminPage() {
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+                    <span className="text-xs font-extrabold tracking-normal text-slate-200">
                       État du réseau national
                     </span>
                   </div>
@@ -1401,7 +1401,7 @@ export default function AdminPage() {
         {/* Sélecteur exécutif des 8 modules du cahier des charges (Grille 4x2 structurée) */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-extrabold tracking-normal text-slate-500 dark:text-slate-400">
               Modules de gouvernance du back-office (8 pôles fonctionnels)
             </span>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -1435,7 +1435,7 @@ export default function AdminPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1.5">
                       <span
-                        className={`text-[10px] font-black uppercase tracking-wider ${
+                        className={`text-[10px] font-black tracking-normal ${
                           isActive ? 'text-emerald-200' : 'text-slate-400 dark:text-slate-500'
                         }`}
                       >
@@ -1578,7 +1578,7 @@ export default function AdminPage() {
               <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-7 space-y-6 shadow-xs">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 dark:border-[#1d3354] pb-4">
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#006837] dark:text-emerald-400">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-normal text-[#006837] dark:text-emerald-400">
                       <Activity className="w-3.5 h-3.5" />
                       Suivi citoyen & Open Data (§4.16)
                     </div>
@@ -1683,7 +1683,7 @@ export default function AdminPage() {
               {/* Statistiques par groupe thématique (§4.11), Design restructuré sans compression de texte */}
               <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-7 space-y-5 shadow-xs">
                 <div className="border-b border-slate-100 dark:border-[#1d3354] pb-4 space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#2b99d6] dark:text-sky-400">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-normal text-[#2b99d6] dark:text-sky-400">
                     <TrendingUp className="w-3.5 h-3.5" />
                     Analytique thématique (§4.11)
                   </div>
@@ -1707,7 +1707,7 @@ export default function AdminPage() {
                         {/* Ligne supérieure : Badge Axe + Titre court à gauche, Organisations réelles à droite */}
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="px-2.5 py-0.5 rounded-lg bg-[#006837] text-white text-[10px] font-black uppercase tracking-wider shrink-0">
+                            <span className="px-2.5 py-0.5 rounded-lg bg-[#006837] text-white text-[10px] font-black tracking-normal shrink-0">
                               Axe {tg.number}
                             </span>
                             <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
@@ -2060,7 +2060,7 @@ export default function AdminPage() {
             <div className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-8 space-y-6 shadow-md">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-[#1d3354] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#006837] dark:text-emerald-400">
+                  <div className="inline-flex items-center gap-2 text-xs font-black tracking-normal text-[#006837] dark:text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
                     Autorité exclusive du Super Administrateur
                   </div>
@@ -2380,7 +2380,7 @@ export default function AdminPage() {
             <div className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-8 space-y-6 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-[#1d3354] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#006837] dark:text-emerald-400">
+                  <div className="inline-flex items-center gap-2 text-xs font-black tracking-normal text-[#006837] dark:text-emerald-400">
                     <FileText className="w-4 h-4" />
                     Grand Studio de Rédaction Éditoriale & Tribunes Citoyennes
                   </div>
@@ -3131,7 +3131,7 @@ export default function AdminPage() {
             <div className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-8 space-y-4 shadow-md">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-[#1d3354] pb-4">
                 <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#006837] dark:text-emerald-400">
+                  <div className="inline-flex items-center gap-2 text-xs font-black tracking-normal text-[#006837] dark:text-emerald-400">
                     <ShieldCheck className="w-4 h-4" />
                     Autorité exclusive du Super Administrateur
                   </div>
@@ -3184,7 +3184,7 @@ export default function AdminPage() {
               {/* COLONNE GAUCHE : CRÉER UN MEMBRE DIRECTEMENT PAR LE SUPER ADMIN */}
               <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-7 space-y-5 shadow-xs">
                 <div className="border-b border-slate-100 dark:border-[#1d3354] pb-3">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#006837] dark:text-emerald-400 uppercase tracking-wide">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#006837] dark:text-emerald-400 tracking-wide">
                     <UserPlus className="w-4 h-4" />
                     Création directe par le Super Admin
                   </div>
@@ -3299,7 +3299,7 @@ export default function AdminPage() {
               <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] p-6 sm:p-7 space-y-4 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-[#1d3354] pb-3">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400 uppercase tracking-wide">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400 tracking-wide">
                       <Clock className="w-4 h-4" />
                       Validation des candidatures
                     </div>

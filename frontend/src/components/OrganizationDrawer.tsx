@@ -153,7 +153,7 @@ export default function OrganizationDrawer({
                 </div>
               )}
               <div>
-                <p className="text-xs text-[#006837] dark:text-emerald-400 font-bold uppercase tracking-wider">
+                <p className="text-xs text-[#006837] dark:text-emerald-400 font-bold tracking-normal">
                   Présidence / Direction générale
                 </p>
                 <p className="text-base font-bold text-slate-900 dark:text-white">
@@ -179,7 +179,7 @@ export default function OrganizationDrawer({
                 </div>
               )}
               <div>
-                <p className="text-xs text-[#2b99d6] dark:text-sky-400 font-bold uppercase tracking-wider">
+                <p className="text-xs text-[#2b99d6] dark:text-sky-400 font-bold tracking-normal">
                   Représentation &amp; Point focal INSP!R
                 </p>
                 <p className="text-base font-bold text-slate-900 dark:text-white">
