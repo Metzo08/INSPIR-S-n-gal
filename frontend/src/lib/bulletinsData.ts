@@ -70,13 +70,13 @@ export const PRESIDENT_DATA = {
   quoteTransitionJuste:
     "« La transition juste ne pourra être une réalité que si elle s'appuie sur une protection sociale forte et une approche intégrée de la santé. »",
   editorialBulletin4: [
-    "Chers partenaires, chers membres, chers lecteurs,",
-    "La protection sociale est bien plus qu'un ensemble de dispositifs : elle est un engagement collectif en faveur de la dignité humaine, de la solidarité et de la justice sociale. Au sein du programme INSP!R, nous sommes convaincus que sa réussite repose sur une implication active des communautés, des organisations de la société civile, des mutuelles de santé et de l'ensemble des acteurs engagés dans la défense des droits sociaux.",
-    "Les derniers mois ont été marqués par des avancées encourageantes qui témoignent de la pertinence de notre approche. Grâce au déploiement des Comités de Veille Citoyenne (CVC), des espaces de dialogue, de suivi citoyen et de redevabilité ont été consolidés dans plusieurs régions du Sénégal. Ces initiatives ont permis de mieux informer les populations sur leurs droits, de renforcer la dynamique des mutuelles de santé, de produire des évidences pour le plaidoyer et, dans certains territoires, de contribuer à l'amélioration de la mise en œuvre des politiques publiques.",
-    "Ces résultats illustrent une réalité essentielle : lorsque les citoyens sont associés aux décisions qui les concernent, les politiques publiques gagnent en efficacité, en transparence et en impact. Les communautés ne sont pas de simples bénéficiaires de la protection sociale ; elles en sont des actrices incontournables.",
-    "Toutefois, les défis restent nombreux. La pérennisation du financement de la protection sociale, l'accès équitable aux services pour les populations les plus vulnérables et le renforcement de la gouvernance locale demeurent des priorités. C'est pourquoi nous poursuivrons nos efforts afin de consolider les acquis, renforcer les mécanismes de veille citoyenne et promouvoir un dialogue permanent entre les communautés et les pouvoirs publics.",
-    "Je tiens à saluer l'engagement de nos organisations membres, de nos partenaires techniques et financiers, des mutuelles de santé, des autorités administratives et territoriales, ainsi que de toutes les femmes et tous les hommes qui, chaque jour, œuvrent pour une protection sociale plus juste et plus inclusive.",
-    "Ensemble, continuons à faire de la participation citoyenne un moteur de changement et à bâtir un système de protection sociale durable, capable de répondre aux aspirations de nos communautés et de ne laisser personne de côté.",
+    "Chers membres, chers alliés, chers partenaires et chers lecteurs,",
+    "La protection sociale est bien plus qu'un ensemble de dispositifs techniques : elle constitue un engagement collectif en faveur de la dignité humaine, de la solidarité et de la justice sociale. Fort de ses 25 membres — 13 membres actifs et 12 alliés — le réseau INSP!R Sénégal interagit avec l'ensemble des acteurs concernés : institutions publiques nationales, collectivités territoriales, syndicats, mutuelles de santé, société civile, partenaires techniques et réseaux internationaux.",
+    "Les derniers mois ont confirmé la pertinence de notre démarche multi-acteurs. À travers nos 5 groupes de plaidoyer et le déploiement des Cellules de veille citoyenne (CVC) dans les régions, des cadres permanents de dialogue, de suivi citoyen et de redevabilité ont été consolidés. Ces actions ont permis d'informer les citoyens sur leurs droits, de renforcer les mutuelles de santé en lien avec la SEN-CSU et de produire des contributions rigoureuses pour la Loi d'orientation relative à la protection sociale.",
+    "Ces résultats rappellent une conviction fondatrice : lorsque les citoyens et leurs organisations sont associés aux décisions publiques, les politiques de protection sociale gagnent en efficacité, en transparence et en impact durable. Les communautés ne sont pas de simples bénéficiaires : elles sont des actrices incontournables du changement.",
+    "À l'approche du nouveau cycle stratégique 2027-2031, les défis restent importants : pérennisation du financement de la protection sociale, extension de la couverture aux travailleurs de l'économie informelle et aux groupes vulnérables, transition écologique juste et gouvernance locale inclusive.",
+    "Je salue l'engagement constant de nos 13 membres actifs, de nos 12 alliés, de nos partenaires (notamment WSM, la DGD, la Mutualité chrétienne, l'Union européenne et la SEN-CSU), des autorités nationales et territoriales ainsi que des équipes des CVC qui œuvrent chaque jour sur le terrain.",
+    "Ensemble, continuons à faire de la solidarité et de la participation citoyenne le socle d'une protection sociale universelle, afin de ne laisser personne de côté au Sénégal.",
   ],
   tribuneTransitionJuste: [
     "Avant cette formation (tenue les 26 et 27 juin 2025 à Thiès), ma compréhension de la transition juste restait principalement centrée sur l'équilibre entre les enjeux environnementaux et sociaux. Je n'avais pas pleinement mesuré les liens étroits entre cette transition, la protection sociale et la Couverture Sanitaire Universelle (CSU), pourtant indispensables pour garantir une transformation inclusive et durable.",
@@ -537,8 +537,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     photo: "/bulletins/b15_63.jpg",
   },
   {
-    name: "Dieynaba Sy",
-    role: "Point focal CNTS",
+    name: "Seynabou Gueye",
+    role: "Représentante & point focal CNTS",
     organization: "CNTS",
     photo: "/bulletins/b15_54.jpg",
   },
@@ -566,11 +566,52 @@ export const TEAM_MEMBERS: TeamMember[] = [
     organization: "INSP!R-Sénégal",
     photo: "/bulletins/b15_66.jpg",
   },
+];
+
+export const FOUR_STRATEGIC_MISSIONS = [
   {
-    name: "Raymonde Claire Mb. Tine Faye",
-    role: "Chargée de communication INSP!R-Sénégal",
-    organization: "INSP!R-Sénégal",
-    photo: "/bulletins/b15_64.png",
+    number: 1,
+    title: "Plaidoyer législatif, budgétaire et gouvernance de la protection sociale",
+    mission:
+      "Porter la voix des citoyens et des organisations membres auprès de l'État, du Parlement et des collectivités territoriales pour un cadre légal ambitieux et des financements pérennes.",
+    objectives: [
+      "Contribuer à l'adoption et à l'application effective de la Loi d'orientation relative à la protection sociale",
+      "Plaider pour l'augmentation des allocations budgétaires nationales et locales dédiées à la protection sociale",
+      "Interagir de manière structurée avec l'ensemble des acteurs publics, privés et communautaires concernés",
+    ],
+  },
+  {
+    number: 2,
+    title: "Extension de la Couverture sanitaire universelle (CSU) et consolidation des mutuelles",
+    mission:
+      "Renforcer l'accès équitable aux soins de santé de qualité et la pérennisation des mutuelles de santé communautaires en partenariat avec la SEN-CSU et les acteurs mutualistes.",
+    objectives: [
+      "Garantir l'intégration pleine et durable des mutuelles de santé dans l'architecture de la CSU",
+      "Améliorer l'effectivité des politiques de gratuité (maternité, enfants de moins de 5 ans, Plan Sésame, Carte d'égalité des chances)",
+      "Accompagner l'enrôlement des ménages ruraux, artisans et travailleurs de l'économie informelle",
+    ],
+  },
+  {
+    number: 3,
+    title: "Travail décent, formalisation et insertion socio-professionnelle des jeunes et des femmes",
+    mission:
+      "Promouvoir la protection sociale des travailleurs de l'économie informelle, l'employabilité des jeunes et l'autonomisation des femmes dans une transition écologique juste.",
+    objectives: [
+      "Accompagner la formalisation progressive et la syndicalisation des travailleurs de l'économie informelle",
+      "Développer les mécanismes d'apprentissage, d'employabilité décente et de couverture des risques professionnels",
+      "Intégrer l'approche genre, l'inclusion des personnes vivant avec un handicap et la transition juste",
+    ],
+  },
+  {
+    number: 4,
+    title: "Veille citoyenne territoriale, redevabilité et synergies multi-acteurs",
+    mission:
+      "Animer un dispositif citoyen indépendant de suivi des politiques publiques à travers les Cellules de veille citoyenne (CVC) et fédérer les 25 membres du réseau (13 membres actifs et 12 alliés).",
+    objectives: [
+      "Produire des rapports alternatifs citoyens et des émissions radiophoniques de redevabilité dans les régions",
+      "Renforcer les capacités opérationnelles des 13 membres actifs, 12 alliés et points focaux régionaux",
+      "Développer les synergies avec les partenaires techniques et financiers et les réseaux internationaux",
+    ],
   },
 ];
 
@@ -678,7 +719,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Suivi citoyen de l'effectivité des politiques publiques de protection sociale et des mutuelles",
       "Concertations multi-acteurs avec les collectivités territoriales, artisans et jeunes",
     ],
-    image: "/bulletins/cvc/cvc-thies.png",
+    image: "/bulletins/cvc/cvc-matam.png",
     lat: 14.791,
     lng: -16.9256,
   },
@@ -695,7 +736,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Suivi de l'enrôlement des ménages et femmes rurales dans les mutuelles de santé",
       "Intégration de l'approche genre dans le contrôle citoyen avec le ROP",
     ],
-    image: "/bulletins/cvc/cvc-kaolack.jpg",
+    image: "/bulletins/cvc/cvc-thies.png",
     lat: 14.152,
     lng: -16.0726,
   },
@@ -729,7 +770,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Sensibilisation des ménages vulnérables et agropasteurs sur les filets sociaux et mutuelles",
       "Dialogue de redevabilité avec les acteurs locaux de la santé",
     ],
-    image: "/bulletins/cvc/cvc-matam.png",
+    image: "/bulletins/b3/p4_16.png",
     lat: 15.6559,
     lng: -13.2554,
   },
@@ -818,12 +859,12 @@ export const CVC_REGIONS: CVCRegion[] = [
     region: "Tambacounda",
     status: "Cellule opérationnelle",
     summary:
-      "Cellule régionale de veille communautaire du réseau national des 14 CVC (OSCAR / INSP!R-Sénégal, Bulletin n°3, page 4), mobilisée sur l'équité territoriale d'accès aux soins et aux programmes sociaux au Sénégal oriental.",
+      "Cellule régionale de veille communautaire du réseau national des CVC (OSCAR / INSP!R-Sénégal, Bulletin n°3, page 4), mobilisée sur l'équité territoriale d'accès aux soins et aux programmes sociaux au Sénégal oriental.",
     highlights: [
-      "Veille communautaire indépendante dans le dispositif national des 14 CVC",
+      "Veille communautaire indépendante dans le dispositif national des CVC",
       "Remontée des défis d'accès aux soins et de protection sociale dans la région",
     ],
-    image: "/bulletins/b3/p4_18.png",
+    image: "/bulletins/b3/p4_16.png",
     lat: 13.7707,
     lng: -13.6673,
   },
@@ -836,7 +877,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Cellule régionale de veille communautaire implantée par le projet OSCAR en partenariat avec INSP!R-Sénégal (Bulletin n°3, page 4) pour le suivi participatif de la protection sociale et des mutuelles au Fouladou.",
     highlights: [
       "Collecte de données citoyennes sur l'effectivité des programmes sociaux à Kolda",
-      "Coordination avec le réseau national des 14 CVC d'INSP!R-Sénégal",
+      "Coordination avec le réseau national des CVC d'INSP!R-Sénégal",
     ],
     image: "/bulletins/b3/p4_16.png",
     lat: 12.8939,
@@ -848,29 +889,14 @@ export const CVC_REGIONS: CVCRegion[] = [
     region: "Sédhiou",
     status: "Cellule opérationnelle",
     summary:
-      "Cellule régionale de veille communautaire du dispositif national des 14 CVC (OSCAR / INSP!R-Sénégal, Bulletin n°3, page 4) assurant le suivi citoyen des gratuités sanitaires et des filets sociaux dans la région de Sédhiou.",
+      "Cellule régionale de veille communautaire du dispositif national des CVC (OSCAR / INSP!R-Sénégal, Bulletin n°3, page 4) assurant le suivi citoyen des gratuités sanitaires et des filets sociaux dans la région de Sédhiou.",
     highlights: [
       "Veille citoyenne et gestion de base de données communautaire (OSCAR / INSP!R-Sénégal)",
       "Dialogue entre acteurs locaux, OSC et citoyens sur les droits sociaux",
     ],
-    image: "/bulletins/b3/p4_18.png",
+    image: "/bulletins/b3/p4_16.png",
     lat: 12.7081,
     lng: -15.5569,
-  },
-  {
-    id: "cvc-kedougou",
-    name: "CVC Kédougou",
-    region: "Kédougou",
-    status: "Cellule opérationnelle",
-    summary:
-      "Cellule régionale de veille communautaire du dispositif national des 14 CVC (OSCAR / INSP!R-Sénégal, Bulletin n°3, page 4), mobilisée sur l'accès aux soins et la protection sociale dans la région de Kédougou.",
-    highlights: [
-      "Suivi communautaire indépendant des programmes de protection sociale (OSCAR / INSP!R-Sénégal)",
-      "Remontée d'observations et de recommandations vers le plaidoyer national",
-    ],
-    image: "/bulletins/b3/p4_16.png",
-    lat: 12.5556,
-    lng: -12.1807,
   },
 ];
 

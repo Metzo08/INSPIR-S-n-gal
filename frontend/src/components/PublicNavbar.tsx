@@ -14,11 +14,12 @@ const NAV_ITEMS = [
   { href: "/", label: "Accueil", aliases: ["/"] },
   { href: "/mot-du-president", label: "Mot du président", aliases: ["/mot-du-president", "/president"] },
   { href: "/actualites", label: "Actualités", aliases: ["/actualites", "/activities", "/agenda"] },
-  { href: "/publications", label: "Publications", aliases: ["/publications", "/blog", "/media"] },
-  { href: "/plaidoyers", label: "Plaidoyers", aliases: ["/plaidoyers", "/resources", "/about"] },
+  { href: "/publications", label: "Publications", aliases: ["/publications", "/blog"] },
+  { href: "/mediatheque", label: "Médiathèque", aliases: ["/mediatheque", "/media"] },
+  { href: "/plaidoyers", label: "Plaidoyer", aliases: ["/plaidoyers", "/resources", "/about"] },
   { href: "/carte", label: "Carte", aliases: ["/carte"] },
   { href: "/mobilisation", label: "Mobilisation", aliases: ["/mobilisation", "/petitions", "/donate"] },
-  { href: "/partenaires", label: "Partenaires", aliases: ["/partenaires", "/members"] },
+  { href: "/partenaires", label: "Membres & partenaires", aliases: ["/partenaires", "/members"] },
 ];
 
 export default function PublicNavbar() {
@@ -76,6 +77,17 @@ export default function PublicNavbar() {
 
           {/* Actions haut-droite */}
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <Link
+              href="/recherche"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-full bg-slate-100/90 dark:bg-[#10223b] hover:bg-[#006837] hover:text-white text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold transition-colors"
+              title="Rechercher sur toute la plateforme INSP!R Sénégal"
+            >
+              <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <span className="hidden md:inline">Recherche</span>
+            </Link>
             <ThemeToggle />
 
             {user ? (

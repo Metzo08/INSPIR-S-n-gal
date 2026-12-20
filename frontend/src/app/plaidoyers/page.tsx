@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { THEMATIC_GROUPS } from '@/lib/bulletinsData';
+import { THEMATIC_GROUPS, FOUR_STRATEGIC_MISSIONS } from '@/lib/bulletinsData';
 
 const TARGET_GROUPS = [
   {
@@ -260,7 +260,7 @@ export default function PlaidoyersPage() {
                         }
                   }
                 >
-                  Tous les 5 axes
+                  Les 5 groupes de plaidoyer
                 </button>
                 {THEMATIC_GROUPS.map((g) => (
                   <button
@@ -282,7 +282,7 @@ export default function PlaidoyersPage() {
                           }
                     }
                   >
-                    Axe {g.number} • {g.shortTitle}
+                    Groupe {g.number} • {g.shortTitle}
                   </button>
                 ))}
               </div>
@@ -357,7 +357,57 @@ export default function PlaidoyersPage() {
         </div>
       </section>
 
-      {/* Les 5 Groupes Thématiques */}
+      {/* Nos 4 missions stratégiques et leurs objectifs */}
+      <section className="py-12 border-b border-slate-200/80 dark:border-[#162a45] bg-white dark:bg-[#081528]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 space-y-6">
+          <div>
+            <span className="text-xs sm:text-sm font-semibold text-[#006837] dark:text-emerald-400">
+              Orientations stratégiques d&apos;INSP!R Sénégal
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+              Nos 4 missions et objectifs correspondants
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
+              Chaque axe stratégique d&apos;INSP!R Sénégal se décline en une mission claire et des objectifs opérationnels mesurables portés par nos 25 membres (13 membres actifs et 12 alliés).
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {FOUR_STRATEGIC_MISSIONS.map((m) => (
+              <div
+                key={m.number}
+                className="rounded-3xl bg-[#f8fafc] dark:bg-[#0b192c] border border-slate-200 dark:border-[#1d3354] p-6 space-y-3"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-[#006837] text-white text-xs font-extrabold">
+                    Mission {m.number}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                    {m.title}
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {m.mission}
+                </p>
+                <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                  <p className="text-xs font-bold text-[#006837] dark:text-emerald-400">
+                    Objectifs correspondants :
+                  </p>
+                  <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-200">
+                    {m.objectives.map((obj, idx) => (
+                      <li key={idx} className="flex items-start gap-2">
+                        <span className="text-[#006837] dark:text-emerald-400 font-bold">✓</span>
+                        <span>{obj}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Les 5 Groupes de plaidoyer */}
       <section className="py-14 border-b border-slate-200/80 dark:border-[#162a45]">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -366,10 +416,10 @@ export default function PlaidoyersPage() {
                 Architecture opérationnelle du réseau
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
-                Les 5 groupes thématiques et organisations pilotes
+                Les 5 groupes de plaidoyer et organisations pilotes
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
-                Chaque groupe thématique réunit membres actifs, alliés et cellules régionales autour de propositions concrètes de politiques publiques.
+                Chaque groupe de plaidoyer réunit membres actifs, alliés et Cellules de veille citoyenne autour de propositions concrètes de politiques publiques.
               </p>
             </div>
             {selectedGroupNum !== 0 && (
@@ -379,7 +429,7 @@ export default function PlaidoyersPage() {
                 className="px-4 py-2 rounded-full text-xs font-bold cursor-pointer self-start"
                 style={{ backgroundColor: '#006837', color: '#ffffff' }}
               >
-                Afficher tous les 5 groupes thématiques
+                Afficher tous les 5 groupes de plaidoyer
               </button>
             )}
           </div>

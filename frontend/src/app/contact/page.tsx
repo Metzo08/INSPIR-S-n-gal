@@ -64,7 +64,7 @@ export default function ContactPage() {
                     color: '#ffffff',
                   }}
                 >
-                  Tél. : (+221) 77 552 50 29
+                  Tél. : (+221) 77 554 56 80
                 </span>
                 <a
                   href="https://www.inspir.global/fr"
@@ -183,7 +183,7 @@ export default function ContactPage() {
                       Téléphone
                     </div>
                     <div className="font-semibold text-slate-900 dark:text-white">
-                      (+221) 77 552 50 29
+                      (+221) 77 554 56 80
                     </div>
                   </div>
 

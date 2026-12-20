@@ -427,11 +427,11 @@ export const ORGANIZATIONS: Organization[] = [
       "Défendre les droits des travailleurs formels et informels, promouvoir le travail décent et garantir des retraites et une couverture sociale universelles.",
     president: {
       name: "Mody GUIRO",
-      role: "Secrétaire Général de la CNTS",
+      role: "Secrétaire général de la CNTS",
     },
     focalPoint: {
-      name: "Ndiouga WADE & Dieynaba SY",
-      role: "Secrétaire Général Adjoint (SGA) & Point focal CNTS",
+      name: "Seynabou GUEYE",
+      role: "Représentante & point focal CNTS au sein d'INSP!R Sénégal",
       photoUrl: "/bulletins/b15_54.jpg",
     },
     joinedYear: "2016",
@@ -452,7 +452,7 @@ export const ORGANIZATIONS: Organization[] = [
     website: "https://www.graim.sn/",
     region: "Thiès",
     address: "Quartier Carrière Thiès, avenue Abdou Aziz Sy Dabakh, rue 1, villa n°59, B.P. 3055, Thiès",
-    phone: "(+221) 33 951 47 69 / (+221) 77 554 56 80 / (+221) 77 552 50 29",
+    phone: "(+221) 33 951 47 69 / (+221) 77 554 56 80",
     email: "graim@graim.sn",
     thematic: "Coordination nationale INSP!R, mutualité et gouvernance locale",
     thematicGroup: "Action politique et cadre légal",
@@ -625,10 +625,57 @@ export const ORGANIZATIONS: Organization[] = [
     lng: 4.3555,
     relatedSlugs: ["wsm", "mcb", "graim", "cnts", "aje", "unamusc"],
   },
+  {
+    slug: "ue",
+    name: "Union européenne (Délégation de l'Union européenne au Sénégal)",
+    displayName: "Union européenne",
+    shortName: "UE",
+    initials: "UE",
+    category: "PARTENAIRE",
+    logoUrl: "/logos/inspir.png",
+    logoStatus: "to_confirm",
+    sourceLabel: "Partenaire institutionnel et technique international",
+    website: "https://www.eeas.europa.eu/delegations/senegal_fr",
+    region: "International / Dakar",
+    address: "Route des Almadies, Dakar, Sénégal",
+    thematic: "Protection sociale, gouvernance citoyenne, droits humains & cohésion sociale",
+    description:
+      "Partenaire stratégique d'INSP!R Sénégal et de la société civile sénégalaise, l'Union européenne accompagne les dynamiques de renforcement de la protection sociale inclusive, de dialogue politique multi-acteurs et de veille citoyenne.",
+    mission:
+      "Soutenir le développement durable, l'inclusion sociale, les droits humains et la gouvernance démocratique en partenariat avec le Sénégal et ses organisations de la société civile.",
+    joinedYear: "2020",
+    lat: 14.745,
+    lng: -17.514,
+    relatedSlugs: ["graim", "cnts", "aje", "unamusc", "rop", "wsm", "dgd", "sen-csu"],
+  },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // 4. PARTENAIRES INSTITUTIONNELS (Carte interactive & relations de plaidoyer)
+  // 4. PARTENAIRES INSTITUTIONNELS & RÉSEAUX INTERNATIONAUX
   // ══════════════════════════════════════════════════════════════════════════
+  {
+    slug: "sen-csu",
+    name: "SEN-CSU, Agence nationale de la Couverture sanitaire universelle",
+    displayName: "SEN-CSU (Couverture sanitaire universelle)",
+    shortName: "SEN-CSU",
+    initials: "CSU",
+    category: "INSTITUTIONNEL",
+    logoUrl: "/logos/dgpsn.png",
+    logoStatus: "to_confirm",
+    sourceLabel: "Institution nationale — Couverture sanitaire universelle au Sénégal",
+    website: "https://www.agencemu.sn/",
+    region: "Dakar",
+    address: "Dakar, Sénégal",
+    thematic: "Couverture sanitaire universelle (CSU), mutuelles de santé & gratuités de soins",
+    thematicGroup: "Assurance santé et protection sociale",
+    description:
+      "Partenaire institutionnel clé d'INSP!R Sénégal pour la généralisation de la Couverture sanitaire universelle (CSU), la consolidation des mutuelles de santé communautaires et le suivi effectif des politiques de gratuité des soins.",
+    mission:
+      "Piloter la politique nationale de Couverture sanitaire universelle au Sénégal en articulation avec les mutuelles de santé, les collectivités territoriales et les structures sanitaires.",
+    joinedYear: "2018",
+    lat: 14.7167,
+    lng: -17.4677,
+    relatedSlugs: ["unamusc", "graim", "rop", "fnms", "dgpsn", "mfs", "ue"],
+  },
   {
     slug: "dgpsn",
     name: "DGPSN, Délégation générale à la protection sociale et à la solidarité nationale",
@@ -727,12 +774,12 @@ export const INSPIR_SENEGAL_HUB: Organization = {
   website: "https://www.youtube.com/@INSPIR-Senegal",
   region: "National (14 régions)",
   address: "Quartier Carrière Thiès, avenue Abdou Aziz Sy Dabakh, rue 1, villa n°59, B.P. 3055, Thiès",
-  phone: "(+221) 77 552 50 29",
+  phone: "(+221) 77 554 56 80",
   email: "contact@inspir-senegal.org",
   thematic: "Réseau national multi-acteurs pour le droit à la protection sociale",
-  thematicGroup: "5 groupes thématiques & 14 Cellules de Veille Citoyenne (CVC)",
+  thematicGroup: "5 groupes de plaidoyer & Cellules de veille citoyenne (CVC)",
   description:
-    "INSP!R Sénégal est le réseau national multi-acteurs pour le droit à la protection sociale. Il fédère 5 membres actifs (GRAIM, CNTS, AJE, UNAMUSC, ROP), 11 organisations alliées, 3 partenaires techniques et financiers et 14 Cellules de Veille Citoyenne (CVC) présentes dans toutes les régions du Sénégal.",
+    "INSP!R Sénégal est le réseau national multi-acteurs pour le droit à la protection sociale. Il compte 25 membres (13 membres actifs et 12 alliés), interagit avec l'ensemble des acteurs concernés (institutions publiques, syndicats, mutuelles, société civile, partenaires techniques et réseaux internationaux) et anime les Cellules de veille citoyenne (CVC).",
   mission:
     "Œuvrer pour une protection sociale inclusive des travailleurs ruraux, des travailleurs de l'économie informelle, des groupes vulnérables et des personnes indigentes au Sénégal.",
   president: {

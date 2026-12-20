@@ -48,8 +48,8 @@ const PARTNER_HERO_THEMES: Record<
     ],
   },
   ALLIE: {
-    badge: "11 organisations alliées • Syndicats, mutuelles, artisans & associations",
-    title: "Les 11 alliés thématiques du réseau INSP!R Sénégal",
+    badge: "12 organisations alliées • Syndicats, mutuelles, artisans & associations",
+    title: "Les 12 alliés du réseau INSP!R Sénégal",
     subtitle:
       "Organisations syndicales (UDTS), faîtières mutualistes (FNMS), associations du handicap (ANHMS, FNPVH), des aînés (CNAS), des Badiènes Gox (FAFS), de l'emploi des jeunes (ANPEJ), de l'environnement (Enda) et de l'économie sociale (MIFTAH, FVT, PBT).",
     bgImage: "/bulletins/b3/p6_22.jpg",
@@ -69,10 +69,10 @@ const PARTNER_HERO_THEMES: Record<
     ],
   },
   MEMBRE_ACTIF: {
-    badge: "5 organisations piliers • Gouvernance et coordination nationale",
-    title: "Les 5 membres actifs d'INSP!R Sénégal (GRAIM, CNTS, AJE, UNAMUSC, ROP)",
+    badge: "13 membres actifs • Gouvernance et animation du réseau (25 membres au total)",
+    title: "Les 13 membres actifs d'INSP!R Sénégal",
     subtitle:
-      "Structures historiques assurant le pilotage stratégique, la coordination nationale à Thiès et l'animation des 5 groupes thématiques sur l'ensemble du territoire sénégalais.",
+      "INSP!R Sénégal rassemble 25 membres (13 membres actifs et 12 alliés) et interagit avec l'ensemble des acteurs concernés autour de 5 groupes de plaidoyer sur tout le territoire.",
     bgImage: "/bulletins/b10_44.png",
     gallery: [
       {
@@ -90,10 +90,10 @@ const PARTNER_HERO_THEMES: Record<
     ],
   },
   PARTENAIRE: {
-    badge: "3 partenaires internationaux • Coopération belge (2022-2026 & 2027-2031)",
-    title: "Partenaires techniques et financiers (WSM, Mutualité Chrétienne, DGD)",
+    badge: "Partenaires techniques & coopération (WSM, Mutualité Chrétienne, DGD, Union européenne)",
+    title: "Partenaires techniques et financiers d'INSP!R Sénégal",
     subtitle:
-      "We Social Movements (WSM), la Mutualité Chrétienne de Belgique (MC) et la Coopération belge au développement (DGD) accompagnent les programmes quinquennaux du réseau.",
+      "L'Union européenne, We Social Movements (WSM), la Mutualité Chrétienne de Belgique (MC) et la DGD accompagnent les programmes du réseau (liste des partenaires financiers consolidée avec la Coordonnatrice).",
     bgImage: "/bulletins/b3/p2_12.jpg",
     gallery: [
       {
@@ -521,11 +521,11 @@ export default function PartenairesPage() {
                     1. Membres actifs
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Les 5 organisations piliers assurant la gouvernance, la coordination et l&apos;animation des groupes thématiques d&apos;INSP!R Sénégal.
+                    INSP!R Sénégal compte <strong>25 membres</strong> au total : <strong>13 membres actifs</strong> et <strong>12 alliés</strong> (fiches détaillées en cours de consolidation via l&apos;outil de collecte officiel).
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#006837]/10 text-[#006837] dark:bg-[#065f46] dark:text-[#6ee7b7]">
-                  {filterList(MEMBRES_ACTIFS).length} membres actifs
+                  13 membres actifs ({filterList(MEMBRES_ACTIFS).length} fiches publiées)
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -551,7 +551,7 @@ export default function PartenairesPage() {
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#006837]/10 text-[#006837] dark:bg-[#0d5c46] dark:text-[#4ade80]">
-                  {filterList(ALLIES).length} organismes
+                  12 alliés ({filterList(ALLIES).length} fiches publiées)
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -573,7 +573,7 @@ export default function PartenairesPage() {
                     3. Partenaires techniques et financiers
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Coopération internationale belge accompagnant les programmes quinquennaux 2022-2026 et 2027-2031.
+                    Partenaires techniques et coopération internationale (Union européenne, WSM, Mutualité Chrétienne, DGD). Liste des partenaires financiers consolidée avec la Coordonnatrice nationale.
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#2b99d6]/12 text-[#1d7fb8] dark:bg-[#0c4a6e] dark:text-[#7dd3fc]">
@@ -596,14 +596,14 @@ export default function PartenairesPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 dark:text-white">
-                    4. Relations institutionnelles et réseaux internationaux
+                    4. Institutions publiques et réseaux internationaux
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                    Institutions publiques nationales (DGPSN, Ministère de la Famille, de l&apos;Action sociale et des Solidarités) et réseaux internationaux associés aux tables rondes, à la loi d&apos;orientation et au plaidoyer.
+                    INSP!R Sénégal interagit avec l&apos;ensemble des acteurs institutionnels nationaux (SEN-CSU, DGPSN, Ministère de la Famille, de l&apos;Action sociale et des Solidarités, Assemblée nationale) et s&apos;inscrit dans des réseaux internationaux engagés pour la protection sociale universelle.
                   </p>
                 </div>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-200/80 text-slate-700 dark:bg-[#1e3a5f] dark:text-[#93c5fd]">
-                  {filterList(INSTITUTIONNELS).length} institutions
+                  {filterList(INSTITUTIONNELS).length} institutions &amp; réseaux
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -614,6 +614,27 @@ export default function PartenairesPage() {
                     onSelect={(o) => setSelectedOrg(o)}
                   />
                 ))}
+              </div>
+
+              {/* Encart dédié aux réseaux internationaux */}
+              <div className="mt-6 rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3">
+                <h3 className="text-base font-extrabold text-[#006837] dark:text-emerald-400">
+                  Réseaux internationaux auxquels INSP!R Sénégal est lié
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-700 dark:text-slate-200">
+                  <div className="rounded-xl bg-[#f8fafc] dark:bg-[#06101e] border border-slate-200 dark:border-slate-800 p-3.5">
+                    <p className="font-extrabold text-slate-900 dark:text-white">INSP!R International &amp; Afrique de l&apos;Ouest</p>
+                    <p className="mt-1">17 réseaux nationaux et 4 réseaux continentaux mobilisés pour le droit humain à la protection sociale (inspir.global).</p>
+                  </div>
+                  <div className="rounded-xl bg-[#f8fafc] dark:bg-[#06101e] border border-slate-200 dark:border-slate-800 p-3.5">
+                    <p className="font-extrabold text-slate-900 dark:text-white">We Social Movements (WSM)</p>
+                    <p className="mt-1">Réseau international de mouvements sociaux soutenant le travail décent et la protection sociale en Afrique, Asie et Amérique latine.</p>
+                  </div>
+                  <div className="rounded-xl bg-[#f8fafc] dark:bg-[#06101e] border border-slate-200 dark:border-slate-800 p-3.5">
+                    <p className="font-extrabold text-slate-900 dark:text-white">Coalition mondiale (OIT / Recommandation n°202)</p>
+                    <p className="mt-1">Plaidoyer international pour les socles nationaux de protection sociale et la couverture sanitaire universelle.</p>
+                  </div>
+                </div>
               </div>
             </section>
           </div>

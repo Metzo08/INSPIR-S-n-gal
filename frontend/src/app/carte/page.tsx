@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ORGANIZATIONS,
   CATEGORY_LABELS,
@@ -285,16 +286,16 @@ export default function CartePage() {
 
   const heroTitle =
     selectedRegion === "ALL"
-      ? "Carte interactive du réseau et des 14 cellules de veille citoyenne (CVC)"
+      ? "Carte interactive du réseau et des Cellules de veille citoyenne (CVC)"
       : `Région de ${selectedRegion} (${activeGalsenGeo.isoCode}), ${selectedCVC.name}`;
 
   const heroSubtitle =
     selectedRegion === "ALL"
-      ? "Explorez la carte géographique réelle du Sénégal et de ses 14 régions (référentiel GalsenAPI / ANSD), inspectez les cellules de veille citoyenne (CVC), leurs émissions radios et les 21 organisations du réseau."
+      ? "Explorez la carte géographique réelle du Sénégal (référentiel GalsenAPI / ANSD), accédez à la page dédiée de chaque Cellule de veille citoyenne (CVC) et découvrez les 25 membres (13 membres actifs et 12 alliés) et partenaires du réseau."
       : `${selectedCVC.summary} Départements couverts : ${activeGalsenGeo.departements.join(", ")}.`;
 
   const heroBgImage =
-    selectedRegion === "ALL" ? "/bulletins/cvc/cvc-thies.png" : selectedCVC.image;
+    selectedRegion === "ALL" ? "/bulletins/cvc/cvc-matam.png" : selectedCVC.image;
 
   const isNationalCvcIllustration =
     selectedCVC.image.startsWith("/bulletins/b3/p4_");
@@ -307,24 +308,24 @@ export default function CartePage() {
             label: "CVC Saint-Louis • Rapport alternatif",
           },
           {
-            src: "/bulletins/cvc/cvc-thies.png",
-            label: "CVC Thiès • Coorkat FM 90.2",
+            src: "/bulletins/cvc/cvc-matam.png",
+            label: "CVC de Thiès • Émissions radio",
           },
           {
-            src: "/bulletins/cvc/cvc-saint-louis.png",
-            label: "CVC Saint-Louis • Sud-FM",
+            src: "/bulletins/cvc/cvc-thies.png",
+            label: "CVC de Kaolack • Dialogue citoyen",
           },
         ]
       : [
           {
             src: selectedCVC.image,
             label: isNationalCvcIllustration
-              ? `${selectedCVC.name} • Dispositif national 14 CVC`
+              ? `${selectedCVC.name} • Dispositif national CVC`
               : `${selectedCVC.name} • Terrain (${selectedCVC.radioPartner || selectedCVC.region})`,
           },
           {
-            src: "/bulletins/cvc/cvc-thies.png",
-            label: "Émissions radios des CVC (Bulletin n°4)",
+            src: "/bulletins/cvc/cvc-matam.png",
+            label: "CVC de Thiès • Émissions radio (Bulletin n°4)",
           },
           {
             src: "/bulletins/b9_42.png",
@@ -589,7 +590,8 @@ export default function CartePage() {
                 {GALSEN_14_REGIONS.map((geo) => {
                   const cvc = CVC_REGIONS.find(
                     (c) => c.region === geo.region
-                  )!;
+                  );
+                  if (!cvc) return null;
                   const isSelected =
                     selectedRegion === geo.region ||
                     (selectedRegion === "ALL" &&
@@ -814,6 +816,14 @@ export default function CartePage() {
                   <p className="text-sm text-slate-600 dark:text-slate-200 leading-relaxed">
                     {selectedCVC.summary}
                   </p>
+                  <div className="pt-1">
+                    <Link
+                      href={`/carte/cvc/${selectedCVC.id}`}
+                      className="keep-white-text inline-flex items-center gap-2 rounded-full bg-[#006837] hover:bg-[#00542c] text-white font-bold px-4 py-2 text-xs shadow-xs transition-colors"
+                    >
+                      Ouvrir la page dédiée de la {selectedCVC.name} →
+                    </Link>
+                  </div>
                   <div>
                     <h4 className="text-xs font-bold text-[#006837] dark:text-teal-400 mb-2">
                       Actions clés et résultats de terrain ({selectedCVC.region})

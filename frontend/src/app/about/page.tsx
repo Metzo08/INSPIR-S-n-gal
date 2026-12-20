@@ -69,7 +69,7 @@ export default function AboutPage() {
             </div>
             <div>
               <div className="text-xs font-semibold text-[#2b99d6] mb-1">Téléphone</div>
-              <p>(+221) 77 552 50 29</p>
+              <p>(+221) 77 554 56 80 (Coordination — Anna Gueye)</p>
             </div>
             <div>
               <div className="text-xs font-semibold text-[#006837] mb-1">Réseau international</div>

@@ -26,7 +26,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-md">
-              Réseau international pour le droit à la protection sociale au Sénégal. Plateforme multi-acteurs fédérant 5 membres actifs, 11 alliés, 3 partenaires internationaux et 14 cellules de veille citoyenne.
+              Réseau national pour le droit à la protection sociale au Sénégal. Plateforme multi-acteurs regroupant 25 membres (13 membres actifs et 12 alliés) et interagissant avec l&apos;ensemble des acteurs concernés, institutions publiques, partenaires et réseaux internationaux.
             </p>
 
             <div className="rounded-xl bg-[#f4f7f9] dark:bg-[#0b192c] border-l-4 border-[#006837] px-4 py-3 text-xs text-[#006837] dark:text-emerald-300 font-semibold italic max-w-md">
@@ -43,11 +43,13 @@ export default function Footer() {
               <li><Link href="/" className="hover:text-[#006837] transition-colors">Accueil</Link></li>
               <li><Link href="/mot-du-president" className="hover:text-[#006837] transition-colors">Mot du président</Link></li>
               <li><Link href="/actualites" className="hover:text-[#006837] transition-colors">Actualités</Link></li>
-              <li><Link href="/publications" className="hover:text-[#006837] transition-colors">Publications</Link></li>
-              <li><Link href="/plaidoyers" className="hover:text-[#006837] transition-colors">Plaidoyers</Link></li>
-              <li><Link href="/carte" className="hover:text-[#006837] transition-colors">Carte interactive</Link></li>
+              <li><Link href="/publications" className="hover:text-[#006837] transition-colors">Publications &amp; archives</Link></li>
+              <li><Link href="/mediatheque" className="hover:text-[#006837] transition-colors">Médiathèque</Link></li>
+              <li><Link href="/plaidoyers" className="hover:text-[#006837] transition-colors">Plaidoyer &amp; missions</Link></li>
+              <li><Link href="/carte" className="hover:text-[#006837] transition-colors">Carte &amp; CVC</Link></li>
               <li><Link href="/mobilisation" className="hover:text-[#006837] transition-colors">Mobilisation</Link></li>
-              <li><Link href="/partenaires" className="hover:text-[#006837] transition-colors">Partenaires et alliés</Link></li>
+              <li><Link href="/partenaires" className="hover:text-[#006837] transition-colors">Membres, alliés &amp; partenaires</Link></li>
+              <li><Link href="/recherche" className="hover:text-[#006837] transition-colors">Recherche</Link></li>
             </ul>
           </div>
 
@@ -61,7 +63,7 @@ export default function Footer() {
                 <strong className="text-slate-900 dark:text-white">Adresse :</strong> Quartier Carrière Thiès, avenue Abdou Aziz Sy Dabakh, rue 1, villa n°59, B.P. 3055, Thiès (Sénégal)
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Téléphone :</strong> (+221) 77 552 50 29
+                <strong className="text-slate-900 dark:text-white">Téléphone (Coordination — Anna Gueye) :</strong> (+221) 77 554 56 80
               </p>
               <p>
                 <strong className="text-slate-900 dark:text-white">Réseau international :</strong>{' '}
@@ -82,7 +84,7 @@ export default function Footer() {
             </div>
             <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1 text-center">
               <Link href="/partenaires" className="hover:text-[#006837]">
-                Annuaire des 21 organismes
+                Annuaire des 25 membres &amp; partenaires
               </Link>
               <span>•</span>
               <Link href="/contact" className="hover:text-[#006837]">

@@ -208,6 +208,35 @@ export default function PublicationsPage() {
     title: string;
     subtitle?: string;
   } | null>(null);
+  const [archivedIds, setArchivedIds] = useState<string[]>([]);
+  const [bulletinView, setBulletinView] = useState<'all' | 'active' | 'archived'>('all');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('inspir_archived_bulletins');
+      if (saved) setArchivedIds(JSON.parse(saved) as string[]);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleArchiveBulletin = (id: string) => {
+    setArchivedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        localStorage.setItem('inspir_archived_bulletins', JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const visibleBulletins = BULLETINS_LIST.filter((b) => {
+    if (bulletinView === 'archived') return archivedIds.includes(b.id);
+    if (bulletinView === 'active') return !archivedIds.includes(b.id);
+    return true;
+  });
 
   const currentHero = HERO_THEMES[activeSection];
 
@@ -384,8 +413,44 @@ export default function PublicationsPage() {
       <section className="py-12">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
           {activeSection === 'bulletins' && (
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1d3354] px-5 py-3.5">
+                <div className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+                  Gestion et archives des bulletins d&apos;information ({BULLETINS_LIST.length} éditions • {archivedIds.length} archivé{archivedIds.length > 1 ? 's' : ''})
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      ['all', `Tous (${BULLETINS_LIST.length})`],
+                      ['active', `Récents (${BULLETINS_LIST.length - archivedIds.length})`],
+                      ['archived', `Archives (${archivedIds.length})`],
+                    ] as ['all' | 'active' | 'archived', string][]
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setBulletinView(id)}
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer transition-colors ${
+                        bulletinView === id
+                          ? 'bg-[#006837] text-white'
+                          : 'bg-slate-100 dark:bg-[#10223b] text-slate-700 dark:text-slate-200 hover:bg-slate-200'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {visibleBulletins.length === 0 ? (
+                <div className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1d3354] p-10 text-center text-sm text-slate-500">
+                  Aucun bulletin dans cette catégorie. Utilisez le bouton « Archiver » sur un bulletin pour le classer dans les archives.
+                </div>
+              ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {BULLETINS_LIST.map((b) => (
+              {visibleBulletins.map((b) => {
+                const isArchived = archivedIds.includes(b.id);
+                return (
                 <div
                   key={b.id}
                   className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/80 dark:border-[#1d3354] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-xs"
@@ -446,7 +511,7 @@ export default function PublicationsPage() {
                     </ul>
                   </div>
 
-                  <div>
+                  <div className="flex flex-wrap items-center gap-3">
                     <a
                       href={b.pdfUrl}
                       target="_blank"
@@ -456,9 +521,19 @@ export default function PublicationsPage() {
                     >
                       Ouvrir ou télécharger le document ({b.pages} pages) →
                     </a>
+                    <button
+                      type="button"
+                      onClick={() => toggleArchiveBulletin(b.id)}
+                      className="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#10223b] hover:bg-slate-100 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2.5 text-xs cursor-pointer transition-colors"
+                    >
+                      {isArchived ? 'Retirer des archives' : 'Archiver ce bulletin'}
+                    </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
+            </div>
+              )}
             </div>
           )}
 

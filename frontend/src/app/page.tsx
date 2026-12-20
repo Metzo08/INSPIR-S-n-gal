@@ -12,6 +12,7 @@ import {
   ACTIVITIES_ARTICLES,
   THEMATIC_GROUPS,
   BULLETINS_LIST,
+  FOUR_STRATEGIC_MISSIONS,
 } from '@/lib/bulletinsData';
 import OfficialVideoCard from '@/components/OfficialVideoCard';
 import LivePetitionBanner from '@/components/LivePetitionBanner';
@@ -56,7 +57,7 @@ export default function HomePage() {
               </h1>
 
               <p className="text-sm sm:text-lg lg:text-xl text-white/90 leading-relaxed max-w-2xl font-normal">
-                INSP!R Sénégal rassemble 5 membres actifs, 11 alliés stratégiques, 3 partenaires internationaux et 14 cellules de veille citoyenne pour bâtir une protection sociale universelle, solidaire et durable sur l&apos;ensemble du territoire.
+                INSP!R Sénégal rassemble <strong>25 membres</strong> (13 membres actifs et 12 alliés) et interagit avec l&apos;ensemble des acteurs concernés — institutions publiques, collectivités, partenaires techniques et réseaux internationaux — pour bâtir une protection sociale universelle, solidaire et durable au Sénégal.
               </p>
 
               {/* Boutons d'action épurés adaptés mobile */}
@@ -65,7 +66,7 @@ export default function HomePage() {
                   href="/partenaires"
                   className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#006837] hover:bg-[#007f43] text-white font-semibold px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base shadow-xl shadow-black/25 border border-white/15 transition-all hover:-translate-y-0.5 text-center"
                 >
-                  <span>Découvrir nos partenaires et alliés</span>
+                  <span>Découvrir nos membres, alliés et partenaires</span>
                   <span aria-hidden>→</span>
                 </Link>
                 <Link
@@ -91,20 +92,20 @@ export default function HomePage() {
 
                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="rounded-xl sm:rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
-                    <div className="text-2xl sm:text-3xl font-black text-white">{MEMBRES_ACTIFS.length}</div>
+                    <div className="text-2xl sm:text-3xl font-black text-white">25</div>
+                    <div className="text-[11px] sm:text-xs text-white/80 mt-1">Membres au total</div>
+                  </div>
+                  <div className="rounded-xl sm:rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
+                    <div className="text-2xl sm:text-3xl font-black text-[#5eead4]">13</div>
                     <div className="text-[11px] sm:text-xs text-white/80 mt-1">Membres actifs</div>
                   </div>
                   <div className="rounded-xl sm:rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
-                    <div className="text-2xl sm:text-3xl font-black text-[#38b6ff]">{ALLIES.length}</div>
-                    <div className="text-[11px] sm:text-xs text-white/80 mt-1">Alliés prioritaires</div>
+                    <div className="text-2xl sm:text-3xl font-black text-[#38b6ff]">12</div>
+                    <div className="text-[11px] sm:text-xs text-white/80 mt-1">Alliés stratégiques</div>
                   </div>
                   <div className="rounded-xl sm:rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
-                    <div className="text-2xl sm:text-3xl font-black text-[#5eead4]">{PARTENAIRES.length}</div>
-                    <div className="text-[11px] sm:text-xs text-white/80 mt-1">Partenaires internationaux</div>
-                  </div>
-                  <div className="rounded-xl sm:rounded-2xl bg-black/25 border border-white/10 p-3 sm:p-4">
-                    <div className="text-2xl sm:text-3xl font-black text-white">14</div>
-                    <div className="text-[11px] sm:text-xs text-white/80 mt-1">Cellules régionales</div>
+                    <div className="text-2xl sm:text-3xl font-black text-white">5</div>
+                    <div className="text-[11px] sm:text-xs text-white/80 mt-1">Groupes de plaidoyer</div>
                   </div>
                 </div>
               </div>
@@ -115,6 +116,60 @@ export default function HomePage() {
 
       {/* ================= 1B. PÉTITION CITOYENNE EN DIRECT (PostgreSQL) ================= */}
       <LivePetitionBanner />
+
+      {/* ================= 1C. NOS 4 MISSIONS ET OBJECTIFS ESSENTIELS ================= */}
+      <section className="py-12 sm:py-16 bg-white dark:bg-[#081528] border-b border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-3xl">
+              <span className="inline-flex items-center rounded-full bg-[#006837]/10 text-[#006837] dark:text-emerald-300 text-xs font-bold px-3.5 py-1">
+                Nos domaines d&apos;intervention • Réseau de 25 membres (13 actifs &amp; 12 alliés)
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Missions et objectifs essentiels d&apos;INSP!R Sénégal
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                INSP!R Sénégal interagit avec l&apos;ensemble des acteurs concernés autour de quatre missions prioritaires et de cinq groupes de plaidoyer.
+              </p>
+            </div>
+            <Link
+              href="/plaidoyers"
+              className="inline-flex items-center gap-2 rounded-full bg-[#006837] hover:bg-[#00542c] text-white font-semibold px-5 py-2.5 text-xs sm:text-sm shadow-xs self-start md:self-auto"
+            >
+              Voir les 5 groupes de plaidoyer →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {FOUR_STRATEGIC_MISSIONS.map((m) => (
+              <div
+                key={m.number}
+                className="rounded-2xl bg-[#f8fafc] dark:bg-[#0b192c] border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-4 hover:border-[#006837]/50 transition-colors"
+              >
+                <div className="space-y-2.5">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#006837] text-white text-xs font-black">
+                    M{m.number}
+                  </span>
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+                    {m.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {m.mission}
+                  </p>
+                </div>
+                <ul className="space-y-1.5 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200">
+                  {m.objectives.slice(0, 2).map((obj, idx) => (
+                    <li key={idx} className="flex items-start gap-1.5">
+                      <span className="text-[#006837] dark:text-emerald-400 font-bold">✓</span>
+                      <span>{obj}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ================= 2. LE MOT DU PRÉSIDENT (Design éditorial épuré) ================= */}
       <section className="py-12 sm:py-20 bg-[#f8fafc] dark:bg-[#06101e]">
@@ -377,10 +432,10 @@ export default function HomePage() {
                 Cartographie et annuaire du réseau
               </div>
               <h3 className="text-xl sm:text-3xl font-extrabold text-white">
-                Explorez les 21 organismes et la carte interactive d&apos;INSP!R Sénégal
+                Explorez nos 25 membres, nos partenaires et la carte interactive d&apos;INSP!R Sénégal
               </h3>
               <p className="text-xs sm:text-base text-white/90">
-                Découvrez les fiches détaillées des 11 alliés, des 5 membres actifs et des 3 partenaires internationaux ainsi que nos 14 cellules de veille citoyenne.
+                Découvrez les 13 membres actifs, les 12 alliés, les partenaires (dont l&apos;Union européenne et la SEN-CSU), nos réseaux internationaux et les pages dédiées des Cellules de veille citoyenne (CVC).
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
@@ -388,7 +443,7 @@ export default function HomePage() {
                 href="/partenaires"
                 className="inline-flex items-center justify-center rounded-full bg-white text-[#006837] hover:bg-slate-50 font-bold px-6 py-3.5 text-sm shadow-sm transition-colors text-center"
               >
-                Voir les partenaires et alliés →
+                Voir les membres, alliés &amp; partenaires →
               </Link>
               <Link
                 href="/carte"
