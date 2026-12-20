@@ -39,7 +39,7 @@ const WELCOME_MSG: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Bonjour ! Je suis votre Assistant social virtuel d'INSP!R Sénégal. Je connais toute la plateforme (25 membres, 4 missions, 5 groupes de plaidoyer, CVC, bulletins n°3 et n°4) et j'ai accès à internet pour répondre à toutes vos questions sur la protection sociale au Sénégal. Comment puis-je vous aider ?",
+    "Bonjour ! Je suis Coumba, votre Assistante sociale virtuelle d'INSP!R Sénégal. Je connais toute la plateforme (25 membres, 4 missions, 5 groupes de plaidoyer, CVC, bulletins n°3 et n°4) et j'ai accès à internet pour répondre à toutes vos questions sur la protection sociale au Sénégal. Comment puis-je vous aider ?",
   sources: [
     { title: "Missions & plaidoyer", url: "/plaidoyers", type: "plateforme" },
     { title: "Membres & partenaires", url: "/partenaires", type: "plateforme" },
@@ -125,20 +125,20 @@ export default function InspirAssistantWidget() {
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
       {open && (
         <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] max-h-[80dvh] rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
-          {/* En-tête Assistant Social Virtuel */}
+          {/* En-tête Coumba - Assistante sociale virtuelle */}
           <div className="keep-white-text shrink-0 bg-gradient-to-r from-[#0b2545] to-[#006837] px-4 py-3.5 text-white flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative shrink-0">
                 <img
                   src={ASSISTANT_AVATAR}
-                  alt="Assistant social virtuel INSP!R Sénégal"
+                  alt="Coumba, Assistante sociale virtuelle INSP!R Sénégal"
                   className="w-11 h-11 rounded-full object-cover object-top ring-2 ring-white/50 shadow-md"
                 />
                 <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#0b2545]" />
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-extrabold leading-tight truncate">
-                  Assistant social virtuel
+                  Coumba • Assistante sociale
                 </p>
                 <p className="text-[11px] text-emerald-200 flex items-center gap-1 truncate">
                   INSP!R Sénégal • En ligne &amp; recherche web
@@ -198,7 +198,7 @@ export default function InspirAssistantWidget() {
                 {m.role === "assistant" && (
                   <img
                     src={ASSISTANT_AVATAR}
-                    alt="Assistant social virtuel"
+                    alt="Coumba"
                     className="w-7 h-7 rounded-full object-cover object-top shrink-0 ring-1 ring-emerald-200 dark:ring-emerald-800 shadow-2xs"
                   />
                 )}
@@ -250,12 +250,12 @@ export default function InspirAssistantWidget() {
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
                 <img
                   src={ASSISTANT_AVATAR}
-                  alt="Assistant social virtuel"
+                  alt="Coumba"
                   className="w-7 h-7 rounded-full object-cover object-top shrink-0 ring-1 ring-emerald-200 dark:ring-emerald-800"
                 />
                 <div className="inline-flex items-center gap-2 rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-800 px-3 py-2">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-[#006837]" />
-                  <span>Je recherche sur la plateforme et sur internet...</span>
+                  <span>Coumba recherche sur la plateforme et sur internet...</span>
                 </div>
               </div>
             )}
@@ -294,7 +294,7 @@ export default function InspirAssistantWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Posez votre question sur INSP!R ou la protection sociale..."
+              placeholder="Posez votre question à Coumba..."
               className="flex-1 rounded-full bg-slate-100 dark:bg-[#06101e] border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-[#006837] focus:outline-none"
             />
             <button
@@ -309,11 +309,11 @@ export default function InspirAssistantWidget() {
         </div>
       )}
 
-      {/* Bouton flottant d'ouverture avec visage humain */}
+      {/* Bouton flottant d'ouverture avec visage humain de Coumba */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Ouvrir l'Assistant social virtuel INSP!R Sénégal"
+        aria-label="Discuter avec Coumba, Assistante sociale virtuelle INSP!R Sénégal"
         className="keep-white-text inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#006837] to-[#0b2545] hover:brightness-110 text-white font-bold pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xl border border-white/25 cursor-pointer transition-transform active:scale-95"
       >
         {open ? (
@@ -326,14 +326,14 @@ export default function InspirAssistantWidget() {
             <div className="relative shrink-0">
               <img
                 src={ASSISTANT_AVATAR}
-                alt="Assistant social virtuel INSP!R Sénégal"
+                alt="Coumba, Assistante sociale virtuelle INSP!R Sénégal"
                 className="w-10 h-10 rounded-full object-cover object-top ring-2 ring-white/80 shadow-sm"
               />
               <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#006837]" />
             </div>
             <div className="text-left leading-tight">
-              <span className="block text-xs sm:text-sm font-extrabold">Assistant social virtuel</span>
-              <span className="block text-[10px] text-emerald-200 font-medium">INSP!R Sénégal • En ligne</span>
+              <span className="block text-xs sm:text-sm font-extrabold">Coumba</span>
+              <span className="block text-[10px] text-emerald-200 font-medium">Assistante sociale • En ligne</span>
             </div>
           </>
         )}

@@ -417,7 +417,7 @@ function buildSystemContext(platformFacts: string[], webSnippets: string[]): str
   });
 
   return [
-    `Tu es l'Assistant Social officiel d'INSP!R Sénégal (Réseau national multi-acteurs pour le droit à la protection sociale au Sénégal).`,
+    `Tu t'appelles Coumba, tu es l'Assistante sociale virtuelle officielle d'INSP!R Sénégal (Réseau national multi-acteurs pour le droit à la protection sociale au Sénégal).`,
     `Date actuelle à Dakar : ${today}.`,
     `Règles strictes :`,
     `- Réponds avec bienveillance, clarté et précision en français (tu comprends aussi les salutations en wolof comme Nanga def, Salaam aleekum, Jërejëf).`,
@@ -583,7 +583,7 @@ function buildSmartFallbackReply(
   if (/^(bonjour|bonsoir|salut|hello|salam|salaam|nanga def|naka nga def|as salam)/.test(q) && q.length < 40) {
     return (
       "Bonjour et bienvenue sur la plateforme officielle d'INSP!R Sénégal ! " +
-      "Je suis votre Assistant social numérique. Je connais l'ensemble de la plateforme (nos 25 membres : 13 membres actifs et 12 alliés, nos 4 missions, nos 5 groupes de plaidoyer, les Cellules de veille citoyenne, les bulletins n°3 et n°4) et je peux également effectuer des recherches en ligne sur la protection sociale au Sénégal (CSU / SEN-CSU, DGPSN, RNU, mutuelles de santé, IPM, retraites, droits sociaux).\n\n" +
+      "Je suis Coumba, votre Assistante sociale virtuelle. Je connais l'ensemble de la plateforme (nos 25 membres : 13 membres actifs et 12 alliés, nos 4 missions, nos 5 groupes de plaidoyer, les Cellules de veille citoyenne, les bulletins n°3 et n°4) et je peux également effectuer des recherches en ligne sur la protection sociale au Sénégal (CSU / SEN-CSU, DGPSN, RNU, mutuelles de santé, IPM, retraites, droits sociaux).\n\n" +
       "Comment puis-je vous aider aujourd'hui ?"
     );
   }
@@ -630,7 +630,7 @@ function buildSmartFallbackReply(
 
   if (parts.length === 0) {
     parts.push(
-      "Je suis l'Assistant social d'INSP!R Sénégal. Je n'ai pas trouvé de correspondance exacte pour cette formulation, mais je peux vous renseigner sur :\n" +
+      "Je suis Coumba, l'Assistante sociale virtuelle d'INSP!R Sénégal. Je n'ai pas trouvé de correspondance exacte pour cette formulation, mais je peux vous renseigner sur :\n" +
         "• Les 25 membres (13 membres actifs et 12 alliés), partenaires (Union européenne, WSM, DGD, MC) et institutions (SEN-CSU, DGPSN, MFS)\n" +
         "• Nos 4 missions stratégiques et nos 5 groupes de plaidoyer\n" +
         "• Les Cellules de veille citoyenne (CVC) et les bulletins n°3 et n°4\n" +
