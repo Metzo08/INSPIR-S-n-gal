@@ -5,6 +5,7 @@ import PublicNavbar from "@/components/PublicNavbar";
 import Footer from "@/components/Footer";
 import ThemeInitializer from "@/components/ThemeInitializer";
 import InspirAssistantWidget from "@/components/InspirAssistantWidget";
+import AccessibilitySuite from "@/components/AccessibilitySuite";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -55,10 +56,16 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-[#f8fafc] dark:bg-[#06101e] text-slate-900 dark:text-slate-100 min-h-full flex flex-col transition-colors font-sans">
+        <a href="#main-content" className="skip-to-content">
+          Aller directement au contenu principal
+        </a>
         <ThemeInitializer />
         <PublicNavbar />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col focus:outline-none">
+          {children}
+        </main>
         <Footer />
+        <AccessibilitySuite />
         <InspirAssistantWidget />
       </body>
     </html>

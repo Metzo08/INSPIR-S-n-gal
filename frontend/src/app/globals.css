@@ -174,3 +174,83 @@ img, video, iframe {
     transform: none !important;
   }
 }
+
+/* === ACCESSIBILITÉ UNIVERSELLE WCAG 2.1 AA/AAA === */
+.skip-to-content {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background: #006837;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: top 150ms ease;
+}
+
+.skip-to-content:focus {
+  top: 14px;
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+/* Focus clavier toujours très visible (handicap moteur & lecteurs d'écran) */
+:focus-visible {
+  outline: 3px solid #2b99d6;
+  outline-offset: 2px;
+}
+
+/* Contraste élevé (malvoyants) */
+html.a11y-high-contrast,
+html.a11y-high-contrast body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast main,
+html.a11y-high-contrast section,
+html.a11y-high-contrast header,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast article,
+html.a11y-high-contrast div {
+  border-color: #facc15 !important;
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast button {
+  color: #fde047 !important;
+  text-decoration: underline !important;
+}
+
+/* Mode daltonisme / niveaux de gris */
+html.a11y-grayscale {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+/* Mode dyslexie : espacement lettres, mots et interligne renforcés */
+html.a11y-dyslexia body {
+  letter-spacing: 0.055em !important;
+  word-spacing: 0.14em !important;
+  line-height: 1.8 !important;
+}
+
+/* Arrêt complet des animations (confort vestibulaire et cognitif) */
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Surlignage renforcé des liens et zones interactives */
+html.a11y-highlight-links a,
+html.a11y-highlight-links button {
+  outline: 2px solid #f59e0b !important;
+  outline-offset: 2px !important;
+  text-decoration: underline !important;
+}

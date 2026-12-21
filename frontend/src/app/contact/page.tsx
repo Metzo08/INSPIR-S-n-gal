@@ -67,6 +67,15 @@ export default function ContactPage() {
                   Tél. : (+221) 77 554 56 80
                 </span>
                 <a
+                  href="https://wa.me/221775545680"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full transition-colors"
+                  style={{ backgroundColor: '#006837', color: '#ffffff' }}
+                >
+                  WhatsApp écrit (accessible sourds &amp; malentendants) ↗
+                </a>
+                <a
                   href="https://www.inspir.global/fr"
                   target="_blank"
                   rel="noopener noreferrer"

@@ -6,8 +6,12 @@ import {
   ExternalLink,
   Globe,
   Loader2,
+  Mic,
+  MicOff,
   RotateCcw,
   Send,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 
@@ -29,10 +33,10 @@ interface Message {
 
 const QUICK_QUESTIONS = [
   "Quelles sont les missions et objectifs d'INSP!R Sénégal ?",
-  "Qui sont les 25 membres, alliés et partenaires ?",
-  "Comment fonctionne la CSU (SEN-CSU) au Sénégal ?",
-  "Quelles sont les Cellules de veille citoyenne (CVC) ?",
-  "Comment contacter la coordination nationale ?",
+  "Explique-moi la plateforme en phrases simples (facile à lire)",
+  "Comment fonctionne la CSU (SEN-CSU) et SenMutuelles au Sénégal ?",
+  "Quels sont mes droits avec la Carte d'égalité des chances ?",
+  "Comment contacter la coordination nationale par écrit ?",
 ];
 
 const WELCOME_MSG: Message = {
@@ -53,7 +57,52 @@ export default function InspirAssistantWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [webEnabled, setWebEnabled] = useState(true);
+  const [autoSpeak, setAutoSpeak] = useState(false);
+  const [listening, setListening] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  function speakAnswer(text: string) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/[#*_>`]/g, "").slice(0, 1200);
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "fr-FR";
+    window.speechSynthesis.speak(u);
+  }
+
+  function startVoiceInput() {
+    const SpeechRec =
+      (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
+        .SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
+    if (!SpeechRec) return;
+    const rec = new SpeechRec() as {
+      lang: string;
+      interimResults: boolean;
+      onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+      onerror: () => void;
+      onend: () => void;
+      start: () => void;
+    };
+    rec.lang = "fr-FR";
+    rec.interimResults = false;
+    setListening(true);
+    rec.onresult = (e) => {
+      const t = e.results[0]?.[0]?.transcript || "";
+      if (t) setInput((prev) => (prev ? `${prev} ${t}` : t));
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    rec.start();
+  }
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -93,18 +142,22 @@ export default function InspirAssistantWidget() {
         sources?: SourceLink[];
         webUsed?: boolean;
       };
+      const replyText =
+        data.reply ||
+        "Je reste disponible pour vous orienter sur INSP!R Sénégal et la protection sociale au Sénégal.";
       setMessages((prev) => [
         ...prev,
         {
           id: `a-${Date.now()}`,
           role: "assistant",
-          content:
-            data.reply ||
-            "Je reste disponible pour vous orienter sur INSP!R Sénégal et la protection sociale au Sénégal.",
+          content: replyText,
           sources: data.sources || [],
           webUsed: Boolean(data.webUsed),
         },
       ]);
+      if (autoSpeak) {
+        speakAnswer(replyText);
+      }
     } catch {
       setMessages((prev) => [
         ...prev,
@@ -166,28 +219,44 @@ export default function InspirAssistantWidget() {
             </div>
           </div>
 
-          {/* Barre mode recherche web */}
-          <div className="shrink-0 bg-slate-50 dark:bg-[#081528] border-b border-slate-200 dark:border-slate-800 px-4 py-2 flex items-center justify-between text-[11px]">
-            <span className="text-slate-600 dark:text-slate-300 font-medium inline-flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-[#006837] dark:text-emerald-400" />
-              Recherche internet (protection sociale Sénégal)
-            </span>
+          {/* Barre mode recherche web & lecture vocale */}
+          <div className="shrink-0 bg-slate-50 dark:bg-[#081528] border-b border-slate-200 dark:border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <button
               type="button"
               onClick={() => setWebEnabled((v) => !v)}
-              className={`rounded-full px-2.5 py-0.5 font-bold cursor-pointer transition-colors ${
+              aria-pressed={webEnabled}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold cursor-pointer transition-colors ${
                 webEnabled
                   ? "bg-emerald-100 text-[#006837] dark:bg-emerald-900/50 dark:text-emerald-300"
                   : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
               }`}
             >
-              {webEnabled ? "Activée" : "Désactivée"}
+              <Globe className="w-3 h-3" /> Web {webEnabled ? "actif" : "off"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (autoSpeak && typeof window !== "undefined" && "speechSynthesis" in window) {
+                  window.speechSynthesis.cancel();
+                }
+                setAutoSpeak((v) => !v);
+              }}
+              aria-pressed={autoSpeak}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold cursor-pointer transition-colors ${
+                autoSpeak
+                  ? "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300"
+                  : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+              }`}
+            >
+              {autoSpeak ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
+              Voix auto {autoSpeak ? "activée" : "désactivée"}
             </button>
           </div>
 
-          {/* Zone messages */}
+          {/* Zone messages (aria-live pour lecteurs d'écran) */}
           <div
             ref={scrollRef}
+            aria-live="polite"
             className="flex-1 min-h-0 overflow-y-auto px-4 py-3.5 space-y-3 bg-[#f8fafc] dark:bg-[#06101e]"
           >
             {messages.map((m) => (
@@ -209,9 +278,24 @@ export default function InspirAssistantWidget() {
                       : "bg-white dark:bg-[#0b192c] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-bl-md shadow-2xs"
                   }`}
                 >
-                  {m.webUsed && m.role === "assistant" && (
-                    <div className="mb-1.5 inline-flex items-center gap-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0284c7] dark:text-sky-300 px-2 py-0.5 text-[10px] font-bold">
-                      <Globe className="w-3 h-3" /> Enrichi par recherche internet
+                  {m.role === "assistant" && (
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                      {m.webUsed ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 dark:bg-sky-950/60 text-[#0284c7] dark:text-sky-300 px-2 py-0.5 text-[10px] font-bold">
+                          <Globe className="w-3 h-3" /> Enrichi par recherche internet
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => speakAnswer(m.content)}
+                        aria-label="Écouter cette réponse de Coumba à voix haute"
+                        title="Écouter à voix haute"
+                        className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 text-slate-700 dark:text-slate-200 px-2 py-0.5 text-[10px] font-bold cursor-pointer"
+                      >
+                        <Volume2 className="w-3 h-3 text-[#006837] dark:text-emerald-400" /> Écouter
+                      </button>
                     </div>
                   )}
                   <div>{m.content}</div>
@@ -282,20 +366,33 @@ export default function InspirAssistantWidget() {
             )}
           </div>
 
-          {/* Zone de saisie */}
+          {/* Zone de saisie texte + micro vocal */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               void sendQuestion(input);
             }}
-            className="shrink-0 p-3 bg-white dark:bg-[#0b192c] border-t border-slate-200 dark:border-slate-800 flex items-center gap-2"
+            className="shrink-0 p-3 bg-white dark:bg-[#0b192c] border-t border-slate-200 dark:border-slate-800 flex items-center gap-1.5"
           >
+            <button
+              type="button"
+              onClick={startVoiceInput}
+              aria-label="Parler à Coumba au microphone"
+              title="Poser une question à la voix"
+              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                listening
+                  ? "keep-white-text bg-rose-600 text-white"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-100"
+              }`}
+            >
+              {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            </button>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Posez votre question à Coumba..."
-              className="flex-1 rounded-full bg-slate-100 dark:bg-[#06101e] border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-[#006837] focus:outline-none"
+              className="flex-1 min-w-0 rounded-full bg-slate-100 dark:bg-[#06101e] border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-[#006837] focus:outline-none"
             />
             <button
               type="submit"

@@ -50,6 +50,7 @@ export default function Footer() {
               <li><Link href="/mobilisation" className="hover:text-[#006837] transition-colors">Mobilisation</Link></li>
               <li><Link href="/partenaires" className="hover:text-[#006837] transition-colors">Membres, alliés &amp; partenaires</Link></li>
               <li><Link href="/recherche" className="hover:text-[#006837] transition-colors">Recherche</Link></li>
+              <li><Link href="/accessibilite" className="hover:text-[#006837] font-semibold transition-colors">Accessibilité &amp; inclusion</Link></li>
             </ul>
           </div>
 
@@ -63,7 +64,15 @@ export default function Footer() {
                 <strong className="text-slate-900 dark:text-white">Adresse :</strong> Quartier Carrière Thiès, avenue Abdou Aziz Sy Dabakh, rue 1, villa n°59, B.P. 3055, Thiès (Sénégal)
               </p>
               <p>
-                <strong className="text-slate-900 dark:text-white">Téléphone (Coordination, Anna Gueye) :</strong> (+221) 77 554 56 80
+                <strong className="text-slate-900 dark:text-white">Téléphone (Coordination, Anna Gueye) :</strong> (+221) 77 554 56 80{' '}
+                <a
+                  href="https://wa.me/221775545680"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#006837] dark:text-emerald-400 font-semibold hover:underline ml-1"
+                >
+                  (WhatsApp écrit accessible)
+                </a>
               </p>
               <p>
                 <strong className="text-slate-900 dark:text-white">Réseau international :</strong>{' '}
@@ -89,6 +98,10 @@ export default function Footer() {
               <span>•</span>
               <Link href="/contact" className="hover:text-[#006837]">
                 Nous contacter
+              </Link>
+              <span>•</span>
+              <Link href="/accessibilite" className="hover:text-[#006837] font-semibold">
+                Déclaration d&apos;accessibilité
               </Link>
               <span>•</span>
               <Link href="/admin" className="hover:text-[#006837]">

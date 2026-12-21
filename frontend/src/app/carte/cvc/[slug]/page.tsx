@@ -95,6 +95,29 @@ export default async function CvcDetailPage({
           </div>
         </section>
 
+        {/* Synthèse écrite accessible pour personnes sourdes et malentendantes */}
+        <section
+          aria-labelledby="transcription-cvc"
+          className="rounded-3xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 p-6 sm:p-7 space-y-2.5"
+        >
+          <h2 id="transcription-cvc" className="text-base sm:text-lg font-extrabold text-[#0b2545] dark:text-sky-200">
+            Synthèse écrite accessible (personnes sourdes et malentendantes)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <strong>Région couverte :</strong> {cvc.region} ({cvc.status}).{' '}
+            {cvc.radioPartner ? (
+              <>
+                <strong>Émissions radio citoyennes ({cvc.radioPartner}) :</strong> les échanges radiophoniques de la {cvc.name} portent sur l&apos;accès effectif aux soins de santé, le fonctionnement des mutuelles communautaires, la Couverture sanitaire universelle (CSU) et la prise en compte des personnes vulnérables et en situation de handicap.
+              </>
+            ) : (
+              <>
+                La {cvc.name} assure le suivi participatif de la protection sociale, des mutuelles de santé et des programmes de solidarité dans la région de {cvc.region}.
+              </>
+            )}{" "}
+            Pour écouter cette page à voix haute, utilisez le bouton <strong>Accessibilité</strong> en bas à gauche (raccourci <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-bold">Alt+A</kbd>).
+          </p>
+        </section>
+
         {/* Organisations présentes dans la région */}
         {regionalOrgs.length > 0 && (
           <section className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4 shadow-xs">
@@ -108,11 +131,17 @@ export default async function CvcDetailPage({
                   href={`/partenaires/${org.slug}`}
                   className="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 hover:border-[#006837] transition-colors bg-[#f8fafc] dark:bg-[#06101e]"
                 >
-                  <img
-                    src={org.logoUrl}
-                    alt={org.shortName}
-                    className="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-slate-200 shrink-0"
-                  />
+                  {org.logoUrl ? (
+                    <img
+                      src={org.logoUrl}
+                      alt={org.shortName}
+                      className="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-slate-200 shrink-0"
+                    />
+                  ) : (
+                    <span className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#006837] dark:text-emerald-300 font-black text-xs flex items-center justify-center shrink-0">
+                      {org.initials}
+                    </span>
+                  )}
                   <div className="min-w-0">
                     <p className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
                       {org.displayName}
