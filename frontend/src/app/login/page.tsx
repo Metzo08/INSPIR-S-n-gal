@@ -31,6 +31,7 @@ import {
   SubmissionType,
   SUBMISSION_TYPE_LABELS,
   SUBMISSION_STATUS_LABELS,
+  getTargetRouteForType,
   authenticateMember,
   verifySuperAdmin,
   getMembers,
@@ -56,12 +57,46 @@ export default function LoginPage() {
   const [mySubmissions, setMySubmissions] = useState<Submission[]>([]);
 
   // Formulaire de rédaction pour le membre
-  const [draftType, setDraftType] = useState<SubmissionType>('ARTICLE');
+  const [draftType, setDraftType] = useState<SubmissionType>('PLAIDOYER');
   const [draftTitle, setDraftTitle] = useState('');
   const [draftThematic, setDraftThematic] = useState(THEMATIC_GROUPS[0].shortTitle);
   const [draftContent, setDraftContent] = useState('');
   const [draftSummary, setDraftSummary] = useState('');
+  const [draftImages, setDraftImages] = useState<string[]>([]);
+  const [draftVideoUrl, setDraftVideoUrl] = useState('');
+  const [draftEventLink, setDraftEventLink] = useState('');
+  const [draftLocation, setDraftLocation] = useState('');
+  const [draftEventDate, setDraftEventDate] = useState('');
+  const [draftPetitionGoal, setDraftPetitionGoal] = useState('3000');
+  const [draftTargetInstitution, setDraftTargetInstitution] = useState('');
   const [draftSent, setDraftSent] = useState(false);
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []).slice(0, Math.max(0, 4 - draftImages.length));
+    files.forEach((file) => {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new window.Image();
+        img.onload = () => {
+          const maxW = 960;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            setDraftImages((prev) => (prev.length < 4 ? [...prev, dataUrl] : prev));
+          }
+        };
+        if (typeof reader.result === 'string') img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  };
 
   // Mode révision lorsqu'une correction est demandée par le Super Admin
   const [revisingId, setRevisingId] = useState<string | null>(null);
@@ -185,11 +220,24 @@ export default function LoginPage() {
         content: draftContent,
         summary: draftSummary,
         thematic: draftThematic,
+        images: draftImages,
+        videoUrl: draftVideoUrl,
+        eventLink: draftEventLink,
+        location: draftLocation,
+        eventDate: draftEventDate,
+        petitionGoal: draftType === 'PETITION' ? Number(draftPetitionGoal || 3000) : undefined,
+        targetInstitution: draftType === 'PETITION' ? draftTargetInstitution : undefined,
       });
       setDraftSent(true);
       setDraftTitle('');
       setDraftContent('');
       setDraftSummary('');
+      setDraftImages([]);
+      setDraftVideoUrl('');
+      setDraftEventLink('');
+      setDraftLocation('');
+      setDraftEventDate('');
+      setDraftTargetInstitution('');
       setTimeout(() => setDraftSent(false), 5000);
       setActiveTab('my_submissions');
     } catch (err) {
@@ -531,10 +579,14 @@ export default function LoginPage() {
                     Grand formulaire de rédaction confort
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-                    Rédiger un article, plaidoyer ou rapport citoyen
+                    Soumettre un plaidoyer, une pétition ou un événement de terrain
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
-                    Rédigez votre contribution avec confort. Une fois soumise, elle sera enregistrée avec le statut <strong>« En attente de validation »</strong> et apparaîtra directement dans le tableau de bord du Super Administrateur pour décision.
+                    Publiez vos plaidoyers, lancez une pétition citoyenne ou partagez vos événements de terrain avec photos, vidéos et liens. Après validation exclusive du Super Administrateur, votre publication apparaîtra automatiquement sur la bonne page publique :{' '}
+                    <strong className="text-[#006837] dark:text-emerald-400">
+                      {getTargetRouteForType(draftType)}
+                    </strong>
+                    {draftImages.length > 0 || draftVideoUrl ? ' et dans /mediatheque' : ''}.
                   </p>
                 </div>
 
@@ -561,11 +613,13 @@ export default function LoginPage() {
                         onChange={(e) => setDraftType(e.target.value as SubmissionType)}
                         className="w-full rounded-2xl bg-[#f4f7f9] dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] px-4 py-3.5 text-sm sm:text-base text-slate-900 dark:text-white font-semibold focus:outline-none focus:border-[#006837]"
                       >
-                        <option value="ARTICLE">Article de fond &amp; analyse</option>
-                        <option value="TRIBUNE">Tribune libre &amp; plaidoyer</option>
+                        <option value="PLAIDOYER">Plaidoyer officiel (publié sur /plaidoyers)</option>
+                        <option value="PETITION">Pétition citoyenne (publiée sur /mobilisation)</option>
+                        <option value="EVENEMENT">Événement / action de terrain (publié sur /actualites)</option>
+                        <option value="ACTUALITE">Actualité de terrain &amp; activité (/actualites)</option>
+                        <option value="ARTICLE">Article de fond &amp; analyse (/actualites)</option>
+                        <option value="TRIBUNE">Tribune libre (/plaidoyers)</option>
                         <option value="RAPPORT_CVC">Rapport de Cellule de Veille Citoyenne (CVC)</option>
-                        <option value="ACTUALITE">Actualité de terrain &amp; activité</option>
-                        <option value="EVENEMENT">Annonce d&apos;atelier ou rencontre</option>
                       </select>
                     </div>
 
@@ -618,6 +672,129 @@ export default function LoginPage() {
                       placeholder="Rédigez ici votre texte intégral en tout confort :&#10;&#10;1. Introduction et contexte régional ou sectoriel&#10;2. Données d'observation et constats de terrain&#10;3. Défis persistants et contraintes vécues par les populations&#10;4. Recommandations prioritaires adressées aux décideurs et partenaires..."
                       className="w-full rounded-2xl bg-[#f4f7f9] dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] p-5 text-base sm:text-lg leading-relaxed text-slate-900 dark:text-white focus:outline-none focus:border-[#006837] min-h-[320px] sm:min-h-[400px]"
                     />
+                  </div>
+
+                  {/* Champs spécifiques Pétition citoyenne */}
+                  {draftType === 'PETITION' && (
+                    <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#006837] dark:text-emerald-300 mb-1.5">
+                          Institution ou autorité interpellée *
+                        </label>
+                        <input
+                          type="text"
+                          value={draftTargetInstitution}
+                          onChange={(e) => setDraftTargetInstitution(e.target.value)}
+                          placeholder="Ex. Assemblée nationale, SEN-CSU, Ministère de la Famille..."
+                          className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-emerald-300 dark:border-emerald-700 px-4 py-2.5 text-sm text-slate-900 dark:text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs sm:text-sm font-bold text-[#006837] dark:text-emerald-300 mb-1.5">
+                          Objectif de signatures citoyennes
+                        </label>
+                        <input
+                          type="number"
+                          min={100}
+                          step={100}
+                          value={draftPetitionGoal}
+                          onChange={(e) => setDraftPetitionGoal(e.target.value)}
+                          placeholder="3000"
+                          className="w-full rounded-xl bg-white dark:bg-[#06101e] border border-emerald-300 dark:border-emerald-700 px-4 py-2.5 text-sm text-slate-900 dark:text-white"
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Médias, photos, vidéos et liens d'événement de terrain */}
+                  <div className="rounded-2xl bg-[#f4f7f9] dark:bg-[#06101e] border border-slate-200 dark:border-[#1f3658] p-5 space-y-4">
+                    <div>
+                      <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                        Photos, vidéos et liens de votre événement sur le terrain
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        Ajoutez jusqu&apos;à 4 images, un lien vidéo (YouTube, Facebook, Vimeo, MP4) et le lien de votre événement. Ils seront affichés sur la plateforme et dans la Médiathèque après validation.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                          Lieu / Région de l&apos;action
+                        </label>
+                        <input
+                          type="text"
+                          value={draftLocation}
+                          onChange={(e) => setDraftLocation(e.target.value)}
+                          placeholder="Ex. Thiès, Dakar, Kaolack, Saint-Louis..."
+                          className="w-full rounded-xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                          Date de l&apos;événement (optionnel)
+                        </label>
+                        <input
+                          type="date"
+                          value={draftEventDate}
+                          onChange={(e) => setDraftEventDate(e.target.value)}
+                          className="w-full rounded-xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                          Lien vidéo (YouTube, Facebook, Vimeo ou MP4)
+                        </label>
+                        <input
+                          type="url"
+                          value={draftVideoUrl}
+                          onChange={(e) => setDraftVideoUrl(e.target.value)}
+                          placeholder="https://www.youtube.com/watch?v=..."
+                          className="w-full rounded-xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                          Lien externe de l&apos;événement / article / rapport
+                        </label>
+                        <input
+                          type="url"
+                          value={draftEventLink}
+                          onChange={(e) => setDraftEventLink(e.target.value)}
+                          placeholder="https://..."
+                          className="w-full rounded-xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1f3658] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                        Téléverser des photos de terrain (JPG / PNG / WebP, max 4 images)
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={handleImageUpload}
+                        className="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#006837] file:text-white hover:file:bg-[#004d29] cursor-pointer"
+                      />
+                      {draftImages.length > 0 && (
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                          {draftImages.map((imgSrc, idx) => (
+                            <div key={idx} className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 h-24 bg-black">
+                              <img src={imgSrc} alt={`Aperçu photo ${idx + 1}`} className="w-full h-full object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => setDraftImages((prev) => prev.filter((_, i) => i !== idx))}
+                                className="absolute top-1 right-1 rounded-full bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 cursor-pointer"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div>

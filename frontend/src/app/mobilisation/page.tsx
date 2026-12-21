@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { CVC_REGIONS } from '@/lib/bulletinsData';
+import PublishedMemberContributions from '@/components/PublishedMemberContributions';
 import { API_URL } from '@/lib/api';
 
 interface RecentSignature {
@@ -357,6 +358,9 @@ export default function MobilisationPage() {
             })}
           </div>
         )}
+
+        {/* Pétitions soumises par les organisations membres et validées par le Super Admin */}
+        <PublishedMemberContributions mode="petitions" />
       </section>
 
       {/* SECTION 14 CELLULES DE VEILLE CITOYENNE + ENGAGEMENT */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Camera, FileText, Video, Maximize2, ExternalLink } from "lucide-react";
 import { ACTIVITIES_ARTICLES, BULLETINS_LIST, CVC_REGIONS } from "@/lib/bulletinsData";
 import OfficialVideoCard from "@/components/OfficialVideoCard";
+import PublishedMemberContributions from "@/components/PublishedMemberContributions";
 
 type MediaTab = "ALL" | "PHOTOS" | "VIDEOS" | "DOCUMENTS";
 
@@ -68,6 +69,8 @@ export default function MediathequePage() {
       </section>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-8 mt-8 space-y-10">
+        <PublishedMemberContributions mode="mediatheque" />
+
         {(tab === "ALL" || tab === "VIDEOS") && (
           <section className="space-y-4">
             <h2 className="text-xl font-extrabold flex items-center gap-2 text-[#006837] dark:text-emerald-400">

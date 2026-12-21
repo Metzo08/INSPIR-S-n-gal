@@ -38,19 +38,29 @@ const SUPER_ADMIN_ALT_PASSWORD_SHA256 =
 export type MemberStatus = "EN_ATTENTE" | "APPROUVE" | "REFUSE" | "SUSPENDU";
 export type SubmissionStatus = "EN_ATTENTE" | "PUBLIE" | "REFUSE" | "A_REVISER";
 export type SubmissionType =
+  | "PLAIDOYER"
+  | "PETITION"
+  | "EVENEMENT"
+  | "ACTUALITE"
   | "ARTICLE"
   | "TRIBUNE"
-  | "RAPPORT_CVC"
-  | "ACTUALITE"
-  | "EVENEMENT";
+  | "RAPPORT_CVC";
 
 export const SUBMISSION_TYPE_LABELS: Record<SubmissionType, string> = {
-  ARTICLE: "Article",
-  TRIBUNE: "Tribune / plaidoyer",
-  RAPPORT_CVC: "Rapport de cellule de veille (CVC)",
+  PLAIDOYER: "Plaidoyer officiel",
+  PETITION: "Pétition citoyenne",
+  EVENEMENT: "Événement / action de terrain",
   ACTUALITE: "Actualité de terrain",
-  EVENEMENT: "Événement / agenda",
+  ARTICLE: "Article de fond",
+  TRIBUNE: "Tribune libre",
+  RAPPORT_CVC: "Rapport de cellule de veille (CVC)",
 };
+
+export function getTargetRouteForType(type: SubmissionType): string {
+  if (type === "PETITION") return "/mobilisation";
+  if (type === "PLAIDOYER" || type === "TRIBUNE") return "/plaidoyers";
+  return "/actualites";
+}
 
 export const MEMBER_STATUS_LABELS: Record<MemberStatus, string> = {
   EN_ATTENTE: "En attente de validation",
@@ -92,6 +102,13 @@ export interface Submission {
   content: string;
   summary: string[];
   thematic: string;
+  images?: string[];
+  videoUrl?: string;
+  eventLink?: string;
+  location?: string;
+  eventDate?: string;
+  petitionGoal?: number;
+  targetInstitution?: string;
   status: SubmissionStatus;
   submittedAt: string;
   decidedAt?: string;
@@ -485,6 +502,13 @@ export function submitContribution(
     content: string;
     summary: string;
     thematic: string;
+    images?: string[];
+    videoUrl?: string;
+    eventLink?: string;
+    location?: string;
+    eventDate?: string;
+    petitionGoal?: number;
+    targetInstitution?: string;
   }
 ): Submission {
   const sub: Submission = {
@@ -503,6 +527,13 @@ export function submitContribution(
           .filter(Boolean)
       : [],
     thematic: input.thematic,
+    images: (input.images || []).filter(Boolean).slice(0, 6),
+    videoUrl: input.videoUrl?.trim() || undefined,
+    eventLink: input.eventLink?.trim() || undefined,
+    location: input.location?.trim() || undefined,
+    eventDate: input.eventDate?.trim() || undefined,
+    petitionGoal: input.type === "PETITION" ? Math.max(100, Number(input.petitionGoal || 2000)) : undefined,
+    targetInstitution: input.type === "PETITION" ? input.targetInstitution?.trim() || "Autorités nationales & Parlement" : undefined,
     status: "EN_ATTENTE",
     submittedAt: now(),
   };
@@ -548,9 +579,11 @@ export function decideSubmission(
   decision: SubmissionStatus,
   adminComment?: string
 ) {
+  const list = getSubmissions();
+  const target = list.find((s) => s.id === submissionId);
   write(
     SUBMISSIONS_KEY,
-    getSubmissions().map((s) =>
+    list.map((s) =>
       s.id === submissionId
         ? {
             ...s,
@@ -561,6 +594,22 @@ export function decideSubmission(
         : s
     )
   );
+
+  // Si le Super Admin publie une pétition citoyenne, l'enregistrer immédiatement dans l'API /api/petitions
+  if (decision === "PUBLIE" && target && target.type === "PETITION" && isBrowser()) {
+    void fetch("/api/petitions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: target.title,
+        summary: target.summary[0] || target.content.slice(0, 260),
+        content: target.content,
+        goal: target.petitionGoal || 2000,
+        organization: target.organization,
+        targetInstitution: target.targetInstitution,
+      }),
+    }).catch(() => {});
+  }
 }
 
 export function deleteSubmission(submissionId: string) {

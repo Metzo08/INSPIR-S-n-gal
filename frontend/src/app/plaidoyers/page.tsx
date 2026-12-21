@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { THEMATIC_GROUPS, FOUR_STRATEGIC_MISSIONS } from '@/lib/bulletinsData';
+import PublishedMemberContributions from '@/components/PublishedMemberContributions';
 
 const TARGET_GROUPS = [
   {
@@ -505,6 +506,11 @@ export default function PlaidoyersPage() {
           </div>
         </div>
       </section>
+
+      {/* Plaidoyers soumis par les organisations membres et validés par le Super Admin */}
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-8 pt-6">
+        <PublishedMemberContributions mode="plaidoyers" />
+      </div>
 
       {/* Mise en valeur SenMutuelles : Innovation numérique au service de la CSU */}
       <section className="py-12 bg-[#f4f7f9] dark:bg-[#06101e]">

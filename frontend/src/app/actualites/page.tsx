@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { ACTIVITIES_ARTICLES, ActivityArticle } from '@/lib/bulletinsData';
+import PublishedMemberContributions from '@/components/PublishedMemberContributions';
 import { API_URL } from '@/lib/api';
 import {
   Maximize2,
@@ -673,6 +674,9 @@ export default function ActualitesPage() {
          ══════════════════════════════════════════════════════════════════════ */}
       <section className="py-12">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8 space-y-10">
+          {/* Événements et actualités de terrain publiés par les organisations membres */}
+          <PublishedMemberContributions mode="actualites" />
+
           {/* Bandeau « À la une » adapté au premier article filtré */}
           {spotlightArticle && (
             <div className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-[#1d3354] overflow-hidden shadow-md">

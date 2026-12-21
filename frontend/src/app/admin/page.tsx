@@ -2267,6 +2267,46 @@ export default function AdminPage() {
                             </div>
                           )}
 
+                          {/* MÉDIAS, LIENS TERRAIN ET INFOS PÉTITION SOUMIS PAR LE MEMBRE */}
+                          {(sub.location || sub.eventDate || sub.videoUrl || sub.eventLink || sub.targetInstitution || (sub.images && sub.images.length > 0)) && (
+                            <div className="rounded-xl bg-white dark:bg-[#0b192c] border border-slate-200 dark:border-[#1d3354] p-3.5 space-y-2.5 text-xs">
+                              <div className="flex flex-wrap gap-2">
+                                {sub.location && (
+                                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 font-bold">
+                                    Lieu : {sub.location}
+                                  </span>
+                                )}
+                                {sub.eventDate && (
+                                  <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 font-bold">
+                                    Date : {sub.eventDate}
+                                  </span>
+                                )}
+                                {sub.targetInstitution && (
+                                  <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#006837] dark:text-emerald-300 px-2.5 py-0.5 font-bold">
+                                    Pétition cible : {sub.targetInstitution} (objectif {sub.petitionGoal || 2000})
+                                  </span>
+                                )}
+                                {sub.videoUrl && (
+                                  <a href={sub.videoUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-sky-50 text-sky-700 px-2.5 py-0.5 font-bold hover:underline">
+                                    Vidéo jointe ↗
+                                  </a>
+                                )}
+                                {sub.eventLink && (
+                                  <a href={sub.eventLink} target="_blank" rel="noopener noreferrer" className="rounded-full bg-emerald-50 text-[#006837] px-2.5 py-0.5 font-bold hover:underline">
+                                    Lien événement ↗
+                                  </a>
+                                )}
+                              </div>
+                              {sub.images && sub.images.length > 0 && (
+                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                  {sub.images.map((src, i) => (
+                                    <img key={i} src={src} alt={`Photo soumise ${i + 1}`} className="w-full h-20 object-cover rounded-lg border border-slate-200 dark:border-slate-700" />
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
                           {/* DÉROULEMENT DU TEXTE INTÉGRAL */}
                           <div>
                             <button
