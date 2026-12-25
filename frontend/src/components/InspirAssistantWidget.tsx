@@ -15,7 +15,9 @@ import {
   X,
 } from "lucide-react";
 
-const ASSISTANT_AVATAR = "/images/assistant-social-virtuel.jpg";
+import { r2MediaUrl } from "@/lib/r2Media";
+
+const ASSISTANT_AVATAR = r2MediaUrl("/images/assistant-social-virtuel.jpg");
 
 interface SourceLink {
   title: string;
