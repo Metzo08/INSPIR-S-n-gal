@@ -71,6 +71,8 @@ export default function InspirAssistantWidget() {
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
+  const [transcribing, setTranscribing] = useState(false);
+  const [micHint, setMicHint] = useState<string>("");
   const [audioBlockedMsg, setAudioBlockedMsg] = useState<{ id: string; text: string; lang: "fr" | "wo" } | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -173,15 +175,16 @@ export default function InspirAssistantWidget() {
   }
 
   async function startVoiceInput() {
+    setMicHint("");
+
     // Si déjà en écoute avec MediaRecorder, on arrête pour lancer la transcription
     if (listening && mediaRecRef.current && mediaRecRef.current.state === "recording") {
       mediaRecRef.current.stop();
       return;
     }
 
-    // En mode Wolof ou Auto, utiliser MediaRecorder + Whisper Wolof (galsenai/whisper-large-v3-wo)
+    // Utiliser MediaRecorder + /api/assistant/asr (Gemini 2.5 Audio + Whisper Wolof)
     if (
-      (langMode === "wo" || langMode === "auto") &&
       typeof navigator !== "undefined" &&
       navigator.mediaDevices?.getUserMedia &&
       typeof MediaRecorder !== "undefined"
@@ -189,10 +192,20 @@ export default function InspirAssistantWidget() {
       try {
         stopCurrentAudio();
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const rec = new MediaRecorder(stream);
+        const preferredMime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : MediaRecorder.isTypeSupported("audio/mp4")
+            ? "audio/mp4"
+            : "";
+        const rec = preferredMime ? new MediaRecorder(stream, { mimeType: preferredMime }) : new MediaRecorder(stream);
         mediaChunksRef.current = [];
         mediaRecRef.current = rec;
         setListening(true);
+        setMicHint(
+          langMode === "wo"
+            ? "Waxal léegi... te bësati micro bi ngir yónnee"
+            : "Parlez maintenant... puis cliquez sur le micro pour envoyer"
+        );
 
         rec.ondataavailable = (ev) => {
           if (ev.data && ev.data.size > 0) mediaChunksRef.current.push(ev.data);
@@ -202,8 +215,17 @@ export default function InspirAssistantWidget() {
           setListening(false);
           stream.getTracks().forEach((tr) => tr.stop());
           const blob = new Blob(mediaChunksRef.current, { type: rec.mimeType || "audio/webm" });
-          if (blob.size < 400) return;
+          if (blob.size < 600) {
+            setMicHint("Audio trop court. Parlez un peu plus près du micro.");
+            return;
+          }
 
+          setTranscribing(true);
+          setMicHint(
+            langMode === "wo"
+              ? "Coumba mu ngi déglu sa wax..."
+              : "Coumba transcrit votre message vocal..."
+          );
           try {
             const fd = new FormData();
             fd.append("audio", blob, "coumba_voice.webm");
@@ -213,24 +235,32 @@ export default function InspirAssistantWidget() {
               const d = (await r.json()) as { text?: string; transcript?: string };
               const spoken = String(d.text || d.transcript || "").trim();
               if (spoken) {
+                setMicHint("");
                 void sendQuestion(spoken);
+              } else {
+                setMicHint("Je n'ai pas bien entendu. Réessayez en parlant clairement.");
               }
+            } else {
+              setMicHint("Erreur de transcription vocale. Réessayez ou écrivez votre question.");
             }
           } catch {
-            // ignore
+            setMicHint("Connexion instable pendant l'écoute. Réessayez.");
+          } finally {
+            setTranscribing(false);
           }
         };
 
-        rec.start();
-        // Arrêt auto après 9 secondes pour éviter un enregistrement infini
+        rec.start(250);
+        // Arrêt auto après 10 secondes
         setTimeout(() => {
           if (mediaRecRef.current && mediaRecRef.current.state === "recording") {
             mediaRecRef.current.stop();
           }
-        }, 9000);
+        }, 10000);
         return;
       } catch {
         setListening(false);
+        setMicHint("Autorisez le microphone dans votre navigateur pour parler à Coumba.");
       }
     }
 
@@ -239,7 +269,10 @@ export default function InspirAssistantWidget() {
       (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
         .SpeechRecognition ||
       (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
-    if (!SpeechRec) return;
+    if (!SpeechRec) {
+      setMicHint("Micro non supporté sur ce navigateur. Vous pouvez écrire votre question.");
+      return;
+    }
     const rec = new SpeechRec() as {
       lang: string;
       interimResults: boolean;
@@ -251,11 +284,18 @@ export default function InspirAssistantWidget() {
     rec.lang = "fr-FR";
     rec.interimResults = false;
     setListening(true);
+    setMicHint("Parlez maintenant...");
     rec.onresult = (e) => {
       const t = e.results[0]?.[0]?.transcript || "";
-      if (t) setInput((prev) => (prev ? `${prev} ${t}` : t));
+      if (t) {
+        setMicHint("");
+        void sendQuestion(t);
+      }
     };
-    rec.onerror = () => setListening(false);
+    rec.onerror = () => {
+      setListening(false);
+      setMicHint("Je n'ai pas pu capter votre voix. Réessayez.");
+    };
     rec.onend = () => setListening(false);
     rec.start();
   }
@@ -576,6 +616,21 @@ export default function InspirAssistantWidget() {
                   ? "Bësal fii ngir dégg baat bu Coumba (Wolof)"
                   : "Appuyer ici pour écouter Coumba"}
               </button>
+            </div>
+          )}
+
+          {micHint && (
+            <div
+              className={`shrink-0 px-3 py-1.5 text-[11px] font-bold flex items-center justify-center gap-2 ${
+                listening
+                  ? "bg-rose-600 text-white keep-white-text"
+                  : transcribing
+                    ? "bg-sky-100 text-sky-900 dark:bg-sky-900/60 dark:text-sky-100"
+                    : "bg-amber-50 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200"
+              }`}
+            >
+              {(listening || transcribing) && <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />}
+              <span>{micHint}</span>
             </div>
           )}
 
