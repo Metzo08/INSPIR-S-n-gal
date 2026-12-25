@@ -1,3 +1,4 @@
+import { r2MediaUrl } from "./r2Media";
 // Données officielles extraites intégralement des Bulletins d'information INSP!R-Sénégal
 // N°3 (2024-2025) et N°4 (2025-2026) ainsi que du Cahier des charges v2.0 (§11).
 
@@ -60,11 +61,11 @@ export const PRESIDENT_DATA = {
   name: "Moustapha Mbengue",
   role: "Président d'INSP!R Sénégal",
   organization: "INSP!R Sénégal",
-  portrait: "/bulletins/b14_53.jpg",
-  secondaryPortrait: "/bulletins/b15_59.jpg",
-  groupPhoto: "/bulletins/b3/p2_12.jpg",
-  ceremonyPhoto: "/bulletins/b3_14.jpg",
-  transitionJustePhoto: "/bulletins/b5_22.jpg",
+  portrait: r2MediaUrl("/bulletins/b14_53.jpg"),
+  secondaryPortrait: r2MediaUrl("/bulletins/b15_59.jpg"),
+  groupPhoto: r2MediaUrl("/bulletins/b3/p2_12.jpg"),
+  ceremonyPhoto: r2MediaUrl("/bulletins/b3_14.jpg"),
+  transitionJustePhoto: r2MediaUrl("/bulletins/b5_22.jpg"),
   slogan: "La protection sociale n'est pas un privilège, c'est un droit humain !",
   motto: "Ensemble pour une protection sociale pour tous !",
   quoteTransitionJuste:
@@ -105,8 +106,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b12_47.jpg",
-    gallery: ["/bulletins/b12_49.jpg", "/bulletins/b12_50.jpg"],
+    image: r2MediaUrl("/bulletins/b12_47.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b12_49.jpg"), r2MediaUrl("/bulletins/b12_50.jpg")],
     excerpt:
       "Du 10 au 12 février 2026, le réseau INSP!R Sénégal a organisé un atelier national de bilan et de planification stratégique afin d'évaluer les avancées du programme 2022-2026 et de définir les grandes orientations du nouveau quinquennat 2027-2031.",
     content: [
@@ -127,7 +128,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Dakar",
     category: "Plaidoyer et législation",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b14_53.jpg",
+    image: r2MediaUrl("/bulletins/b14_53.jpg"),
     excerpt:
       "Le Président d'INSP!R-Sénégal, M. Moustapha Mbengue, porte les propositions du réseau pour aligner l'avant-projet de Loi d'Orientation sur le Référentiel Sénégal 2050 et renforcer le rôle des mutuelles de santé et des collectivités territoriales.",
     content: [
@@ -148,7 +149,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b10_44.png",
+    image: r2MediaUrl("/bulletins/b10_44.png"),
     excerpt:
       "Réunis le 22 décembre 2025 au siège d'Action Jeunesse et Environnement (AJE) à Daral Peulh, les membres du réseau ont dressé le bilan 2025 et défini les stratégies d'adaptation et d'action pour l'année 2026.",
     content: [
@@ -168,14 +169,14 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "National",
     category: "Veille citoyenne",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/cvc/cvc-thies.png",
+    image: r2MediaUrl("/bulletins/cvc/cvc-thies.png"),
     gallery: [
-      "/bulletins/cvc/cvc-thies.png",
-      "/bulletins/cvc/cvc-saint-louis.png",
-      "/bulletins/cvc/cvc-kaolack.jpg",
-      "/bulletins/cvc/cvc-diourbel.jpg",
-      "/bulletins/cvc/cvc-matam.png",
-      "/bulletins/cvc/cvc-ziguinchor.jpg",
+      r2MediaUrl("/bulletins/cvc/cvc-thies.png"),
+      r2MediaUrl("/bulletins/cvc/cvc-saint-louis.png"),
+      r2MediaUrl("/bulletins/cvc/cvc-kaolack.jpg"),
+      r2MediaUrl("/bulletins/cvc/cvc-diourbel.jpg"),
+      r2MediaUrl("/bulletins/cvc/cvc-matam.png"),
+      r2MediaUrl("/bulletins/cvc/cvc-ziguinchor.jpg"),
     ],
     excerpt:
       "En décembre 2025, INSP!R-Sénégal a accompagné plusieurs Cellules de Veille Citoyenne (CVC) à Thiès, Kaolack, Diourbel, Saint-Louis, Ziguinchor et Matam à travers des émissions radios interactives et des cadres de redevabilité.",
@@ -196,8 +197,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Saint-Louis",
     category: "Veille citoyenne",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b9_42.png",
-    gallery: ["/bulletins/b8_37.png"],
+    image: r2MediaUrl("/bulletins/b9_42.png"),
+    gallery: [r2MediaUrl("/bulletins/b8_37.png")],
     excerpt:
       "Le rapport alternatif réalisé par la CVC de Saint-Louis avec l'appui d'INSP!R Sénégal dresse un diagnostic rigoureux de l'accès aux soins, des retards de remboursement et de la prise en charge des groupes vulnérables.",
     content: [
@@ -217,8 +218,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b7_30.jpg",
-    gallery: ["/bulletins/b7_32.jpg", "/bulletins/b7_33.jpg"],
+    image: r2MediaUrl("/bulletins/b7_30.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b7_32.jpg"), r2MediaUrl("/bulletins/b7_33.jpg")],
     excerpt:
       "Le mercredi 29 octobre 2025, le Comité Technique d'INSP!R-Sénégal s'est réuni à Thiès dans les locaux du GRAIM pour faire le point sur la mise en œuvre du plan d'action annuel 2025 validé par WSM.",
     content: [
@@ -238,8 +239,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Dakar",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b6_26.jpg",
-    gallery: ["/bulletins/b6_28.jpg", "/bulletins/b6_29.jpg"],
+    image: r2MediaUrl("/bulletins/b6_26.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b6_28.jpg"), r2MediaUrl("/bulletins/b6_29.jpg")],
     excerpt:
       "Trois jours de travaux intercontinentaux réunissant les réseaux INSP!R d'Afrique, d'Asie, d'Amérique latine et des Caraïbes, avec des sessions en présentiel hébergées par la CNTS à Dakar.",
     content: [
@@ -259,8 +260,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Formation et renforcement",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b5_22.jpg",
-    gallery: ["/bulletins/b5_23.jpg", "/bulletins/b5_24.jpg"],
+    image: r2MediaUrl("/bulletins/b5_22.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b5_23.jpg"), r2MediaUrl("/bulletins/b5_24.jpg")],
     excerpt:
       "Organisé à la résidence Khadija de Thiès en présence des syndicats, de la société civile et d'institutions étatiques pour renforcer les capacités des membres du réseau sur la transition juste et la CSU.",
     content: [
@@ -280,8 +281,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b4_17.jpg",
-    gallery: ["/bulletins/b4_19.jpg", "/bulletins/b4_20.jpg", "/bulletins/b4_21.jpg"],
+    image: r2MediaUrl("/bulletins/b4_17.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b4_19.jpg"), r2MediaUrl("/bulletins/b4_20.jpg"), r2MediaUrl("/bulletins/b4_21.jpg")],
     excerpt:
       "Tenue le vendredi 30 mai 2025 à l'hôtel Croissant Magique de Thiès en amont de l'atelier intercontinental pour harmoniser la contribution du réseau sénégalais au programme WSM/DGD 2027-2031.",
     content: [
@@ -301,8 +302,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°4 (2025-2026)",
-    image: "/bulletins/b3_14.jpg",
-    gallery: ["/bulletins/b3_16.jpg", "/bulletins/b11_46.jpg"],
+    image: r2MediaUrl("/bulletins/b3_14.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b3_16.jpg"), r2MediaUrl("/bulletins/b11_46.jpg")],
     excerpt:
       "Session d'auto-évaluation réunissant AJE, CNTS, GRAIM, UNAMUSC et INSP!R-Sénégal pour mesurer les avancées du programme 2022-2026 et lancer la préparation stratégique 2027-2031.",
     content: [
@@ -324,8 +325,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Dakar",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p9_31.jpg",
-    gallery: ["/bulletins/b3/p9_31.jpg", "/bulletins/b3/p9_32.jpg", "/bulletins/b3/p9_33.jpg"],
+    image: r2MediaUrl("/bulletins/b3/p9_31.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b3/p9_31.jpg"), r2MediaUrl("/bulletins/b3/p9_32.jpg"), r2MediaUrl("/bulletins/b3/p9_33.jpg")],
     excerpt:
       "La CNTS a accueilli l'atelier structurant les cinq groupes thématiques du réseau : Assurance Santé/Protection Sociale, Économie Informelle/Insertion, Formalisation/Syndicalisation, Action Politique et Genre/Inclusion/Environnement.",
     content: [
@@ -347,7 +348,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Employabilité des jeunes",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p8_29.jpg",
+    image: r2MediaUrl("/bulletins/b3/p8_29.jpg"),
     excerpt:
       "À la Résidence JB de Thiès, les organisations membres et alliées (AJE, GRAIM, UDTS, UNAMUSC, CNTS, ANPEJ, coopératives et microfinances) ont validé les conclusions de l'étude sur l'employabilité des jeunes.",
     content: [
@@ -369,8 +370,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Employabilité des jeunes",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p6_22.jpg",
-    gallery: ["/bulletins/b3/p6_22.jpg", "/bulletins/b3/p6_23.jpg", "/bulletins/b3/p6_24.jpg"],
+    image: r2MediaUrl("/bulletins/b3/p6_22.jpg"),
+    gallery: [r2MediaUrl("/bulletins/b3/p6_22.jpg"), r2MediaUrl("/bulletins/b3/p6_23.jpg"), r2MediaUrl("/bulletins/b3/p6_24.jpg")],
     excerpt:
       "Face au défi du chômage et du sous-emploi, INSP!R Sénégal a réuni les acteurs de l'artisanat et de la jeunesse à la Chambre des Métiers de Thiès pour approfondir son étude de plaidoyer.",
     content: [
@@ -391,7 +392,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Kaolack",
     category: "Genre et inclusion",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p5_20.jpg",
+    image: r2MediaUrl("/bulletins/b3/p5_20.jpg"),
     excerpt:
       "Rencontre d'interconnaissance et d'apprentissage mutuel au siège du Réseau Oyofal Paj (ROP) à Kaolack autour des pratiques d'inclusion du genre et de mutualité de santé communautaire.",
     content: [
@@ -412,8 +413,8 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "National",
     category: "Veille citoyenne",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p4_16.png",
-    gallery: ["/bulletins/b3/p4_16.png", "/bulletins/b3/p4_17.png", "/bulletins/b3/p4_18.png"],
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
+    gallery: [r2MediaUrl("/bulletins/b3/p4_16.png"), r2MediaUrl("/bulletins/b3/p4_17.png"), r2MediaUrl("/bulletins/b3/p4_18.png")],
     excerpt:
       "Mise en place et appui technique au système indépendant et participatif de veille communautaire dans les 14 régions du Sénégal (partenariat projet OSCAR / INSP!R-Sénégal).",
     content: [
@@ -433,7 +434,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p3_14.jpg",
+    image: r2MediaUrl("/bulletins/b3/p3_14.jpg"),
     excerpt:
       "Réunion du comité technique au GRAIM consacrée à l'examen du plan d'action, à la révision des termes de référence (TDR) et au chronogramme opérationnel.",
     content: [
@@ -453,7 +454,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Dakar",
     category: "Plaidoyer et législation",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p7_26.jpg",
+    image: r2MediaUrl("/bulletins/b3/p7_26.jpg"),
     excerpt:
       "Audience officielle réunissant le Ministre de la Famille et des Solidarités et le réseau des parlementaires de l'Assemblée nationale pour accélérer les réformes de protection sociale.",
     content: [
@@ -475,7 +476,7 @@ export const ACTIVITIES_ARTICLES: ActivityArticle[] = [
     region: "Thiès",
     category: "Gouvernance et stratégie",
     bulletinSource: "Bulletin n°3 (2024-2025)",
-    image: "/bulletins/b3/p2_12.jpg",
+    image: r2MediaUrl("/bulletins/b3/p2_12.jpg"),
     excerpt:
       "Mission conjointe du Gestionnaire de Programmes Afrique de l'Ouest de WSM (M. Ilère Ngongang) et du Coordinateur continental (M. Valère Pihoun Koffi) auprès des organisations partenaires sénégalaises.",
     content: [
@@ -492,49 +493,49 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Moustapha Mbengue",
     role: "Président INSP!R-Sénégal",
     organization: "INSP!R-Sénégal",
-    photo: "/bulletins/b15_59.jpg",
+    photo: r2MediaUrl("/bulletins/b15_59.jpg"),
   },
   {
     name: "Anna Gueye",
     role: "Coordonnatrice INSP!R-Sénégal",
     organization: "INSP!R-Sénégal",
-    photo: "/bulletins/b15_56.jpg",
+    photo: r2MediaUrl("/bulletins/b15_56.jpg"),
   },
   {
     name: "Ndiouga Wade",
     role: "SGA CNTS (Secrétaire général adjoint)",
     organization: "CNTS",
-    photo: "/bulletins/b15_61.jpg",
+    photo: r2MediaUrl("/bulletins/b15_61.jpg"),
   },
   {
     name: "André Demba Wade",
     role: "SG GRAIM / P. UNAMUSC",
     organization: "GRAIM et UNAMUSC",
-    photo: "/bulletins/b15_68.jpg",
+    photo: r2MediaUrl("/bulletins/b15_68.jpg"),
   },
   {
     name: "Judith Mukamana",
     role: "Coordonnatrice AJE",
     organization: "AJE, Action Jeunesse et Environnement",
-    photo: "/bulletins/b15_60.jpg",
+    photo: r2MediaUrl("/bulletins/b15_60.jpg"),
   },
   {
     name: "Aboulaye Thiaw",
     role: "Point focal UNAMUSC",
     organization: "UNAMUSC",
-    photo: "/bulletins/b15_55.jpg",
+    photo: r2MediaUrl("/bulletins/b15_55.jpg"),
   },
   {
     name: "Pascaline Mylia Diatta",
     role: "Point focal AJE",
     organization: "AJE, Action Jeunesse et Environnement",
-    photo: "/bulletins/b15_57.jpg",
+    photo: r2MediaUrl("/bulletins/b15_57.jpg"),
   },
   {
     name: "Antoinette Khady Mbaye",
     role: "Point focal GRAIM",
     organization: "GRAIM",
-    photo: "/bulletins/b15_63.jpg",
+    photo: r2MediaUrl("/bulletins/b15_63.jpg"),
   },
   {
     name: "Seynabou Gueye",
@@ -546,25 +547,25 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: "Aminata",
     role: "Point focal ROP",
     organization: "ROP, Réseau Oyofal Paj",
-    photo: "/bulletins/b15_65.jpg",
+    photo: r2MediaUrl("/bulletins/b15_65.jpg"),
   },
   {
     name: "Diao Diop",
     role: "Point focal genre au GRAIM",
     organization: "GRAIM",
-    photo: "/bulletins/b15_58.jpg",
+    photo: r2MediaUrl("/bulletins/b15_58.jpg"),
   },
   {
     name: "Lobé Cissokho",
     role: "Coordinatrice ROP",
     organization: "ROP, Réseau Oyofal Paj",
-    photo: "/bulletins/b15_67.jpg",
+    photo: r2MediaUrl("/bulletins/b15_67.jpg"),
   },
   {
     name: "Mademba Sow",
     role: "RAF INSP!R-Sénégal",
     organization: "INSP!R-Sénégal",
-    photo: "/bulletins/b15_66.jpg",
+    photo: r2MediaUrl("/bulletins/b15_66.jpg"),
   },
 ];
 
@@ -630,7 +631,7 @@ export const THEMATIC_GROUPS: ThematicGroup[] = [
       "Extension des régimes d'assurance maladie aux ménages ruraux et vulnérables",
       "Digitalisation des mutuelles communautaires via SenMutuelles (senmutuelles.cloud) : carte de santé numérique QR/NFC, adhésion et cotisations Wave/Orange Money, télémédecine, bons de pharmacie et assistante IA français/wolof",
     ],
-    image: "/bulletins/b6_26.jpg",
+    image: r2MediaUrl("/bulletins/b6_26.jpg"),
   },
   {
     number: 2,
@@ -644,7 +645,7 @@ export const THEMATIC_GROUPS: ThematicGroup[] = [
       "Sécurité sociale et couverture des accidents professionnels dans l'artisanat et le transport",
       "Accompagnement de l'entrepreneuriat solidaire des jeunes et des femmes",
     ],
-    image: "/bulletins/b3/p6_22.jpg",
+    image: r2MediaUrl("/bulletins/b3/p6_22.jpg"),
   },
   {
     number: 3,
@@ -658,7 +659,7 @@ export const THEMATIC_GROUPS: ThematicGroup[] = [
       "Application des conventions de l'OIT (dont la recommandation n°202 sur les socles de protection sociale)",
       "Dialogue social tripartite entre État, employeurs et syndicats sur les retraites et salaires",
     ],
-    image: "/bulletins/b3/p9_31.jpg",
+    image: r2MediaUrl("/bulletins/b3/p9_31.jpg"),
   },
   {
     number: 4,
@@ -672,7 +673,7 @@ export const THEMATIC_GROUPS: ThematicGroup[] = [
       "Augmentation progressive des allocations budgétaires nationales et locales dédiées à la protection sociale",
       "Institutionnalisation du suivi citoyen par les 14 cellules de veille citoyenne",
     ],
-    image: "/bulletins/b14_53.jpg",
+    image: r2MediaUrl("/bulletins/b14_53.jpg"),
   },
   {
     number: 5,
@@ -686,7 +687,7 @@ export const THEMATIC_GROUPS: ThematicGroup[] = [
       "Autonomisation des femmes rurales et leadership féminin dans la gouvernance mutualiste",
       "Effectivité des droits liés à la carte d'égalité des chances pour les personnes handicapées",
     ],
-    image: "/bulletins/b5_22.jpg",
+    image: r2MediaUrl("/bulletins/b5_22.jpg"),
   },
 ];
 
@@ -704,7 +705,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Émissions interactives sur Sud-FM Saint-Louis avec les mutuelles de santé et usagers",
       "Plaidoyer auprès des autorités sanitaires régionales sur les gratuités et groupes vulnérables",
     ],
-    image: "/bulletins/cvc/cvc-saint-louis.png",
+    image: r2MediaUrl("/bulletins/cvc/cvc-saint-louis.png"),
     lat: 16.0179,
     lng: -16.4896,
   },
@@ -721,7 +722,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Suivi citoyen de l'effectivité des politiques publiques de protection sociale et des mutuelles",
       "Concertations multi-acteurs avec les collectivités territoriales, artisans et jeunes",
     ],
-    image: "/bulletins/cvc/cvc-matam.png",
+    image: r2MediaUrl("/bulletins/cvc/cvc-matam.png"),
     lat: 14.791,
     lng: -16.9256,
   },
@@ -738,7 +739,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Suivi de l'enrôlement des ménages et femmes rurales dans les mutuelles de santé",
       "Intégration de l'approche genre dans le contrôle citoyen avec le ROP",
     ],
-    image: "/bulletins/cvc/cvc-thies.png",
+    image: r2MediaUrl("/bulletins/cvc/cvc-thies.png"),
     lat: 14.152,
     lng: -16.0726,
   },
@@ -755,7 +756,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Collecte de données citoyennes sur l'accès aux soins et aux programmes sociaux",
       "Accompagnement des mutuelles de santé départementales dans le Baol",
     ],
-    image: "/bulletins/cvc/cvc-diourbel.jpg",
+    image: r2MediaUrl("/bulletins/cvc/cvc-diourbel.jpg"),
     lat: 14.655,
     lng: -16.2314,
   },
@@ -772,7 +773,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Sensibilisation des ménages vulnérables et agropasteurs sur les filets sociaux et mutuelles",
       "Dialogue de redevabilité avec les acteurs locaux de la santé",
     ],
-    image: "/bulletins/b3/p4_16.png",
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
     lat: 15.6559,
     lng: -13.2554,
   },
@@ -789,7 +790,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Plaidoyer pour le renforcement des mutuelles de santé et plateaux techniques",
       "Suivi de la prise en charge des personnes handicapées, femmes et aînés",
     ],
-    image: "/bulletins/cvc/cvc-ziguinchor.jpg",
+    image: r2MediaUrl("/bulletins/cvc/cvc-ziguinchor.jpg"),
     lat: 12.5681,
     lng: -16.2719,
   },
@@ -805,7 +806,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Plaidoyer national avec les membres actifs, syndicats et institutions à Dakar",
       "Collecte et partage d'observations dans le système participatif des 14 CVC",
     ],
-    image: "/bulletins/b3/p9_31.jpg",
+    image: r2MediaUrl("/bulletins/b3/p9_31.jpg"),
     lat: 14.7167,
     lng: -17.4677,
   },
@@ -821,7 +822,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Collecte périodique de données communautaires sur les programmes de protection sociale",
       "Diffusion d'observations et recommandations aux autorités locales et OSC",
     ],
-    image: "/bulletins/b3/p4_16.png",
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
     lat: 15.6144,
     lng: -16.2286,
   },
@@ -836,7 +837,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Système de veille communautaire indépendant et participatif (OSCAR / INSP!R-Sénégal)",
       "Collecte de données locales et remontée des besoins vers la coordination nationale",
     ],
-    image: "/bulletins/b3/p4_18.png",
+    image: r2MediaUrl("/bulletins/b3/p4_18.png"),
     lat: 14.339,
     lng: -16.411,
   },
@@ -851,7 +852,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Suivi citoyen participatif des programmes de protection sociale (OSCAR / INSP!R-Sénégal)",
       "Production et partage d'observations à l'intention des autorités et citoyens",
     ],
-    image: "/bulletins/b3/p4_16.png",
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
     lat: 14.1059,
     lng: -15.5508,
   },
@@ -866,7 +867,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Veille communautaire indépendante dans le dispositif national des CVC",
       "Remontée des défis d'accès aux soins et de protection sociale dans la région",
     ],
-    image: "/bulletins/b3/p4_16.png",
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
     lat: 13.7707,
     lng: -13.6673,
   },
@@ -881,7 +882,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Collecte de données citoyennes sur l'effectivité des programmes sociaux à Kolda",
       "Coordination avec le réseau national des CVC d'INSP!R-Sénégal",
     ],
-    image: "/bulletins/b3/p4_16.png",
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
     lat: 12.8939,
     lng: -14.9412,
   },
@@ -896,7 +897,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Veille citoyenne et gestion de base de données communautaire (OSCAR / INSP!R-Sénégal)",
       "Dialogue entre acteurs locaux, OSC et citoyens sur les droits sociaux",
     ],
-    image: "/bulletins/b3/p4_16.png",
+    image: r2MediaUrl("/bulletins/b3/p4_16.png"),
     lat: 12.7081,
     lng: -15.5569,
   },
@@ -910,7 +911,7 @@ export const BULLETINS_LIST = [
     period: "2025 – Février 2026",
     pages: 15,
     pdfUrl: "/documents/bulletin-inspir-senegal-n4-2025-2026.pdf",
-    coverImage: "/bulletins/b3_12.png",
+    coverImage: r2MediaUrl("/bulletins/b3_12.png"),
     description:
       "Éditorial du Président Moustapha Mbengue, auto-évaluation mi-parcours DGD, concertation nationale et intercontinentale 2027-2031, formation sur la transition juste, déploiement des CVC (Saint-Louis, Matam, Thiès, Kaolack, Diourbel, Ziguinchor), relecture critique de l'avant-projet de Loi d'orientation sur la protection sociale et atelier national de bilan 2022-2026.",
     highlights: [
@@ -927,7 +928,7 @@ export const BULLETINS_LIST = [
     period: "Juillet 2024 – Janvier 2025",
     pages: 10,
     pdfUrl: "/documents/bulletin-inspir-senegal-n3-2025.pdf",
-    coverImage: "/bulletins/b3/p2_12.jpg",
+    coverImage: r2MediaUrl("/bulletins/b3/p2_12.jpg"),
     description:
       "Mission stratégique de WSM au Sénégal (M. Ilère Ngongang et M. Valère Pihoun Koffi), réunion du Comité technique au GRAIM, remobilisation des 14 CVC (projet OSCAR), visite d'échange genre au ROP à Kaolack, étude nationale sur l'employabilité des jeunes, rencontre Ministre de la Famille – Parlementaires, et structuration des 5 groupes thématiques à la CNTS.",
     highlights: [
