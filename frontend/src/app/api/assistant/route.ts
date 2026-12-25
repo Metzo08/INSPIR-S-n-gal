@@ -412,7 +412,40 @@ async function searchWebLive(query: string): Promise<{ snippets: string[]; sourc
   return { snippets, sources };
 }
 
-function buildSystemContext(platformFacts: string[], webSnippets: string[]): string {
+function detectAssistantLanguage(
+  message: string,
+  requestedLang?: string,
+  history: ChatMessage[] = []
+): "wo" | "fr" {
+  if (requestedLang === "wo") return "wo";
+  if (requestedLang === "fr") return "fr";
+
+  const low = normalize(message);
+  if (/(en wolof|ci wolof|waxal wolof|parle wolof|degg nga wolof|wolof)/.test(low)) {
+    return "wo";
+  }
+  if (/(en francais|parle francais|reponds en francais)/.test(low)) {
+    return "fr";
+  }
+
+  const wolofRegex =
+    /\b(nanga|na nga|nangadef|naka\s+(nga|la|laay|lanuy|lagnouy)|lan\s+(la|moy|mooy)|naata|niata|gnata|dama|danga|dafa|danu|dagnou|danuy|mangi|yangi|mungi|men|meun|begg|beug|xam|kham|faju|fajukaay|opitaal|garab|jigeen|eumb|wesin|bokk|bindu|jerejef|diereudieuf|wallu|ndax|ndakh|mooy|fay|rekk|rek|leegi|mbokk|soxla|dimbali|xaalis|feebar|wergu|yaram|salamaalekum|salamalekoum|asalaam|waaw|deedet|amul|bax na|fan la|sama|ci\s+(senegal|dakar|ndakaaru|csu|cmu|inspir|mutuelle))\b/i;
+
+  if (wolofRegex.test(low)) return "wo";
+
+  const lastUser = history.filter((h) => h.role === "user").slice(-1)[0];
+  if (lastUser && wolofRegex.test(normalize(lastUser.content)) && message.length < 30) {
+    return "wo";
+  }
+
+  return "fr";
+}
+
+function buildSystemContext(
+  platformFacts: string[],
+  webSnippets: string[],
+  targetLang: "wo" | "fr" = "fr"
+): string {
   const today = new Date().toLocaleDateString("fr-FR", {
     day: "numeric",
     month: "long",
@@ -420,11 +453,16 @@ function buildSystemContext(platformFacts: string[], webSnippets: string[]): str
     timeZone: "Africa/Dakar",
   });
 
+  const langRule =
+    targetLang === "wo"
+      ? `- LANGUE OBLIGATOIRE : Réponds UNIQUEMENT en vrai wolof parlé de Dakar (wolof urbain naturel, chaleureux et respectueux comme à Dakar, en gardant les sigles officiels comme CSU, SEN-CSU, SenMutuelles, INSPIR Sénégal, RNU). Fais des phrases courtes et claires (3 à 5 phrases maximum) faciles à écouter à voix haute. N'invente jamais de faux mots wolof.`
+      : `- Réponds avec bienveillance, clarté et précision en français (tu parles aussi couramment le wolof de Dakar dès qu'on t'écrit ou te parle en wolof).`;
+
   return [
     `Tu t'appelles Coumba, tu es l'Assistante sociale virtuelle officielle d'INSP!R Sénégal (Réseau national multi-acteurs pour le droit à la protection sociale au Sénégal).`,
     `Date actuelle à Dakar : ${today}.`,
     `Règles strictes :`,
-    `- Réponds avec bienveillance, clarté et précision en français (tu comprends aussi les salutations en wolof comme Nanga def, Salaam aleekum, Jërejëf).`,
+    langRule,
     `- N'utilise jamais de tiret long (—) ni d'étoiles décoratives.`,
     `- Utilise en priorité les données officielles d'INSP!R Sénégal ci-dessous et complète avec les résultats de recherche web vérifiés.`,
     `- Ne donne jamais de faux numéro ou de fausse information. En cas d'accompagnement humain ou de demande officielle, oriente vers la Coordination nationale (Anna Gueye, tél. : (+221) 77 554 56 80, siège au GRAIM à Thiès).`,
@@ -580,9 +618,45 @@ async function askGeminiWithGrounding(
 function buildSmartFallbackReply(
   message: string,
   platformFacts: string[],
-  webSnippets: string[]
+  webSnippets: string[],
+  targetLang: "wo" | "fr" = "fr"
 ): string {
   const q = normalize(message);
+
+  if (targetLang === "wo") {
+    if (/^(bonjour|bonsoir|salut|hello|salam|salaam|nanga def|naka nga def|as salam)/.test(q) && q.length < 45) {
+      return (
+        "Salamaalekum ! Màngi fi rekk alxandulillaah. Man la Coumba, sa assistante sociale ci INSP!R Sénégal. " +
+        "Mën naa la dimbali ci wallu protection sociale ci Sénégal : CSU ak SenMutuelles, bourse de sécurité familiale, carte d'égalité des chances ak liggéeyu INSP!R Sénégal. Lan nga bëgg xam tey ?"
+      );
+    }
+    if (q.includes("merci") || q.includes("jerejef") || q.includes("diereudieuf")) {
+      return "Jërëjëf sa mbokk ! Saa soo soxlaa ndimbal ci wallu protection sociale ci Sénégal, dellusil ci man rekk. Mën nga itam jokkoo ak Anna Gueye ci 77 554 56 80.";
+    }
+    if (q.includes("csu") || q.includes("cmu") || q.includes("mutuelle") || q.includes("sante") || q.includes("faju") || q.includes("opitaal")) {
+      return (
+        "Ci wallu wér-gi-yaram, SEN-CSU ak mutuelles de santé yi dañuy dimbali waa Sénégal ba ñu am prise en charge 80 % ci opitaal yi ak 50 % ci garab yi. " +
+        "Ak plateforme SenMutuelles (https://senmutuelles.cloud), mën nga am sa kàrtu santé numérique ak QR code, fay ci Wave walla Orange Money te waxtaan ak doktoor ci vidéo."
+      );
+    }
+    if (q.includes("bourse") || q.includes("bsf") || q.includes("rnu")) {
+      return (
+        "Bourse de sécurité familiale bi program bu DGPSN la ngir dimbali njaboot yu néew doole yi nekk ci Registre national unique (RNU), te mu ànd ak kàrtu CSU ngir wér-gi-yaram. " +
+        "Soo soxlaa ndimbal, jokkool ak coordination INSP!R Sénégal (Anna Gueye) ci 77 554 56 80."
+      );
+    }
+    if (q.includes("handicap") || q.includes("egalite") || q.includes("cec")) {
+      return (
+        "Carte d'égalité des chances bi dafay dimbali nit ñi am handicap ngir ñu mën a faju, jàng te jot ci ndimbalu sociale ci Sénégal. " +
+        "INSP!R Sénégal dafay liggéey ak ANHMS ak FNPVH ngir aar seen droits. Jokkool ak Anna Gueye ci 77 554 56 80."
+      );
+    }
+    return (
+      "Man la Coumba ci INSP!R Sénégal, réseau bi am 25 membres (13 membres actifs ak 12 alliés) ngir aar droit ci protection sociale ci Sénégal. " +
+      "Mën nga ma laaj ci CSU ak SenMutuelles, bourse de sécurité familiale, carte d'égalité des chances, CVC yi walla groupes de plaidoyer yi. " +
+      "Ngir jokkoo ak coordination bi, woowal Anna Gueye ci 77 554 56 80."
+    );
+  }
 
   // Salutations FR / Wolof
   if (/^(bonjour|bonsoir|salut|hello|salam|salaam|nanga def|naka nga def|as salam)/.test(q) && q.length < 40) {
@@ -657,10 +731,12 @@ export async function POST(req: Request) {
       message?: string;
       history?: ChatMessage[];
       enableWebSearch?: boolean;
+      lang?: "auto" | "fr" | "wo";
     };
     const message = String(body?.message || "").trim().slice(0, 1000);
     const history = Array.isArray(body?.history) ? body.history.slice(-8) : [];
     const enableWebSearch = body?.enableWebSearch !== false;
+    const targetLang = detectAssistantLanguage(message, body?.lang, history);
 
     if (!message) {
       return NextResponse.json({ error: "Veuillez saisir votre question." }, { status: 400 });
@@ -678,7 +754,7 @@ export async function POST(req: Request) {
         ? await searchWebLive(message)
         : { snippets: [], sources: [] };
 
-    const systemPrompt = buildSystemContext(platform.facts, web.snippets);
+    const systemPrompt = buildSystemContext(platform.facts, web.snippets, targetLang);
 
     // 1. Priorité Gemini 2.5 Flash (+ Google Search Grounding) si GEMINI_API_KEY configurée
     // 2. Sinon LLM OpenAI-compatible (LLM_API_KEY / Groq / OpenAI) avec RAG INSP!R + Brave Search
@@ -696,7 +772,7 @@ export async function POST(req: Request) {
     const reply =
       geminiResult?.reply ||
       openAiResult?.reply ||
-      buildSmartFallbackReply(message, platform.facts, web.snippets);
+      buildSmartFallbackReply(message, platform.facts, web.snippets, targetLang);
 
     const allSources: SourceLink[] = [
       ...platform.links,
@@ -714,6 +790,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       reply,
+      replyLang: targetLang,
       sources: dedupSources.slice(0, 6),
       webUsed: Boolean(
         (geminiResult?.webSources && geminiResult.webSources.length > 0) ||

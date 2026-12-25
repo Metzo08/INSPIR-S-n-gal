@@ -27,23 +27,33 @@ interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
+  lang?: "fr" | "wo";
   sources?: SourceLink[];
   webUsed?: boolean;
 }
 
-const QUICK_QUESTIONS = [
+const QUICK_QUESTIONS_FR = [
   "Quelles sont les missions et objectifs d'INSP!R Sénégal ?",
-  "Explique-moi la plateforme en phrases simples (facile à lire)",
+  "Nanga def Coumba ! Lan mooy INSP!R Sénégal ?",
   "Comment fonctionne la CSU (SEN-CSU) et SenMutuelles au Sénégal ?",
   "Quels sont mes droits avec la Carte d'égalité des chances ?",
-  "Comment contacter la coordination nationale par écrit ?",
+  "Comment contacter la coordination nationale ?",
+];
+
+const QUICK_QUESTIONS_WO = [
+  "Nanga def Coumba ! Lan mooy INSP!R Sénégal ?",
+  "Naka laay def ngir am couverture maladie (CSU) ak SenMutuelles ?",
+  "Lan mooy Bourse de sécurité familiale (BSF) ak RNU ?",
+  "Lan la Carte d'égalité des chances di dimbali ?",
+  "Naka laa mënee jokkoo ak coordination nationale bi ?",
 ];
 
 const WELCOME_MSG: Message = {
   id: "welcome",
   role: "assistant",
+  lang: "fr",
   content:
-    "Bonjour ! Je suis Coumba, votre Assistante sociale virtuelle d'INSP!R Sénégal. Je connais toute la plateforme (25 membres, 4 missions, 5 groupes de plaidoyer, CVC, bulletins n°3 et n°4) et j'ai accès à internet pour répondre à toutes vos questions sur la protection sociale au Sénégal. Comment puis-je vous aider ?",
+    "Bonjour et Salamaalekum ! Je suis Coumba, votre Assistante sociale virtuelle d'INSP!R Sénégal. Je parle français et wolof de Dakar, je connais toute la plateforme (25 membres, 4 missions, 5 groupes de plaidoyer, CVC, bulletins n°3 et n°4) et j'ai accès à internet. Comment puis-je vous aider ?",
   sources: [
     { title: "Missions & plaidoyer", url: "/plaidoyers", type: "plateforme" },
     { title: "Membres & partenaires", url: "/partenaires", type: "plateforme" },
@@ -57,9 +67,16 @@ export default function InspirAssistantWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [webEnabled, setWebEnabled] = useState(true);
-  const [autoSpeak, setAutoSpeak] = useState(false);
+  const [langMode, setLangMode] = useState<"auto" | "fr" | "wo">("auto");
+  const [autoSpeak, setAutoSpeak] = useState(true);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
+  const [audioBlockedMsg, setAudioBlockedMsg] = useState<{ id: string; text: string; lang: "fr" | "wo" } | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioUrlRef = useRef<string | null>(null);
+  const mediaRecRef = useRef<MediaRecorder | null>(null);
+  const mediaChunksRef = useRef<Blob[]>([]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -69,16 +86,155 @@ export default function InspirAssistantWidget() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  function speakAnswer(text: string) {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const clean = text.replace(/[#*_>`]/g, "").slice(0, 1200);
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = "fr-FR";
-    window.speechSynthesis.speak(u);
+  function stopCurrentAudio() {
+    if (audioRef.current) {
+      try {
+        audioRef.current.pause();
+      } catch {
+        // ignore
+      }
+      audioRef.current = null;
+    }
+    if (audioUrlRef.current) {
+      try {
+        URL.revokeObjectURL(audioUrlRef.current);
+      } catch {
+        // ignore
+      }
+      audioUrlRef.current = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeakingId(null);
   }
 
-  function startVoiceInput() {
+  async function speakAnswer(text: string, lang: "fr" | "wo" = "fr", msgId = "active") {
+    if (typeof window === "undefined") return;
+    stopCurrentAudio();
+    setAudioBlockedMsg(null);
+    setSpeakingId(msgId);
+
+    try {
+      const res = await fetch("/api/assistant/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, lang }),
+      });
+
+      if (res.ok) {
+        const blob = await res.blob();
+        if (blob.size > 400) {
+          const url = URL.createObjectURL(blob);
+          audioUrlRef.current = url;
+          const audio = new Audio(url);
+          audio.preload = "auto";
+          (audio as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
+          audioRef.current = audio;
+
+          audio.onended = () => {
+            setSpeakingId(null);
+          };
+          audio.onerror = () => {
+            setSpeakingId(null);
+          };
+
+          try {
+            await audio.play();
+            return;
+          } catch {
+            // Mobile autoplay blocked: surface 1-tap play button
+            setSpeakingId(null);
+            setAudioBlockedMsg({ id: msgId, text, lang });
+            return;
+          }
+        }
+      }
+    } catch {
+      // Fallback below for French only
+    }
+
+    // Ne jamais faire lire du Wolof par une voix française navigateur
+    if (lang === "wo") {
+      setSpeakingId(null);
+      return;
+    }
+
+    if ("speechSynthesis" in window) {
+      const clean = text.replace(/INSP!R/gi, "Inspir").replace(/[#*_>`]/g, "").slice(0, 1200);
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "fr-FR";
+      u.onend = () => setSpeakingId(null);
+      u.onerror = () => setSpeakingId(null);
+      window.speechSynthesis.speak(u);
+    } else {
+      setSpeakingId(null);
+    }
+  }
+
+  async function startVoiceInput() {
+    // Si déjà en écoute avec MediaRecorder, on arrête pour lancer la transcription
+    if (listening && mediaRecRef.current && mediaRecRef.current.state === "recording") {
+      mediaRecRef.current.stop();
+      return;
+    }
+
+    // En mode Wolof ou Auto, utiliser MediaRecorder + Whisper Wolof (galsenai/whisper-large-v3-wo)
+    if (
+      (langMode === "wo" || langMode === "auto") &&
+      typeof navigator !== "undefined" &&
+      navigator.mediaDevices?.getUserMedia &&
+      typeof MediaRecorder !== "undefined"
+    ) {
+      try {
+        stopCurrentAudio();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const rec = new MediaRecorder(stream);
+        mediaChunksRef.current = [];
+        mediaRecRef.current = rec;
+        setListening(true);
+
+        rec.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) mediaChunksRef.current.push(ev.data);
+        };
+
+        rec.onstop = async () => {
+          setListening(false);
+          stream.getTracks().forEach((tr) => tr.stop());
+          const blob = new Blob(mediaChunksRef.current, { type: rec.mimeType || "audio/webm" });
+          if (blob.size < 400) return;
+
+          try {
+            const fd = new FormData();
+            fd.append("audio", blob, "coumba_voice.webm");
+            fd.append("lang", langMode);
+            const r = await fetch("/api/assistant/asr", { method: "POST", body: fd });
+            if (r.ok) {
+              const d = (await r.json()) as { text?: string; transcript?: string };
+              const spoken = String(d.text || d.transcript || "").trim();
+              if (spoken) {
+                void sendQuestion(spoken);
+              }
+            }
+          } catch {
+            // ignore
+          }
+        };
+
+        rec.start();
+        // Arrêt auto après 9 secondes pour éviter un enregistrement infini
+        setTimeout(() => {
+          if (mediaRecRef.current && mediaRecRef.current.state === "recording") {
+            mediaRecRef.current.stop();
+          }
+        }, 9000);
+        return;
+      } catch {
+        setListening(false);
+      }
+    }
+
+    // Repli Web Speech API en français
     const SpeechRec =
       (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown })
         .SpeechRecognition ||
@@ -130,6 +286,7 @@ export default function InspirAssistantWidget() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: trimmed,
+          lang: langMode,
           history: nextHistory
             .filter((m) => m.id !== "welcome")
             .slice(-8)
@@ -139,24 +296,28 @@ export default function InspirAssistantWidget() {
       });
       const data = (await res.json()) as {
         reply?: string;
+        replyLang?: "fr" | "wo";
         sources?: SourceLink[];
         webUsed?: boolean;
       };
+      const replyLang: "fr" | "wo" = data.replyLang === "wo" ? "wo" : "fr";
       const replyText =
         data.reply ||
         "Je reste disponible pour vous orienter sur INSP!R Sénégal et la protection sociale au Sénégal.";
+      const replyId = `a-${Date.now()}`;
       setMessages((prev) => [
         ...prev,
         {
-          id: `a-${Date.now()}`,
+          id: replyId,
           role: "assistant",
+          lang: replyLang,
           content: replyText,
           sources: data.sources || [],
           webUsed: Boolean(data.webUsed),
         },
       ]);
       if (autoSpeak) {
-        speakAnswer(replyText);
+        void speakAnswer(replyText, replyLang, replyId);
       }
     } catch {
       setMessages((prev) => [
@@ -194,7 +355,7 @@ export default function InspirAssistantWidget() {
                   Coumba • Assistante sociale
                 </p>
                 <p className="text-[11px] text-emerald-200 flex items-center gap-1 truncate">
-                  INSP!R Sénégal • En ligne &amp; recherche web
+                  INSP!R Sénégal • Français &amp; Wolof Dakar
                 </p>
               </div>
             </div>
@@ -219,38 +380,60 @@ export default function InspirAssistantWidget() {
             </div>
           </div>
 
-          {/* Barre mode recherche web & lecture vocale */}
-          <div className="shrink-0 bg-slate-50 dark:bg-[#081528] border-b border-slate-200 dark:border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <button
-              type="button"
-              onClick={() => setWebEnabled((v) => !v)}
-              aria-pressed={webEnabled}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold cursor-pointer transition-colors ${
-                webEnabled
-                  ? "bg-emerald-100 text-[#006837] dark:bg-emerald-900/50 dark:text-emerald-300"
-                  : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
-              }`}
-            >
-              <Globe className="w-3 h-3" /> Web {webEnabled ? "actif" : "off"}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (autoSpeak && typeof window !== "undefined" && "speechSynthesis" in window) {
-                  window.speechSynthesis.cancel();
-                }
-                setAutoSpeak((v) => !v);
-              }}
-              aria-pressed={autoSpeak}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold cursor-pointer transition-colors ${
-                autoSpeak
-                  ? "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300"
-                  : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
-              }`}
-            >
-              {autoSpeak ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
-              Voix auto {autoSpeak ? "activée" : "désactivée"}
-            </button>
+          {/* Barre mode langue (FR / Wolof Dakar), recherche web & lecture vocale */}
+          <div className="shrink-0 bg-slate-50 dark:bg-[#081528] border-b border-slate-200 dark:border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+            <div className="inline-flex items-center rounded-full bg-slate-200/80 dark:bg-slate-800 p-0.5">
+              {(
+                [
+                  { id: "auto", label: "Auto" },
+                  { id: "fr", label: "FR" },
+                  { id: "wo", label: "Wolof" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setLangMode(opt.id)}
+                  className={`rounded-full px-2 py-0.5 font-bold cursor-pointer transition-colors ${
+                    langMode === opt.id
+                      ? "bg-[#006837] text-white keep-white-text"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setWebEnabled((v) => !v)}
+                aria-pressed={webEnabled}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold cursor-pointer transition-colors ${
+                  webEnabled
+                    ? "bg-emerald-100 text-[#006837] dark:bg-emerald-900/50 dark:text-emerald-300"
+                    : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                }`}
+              >
+                <Globe className="w-3 h-3" /> Web
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (autoSpeak) stopCurrentAudio();
+                  setAutoSpeak((v) => !v);
+                }}
+                aria-pressed={autoSpeak}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold cursor-pointer transition-colors ${
+                  autoSpeak
+                    ? "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300"
+                    : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                }`}
+              >
+                {autoSpeak ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
+                Voix {autoSpeak ? "on" : "off"}
+              </button>
+            </div>
           </div>
 
           {/* Zone messages (aria-live pour lecteurs d'écran) */}
@@ -289,12 +472,23 @@ export default function InspirAssistantWidget() {
                       )}
                       <button
                         type="button"
-                        onClick={() => speakAnswer(m.content)}
+                        onClick={() => {
+                          if (speakingId === m.id) {
+                            stopCurrentAudio();
+                          } else {
+                            void speakAnswer(m.content, m.lang || "fr", m.id);
+                          }
+                        }}
                         aria-label="Écouter cette réponse de Coumba à voix haute"
-                        title="Écouter à voix haute"
+                        title={m.lang === "wo" ? "Déggal baat bi ci Wolof" : "Écouter à voix haute"}
                         className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 text-slate-700 dark:text-slate-200 px-2 py-0.5 text-[10px] font-bold cursor-pointer"
                       >
-                        <Volume2 className="w-3 h-3 text-[#006837] dark:text-emerald-400" /> Écouter
+                        <Volume2 className="w-3 h-3 text-[#006837] dark:text-emerald-400" />
+                        {speakingId === m.id
+                          ? "Stop"
+                          : m.lang === "wo"
+                            ? "Déggal (Wolof)"
+                            : "Écouter"}
                       </button>
                     </div>
                   )}
@@ -351,7 +545,7 @@ export default function InspirAssistantWidget() {
                   Questions fréquentes :
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {QUICK_QUESTIONS.map((q) => (
+                  {(langMode === "wo" ? QUICK_QUESTIONS_WO : QUICK_QUESTIONS_FR).map((q) => (
                     <button
                       key={q}
                       type="button"
@@ -365,6 +559,25 @@ export default function InspirAssistantWidget() {
               </div>
             )}
           </div>
+
+          {audioBlockedMsg && (
+            <div className="shrink-0 px-3 py-2 bg-emerald-900 text-white keep-white-text flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  const target = audioBlockedMsg;
+                  setAudioBlockedMsg(null);
+                  void speakAnswer(target.text, target.lang, target.id);
+                }}
+                className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                {audioBlockedMsg.lang === "wo"
+                  ? "Bësal fii ngir dégg baat bu Coumba (Wolof)"
+                  : "Appuyer ici pour écouter Coumba"}
+              </button>
+            </div>
+          )}
 
           {/* Zone de saisie texte + micro vocal */}
           <form
@@ -391,7 +604,11 @@ export default function InspirAssistantWidget() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Posez votre question à Coumba..."
+              placeholder={
+                langMode === "wo"
+                  ? "Laaj Coumba ci Wolof..."
+                  : "Posez votre question (Français ou Wolof)..."
+              }
               className="flex-1 min-w-0 rounded-full bg-slate-100 dark:bg-[#06101e] border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:border-[#006837] focus:outline-none"
             />
             <button
