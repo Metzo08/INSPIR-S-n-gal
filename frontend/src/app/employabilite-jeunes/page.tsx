@@ -12,7 +12,6 @@ import {
   Plus,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
   X,
 } from "lucide-react";
 import {
@@ -186,7 +185,6 @@ export default function EmployabiliteJeunesPage() {
         {/* ORIENTEUR INTELLIGENT PARCOURS JEUNE */}
         <section className="rounded-3xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2b99d6]">
-            <Sparkles className="w-4 h-4" />
             <span>Orienteur Intelligent · Parcours Jeune</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1 mb-5">

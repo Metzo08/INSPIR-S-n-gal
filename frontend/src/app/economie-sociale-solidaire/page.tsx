@@ -10,7 +10,6 @@ import {
   Plus,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
   Scale,
   X,
 } from "lucide-react";
@@ -191,7 +190,6 @@ export default function EconomieSocialeSolidairePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#006837] dark:text-emerald-400">
-                <Sparkles className="w-4 h-4" />
                 <span>Auto-Diagnostic Intelligent · GIE, Coopérative ou Mutuelle</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">

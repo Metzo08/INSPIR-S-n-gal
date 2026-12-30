@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Handshake, GraduationCap, Sprout, Sparkles } from "lucide-react";
+import { ChevronDown, Handshake, GraduationCap, Sprout } from "lucide-react";
 import { getToken, getStoredUser, clearSession, AuthUser } from "@/lib/api";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -222,7 +222,6 @@ export default function PublicNavbar() {
                     : "whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#006837] dark:text-emerald-300 bg-[#006837]/8 dark:bg-emerald-500/10 hover:bg-[#006837]/15 dark:hover:bg-emerald-500/20 font-semibold transition-colors cursor-pointer"
                 }
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>Synergies &amp; Pôles</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
@@ -354,7 +353,6 @@ export default function PublicNavbar() {
                 className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-bold text-[#006837] dark:text-emerald-300"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Sparkles className="w-4 h-4" />
                   Synergies &amp; Pôles
                 </span>
                 <ChevronDown

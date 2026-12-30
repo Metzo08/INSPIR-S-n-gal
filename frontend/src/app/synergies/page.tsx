@@ -7,7 +7,6 @@ import {
   Plus,
   Users,
   Globe,
-  Sparkles,
   CheckCircle2,
   Building2,
   MapPin,
@@ -208,7 +207,7 @@ export default function SynergiesPage() {
           : org!.thematic.toLowerCase().includes("syndic")
             ? "Syndicat / Centrale"
             : "ONG / Association",
-        role: `Membre INSP!R — ${org!.thematic}`,
+        role: `Membre INSP!R : ${org!.thematic}`,
       }));
 
     const participants = [...memberParticipants, ...externalPartners];
@@ -270,7 +269,7 @@ export default function SynergiesPage() {
         isInspirMember: true,
         orgSlug: org.slug,
         orgType: joinOrgType,
-        role: joinRole.trim() || `Membre INSP!R — ${org.thematic}`,
+        role: joinRole.trim() || `Membre INSP!R : ${org.thematic}`,
         contactEmail: joinEmail.trim() || undefined,
       };
     } else {
@@ -334,7 +333,7 @@ export default function SynergiesPage() {
                 Synergie Inter-Organisations
               </h1>
               <p className="mt-4 text-base sm:text-lg text-white/90 leading-relaxed">
-                Un espace intelligent permettant à <strong>deux ou plusieurs organisations</strong> — membres d&apos;INSP!R Sénégal ou structures externes (ONG, collectivités, GIE, syndicats, entreprises, bailleurs) — de <strong>co-construire des actions communes</strong> sur un ou plusieurs domaines stratégiques.
+                Un espace intelligent permettant à <strong>deux ou plusieurs organisations</strong> (membres d&apos;INSP!R Sénégal ou structures externes : ONG, collectivités, GIE, syndicats, entreprises, bailleurs) de <strong>co-construire des actions communes</strong> sur un ou plusieurs domaines stratégiques.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
@@ -390,7 +389,6 @@ export default function SynergiesPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2b99d6]">
-                <Sparkles className="w-4 h-4" />
                 <span>Assistant Intelligent de Matching</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">
@@ -453,7 +451,7 @@ export default function SynergiesPage() {
                       <span className="text-[11px] text-slate-500 dark:text-slate-400">{org.region}</span>
                     </div>
                     <h3 className="font-bold text-sm text-slate-900 dark:text-white leading-snug">
-                      {org.shortName ? `${org.shortName} — ` : ""}{org.displayName}
+                      {org.shortName ? `${org.shortName} : ` : ""}{org.displayName}
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 line-clamp-2">
                       {org.thematic}
@@ -578,7 +576,7 @@ export default function SynergiesPage() {
                             <div className="min-w-0">
                               <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 flex-wrap">
                                 <Building2 className="w-3.5 h-3.5 text-[#006837] shrink-0" />
-                                <span>{p.shortName ? `${p.shortName} — ` : ""}{p.name}</span>
+                                <span>{p.shortName ? `${p.shortName} : ` : ""}{p.name}</span>
                               </div>
                               <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                 {p.role}
@@ -680,7 +678,7 @@ export default function SynergiesPage() {
                     required
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
-                    placeholder="Ex. Coalition Jeunesse, Mutuelles & Agroécologie — Thiès"
+                    placeholder="Ex. Coalition Jeunesse, Mutuelles & Agroécologie : Thiès"
                     className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#081528] px-3.5 py-2.5 text-sm"
                   />
                 </div>
@@ -936,7 +934,7 @@ export default function SynergiesPage() {
                   >
                     {ORGANIZATIONS.map((o) => (
                       <option key={o.slug} value={o.slug}>
-                        {o.shortName ? `${o.shortName} — ` : ""}{o.displayName}
+                        {o.shortName ? `${o.shortName} : ` : ""}{o.displayName}
                       </option>
                     ))}
                   </select>
