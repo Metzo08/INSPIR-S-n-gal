@@ -49,6 +49,9 @@ export default function Footer() {
               <li><Link href="/carte" className="hover:text-[#006837] transition-colors">Carte &amp; CVC</Link></li>
               <li><Link href="/mobilisation" className="hover:text-[#006837] transition-colors">Mobilisation</Link></li>
               <li><Link href="/partenaires" className="hover:text-[#006837] transition-colors">Membres, alliés &amp; partenaires</Link></li>
+              <li><Link href="/synergies" className="hover:text-[#006837] font-semibold transition-colors">Synergie inter-organisations</Link></li>
+              <li><Link href="/employabilite-jeunes" className="hover:text-[#006837] font-semibold transition-colors">Employabilité des jeunes</Link></li>
+              <li><Link href="/economie-sociale-solidaire" className="hover:text-[#006837] font-semibold transition-colors">Économie sociale &amp; solidaire (ESS)</Link></li>
               <li><Link href="/recherche" className="hover:text-[#006837] transition-colors">Recherche</Link></li>
               <li><Link href="/accessibilite" className="hover:text-[#006837] font-semibold transition-colors">Accessibilité &amp; inclusion</Link></li>
             </ul>

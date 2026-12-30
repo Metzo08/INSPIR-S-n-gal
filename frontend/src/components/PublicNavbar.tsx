@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronDown, Handshake, GraduationCap, Sprout, Sparkles } from "lucide-react";
 import { getToken, getStoredUser, clearSession, AuthUser } from "@/lib/api";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -22,9 +23,36 @@ const NAV_ITEMS = [
   { href: "/partenaires", label: "Membres", aliases: ["/partenaires", "/members"] },
 ];
 
+const POLE_ITEMS = [
+  {
+    href: "/synergies",
+    label: "Synergie Inter-Organisations",
+    desc: "Co-construire entre 2+ organisations (membres INSP!R ou externes) sur un ou plusieurs domaines",
+    badge: "Coalitions",
+    icon: "handshake" as const,
+  },
+  {
+    href: "/employabilite-jeunes",
+    label: "Employabilité des Jeunes",
+    desc: "Formations qualifiantes, stages, mentorat & passerelles vers le travail décent",
+    badge: "Jeunesse",
+    icon: "graduation" as const,
+  },
+  {
+    href: "/economie-sociale-solidaire",
+    label: "Économie Sociale & Solidaire",
+    desc: "Mutuelles, coopératives, GIE, formalisation de l'informel & diagnostic ESS",
+    badge: "ESS",
+    icon: "sprout" as const,
+  },
+];
+
 export default function PublicNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [polesOpen, setPolesOpen] = useState(false);
+  const [mobilePolesOpen, setMobilePolesOpen] = useState(false);
   const [user, setUser] = useState<AuthUser | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -32,7 +60,29 @@ export default function PublicNavbar() {
     const storedUser = getStoredUser();
     if (token && storedUser) setUser(storedUser);
     else setUser(null);
+    setPolesOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setPolesOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPolesOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  const isPoleActive = POLE_ITEMS.some(
+    (p) => pathname === p.href || pathname.startsWith(`${p.href}/`)
+  );
 
   const handleLogout = () => {
     clearSession();
@@ -141,7 +191,7 @@ export default function PublicNavbar() {
 
         {/* LIGNE 2 : Menu horizontal principal sur une seule ligne propre */}
         <div className="hidden lg:flex items-center justify-between gap-4 pb-2.5 pt-1.5 border-t border-slate-100 dark:border-slate-800/80 text-[13px]">
-          <nav className="flex items-center gap-1 flex-nowrap" aria-label="Navigation principale">
+          <nav className="flex items-center gap-0.5 flex-nowrap" aria-label="Navigation principale">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item);
               return (
@@ -150,14 +200,98 @@ export default function PublicNavbar() {
                   href={item.href}
                   className={
                     active
-                      ? "keep-white-text whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#006837] text-white font-semibold shadow-2xs transition-all"
-                      : "whitespace-nowrap px-3 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-[#006837] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors"
+                      ? "keep-white-text whitespace-nowrap px-3 py-1.5 rounded-full bg-[#006837] text-white font-semibold shadow-2xs transition-all"
+                      : "whitespace-nowrap px-2.5 py-1.5 rounded-full text-slate-600 dark:text-slate-300 hover:text-[#006837] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors"
                   }
                 >
                   {item.label}
                 </Link>
               );
             })}
+
+            {/* Rubrique intelligente déroulante : Synergies, Employabilité Jeunes & ESS */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setPolesOpen((o) => !o)}
+                aria-expanded={polesOpen}
+                aria-haspopup="menu"
+                className={
+                  isPoleActive || polesOpen
+                    ? "keep-white-text whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#006837] to-[#2b99d6] text-white font-semibold shadow-2xs transition-all cursor-pointer"
+                    : "whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[#006837] dark:text-emerald-300 bg-[#006837]/8 dark:bg-emerald-500/10 hover:bg-[#006837]/15 dark:hover:bg-emerald-500/20 font-semibold transition-colors cursor-pointer"
+                }
+              >
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                <span>Synergies &amp; Pôles</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                    polesOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {polesOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-2.5 w-[390px] rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-slate-700/80 shadow-xl p-2.5 z-50"
+                >
+                  <div className="px-3 py-2 mb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#006837] dark:text-emerald-400">
+                      Dynamiques Stratégiques 2027-2031
+                    </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#2b99d6]/12 text-[#2b99d6]">
+                      3 pôles actifs
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    {POLE_ITEMS.map((pole) => {
+                      const active = pathname === pole.href || pathname.startsWith(`${pole.href}/`);
+                      return (
+                        <Link
+                          key={pole.href}
+                          href={pole.href}
+                          role="menuitem"
+                          onClick={() => setPolesOpen(false)}
+                          className={`group flex items-start gap-3 p-3 rounded-xl transition-all ${
+                            active
+                              ? "bg-[#006837]/10 dark:bg-[#006837]/25 border border-[#006837]/25"
+                              : "hover:bg-slate-50 dark:hover:bg-slate-800/70 border border-transparent"
+                          }`}
+                        >
+                          <div
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                              pole.icon === "handshake"
+                                ? "bg-[#006837]/12 text-[#006837] dark:text-emerald-400"
+                                : pole.icon === "graduation"
+                                  ? "bg-[#2b99d6]/15 text-[#2b99d6]"
+                                  : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                            }`}
+                          >
+                            {pole.icon === "handshake" && <Handshake className="w-4.5 h-4.5" />}
+                            {pole.icon === "graduation" && <GraduationCap className="w-4.5 h-4.5" />}
+                            {pole.icon === "sprout" && <Sprout className="w-4.5 h-4.5" />}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[13.5px] font-bold text-slate-900 dark:text-white group-hover:text-[#006837] dark:group-hover:text-emerald-300">
+                                {pole.label}
+                              </span>
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                                {pole.badge}
+                              </span>
+                            </div>
+                            <p className="text-[11.5px] leading-snug text-slate-500 dark:text-slate-400 mt-0.5">
+                              {pole.desc}
+                            </p>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </nav>
 
           <div className="flex items-center gap-4 text-[12.5px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
@@ -211,6 +345,50 @@ export default function PublicNavbar() {
                 </Link>
               );
             })}
+
+            {/* Accordéon mobile : Synergies & Pôles */}
+            <div className="rounded-xl border border-[#006837]/20 dark:border-emerald-500/20 bg-[#006837]/5 dark:bg-emerald-500/5 overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setMobilePolesOpen((o) => !o)}
+                className="w-full flex items-center justify-between px-4 py-2.5 text-sm font-bold text-[#006837] dark:text-emerald-300"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Sparkles className="w-4 h-4" />
+                  Synergies &amp; Pôles
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${mobilePolesOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+              {mobilePolesOpen && (
+                <div className="px-2 pb-2 space-y-1">
+                  {POLE_ITEMS.map((pole) => {
+                    const active = pathname === pole.href || pathname.startsWith(`${pole.href}/`);
+                    return (
+                      <Link
+                        key={pole.href}
+                        href={pole.href}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setMobilePolesOpen(false);
+                        }}
+                        className={`block px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                          active
+                            ? "keep-white-text bg-[#006837] text-white"
+                            : "text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800"
+                        }`}
+                      >
+                        <div>{pole.label}</div>
+                        <div className={`text-[11px] font-normal mt-0.5 ${active ? "text-white/85" : "text-slate-500 dark:text-slate-400"}`}>
+                          {pole.desc}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
             {/* Raccourcis Espace membre & Super admin en mobile */}
             <div className="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5 pb-2">
               <div className="grid grid-cols-2 gap-2 px-1">
