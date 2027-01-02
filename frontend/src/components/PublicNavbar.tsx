@@ -247,9 +247,9 @@ export default function PublicNavbar() {
               {polesOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2.5 w-[390px] rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-slate-700/80 shadow-xl p-2.5 z-50"
+                  className="absolute right-0 mt-2 w-[620px] max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-[#0b192c] border border-slate-200/90 dark:border-slate-700/80 shadow-xl p-2.5 z-50"
                 >
-                  <div className="px-3 py-2 mb-1 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <div className="px-2.5 py-1.5 mb-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#006837] dark:text-emerald-400">
                       Dynamiques Stratégiques 2027-2031
                     </span>
@@ -257,23 +257,26 @@ export default function PublicNavbar() {
                       5 pôles actifs
                     </span>
                   </div>
-                  <div className="space-y-1">
-                    {POLE_ITEMS.map((pole) => {
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {POLE_ITEMS.map((pole, idx) => {
                       const active = pathname === pole.href || pathname.startsWith(`${pole.href}/`);
+                      const isLastOdd = POLE_ITEMS.length % 2 === 1 && idx === POLE_ITEMS.length - 1;
                       return (
                         <Link
                           key={pole.href}
                           href={pole.href}
                           role="menuitem"
                           onClick={() => setPolesOpen(false)}
-                          className={`group flex items-start gap-3 p-3 rounded-xl transition-all ${
+                          className={`group flex items-start gap-2.5 p-2.5 rounded-xl transition-all ${
+                            isLastOdd ? "col-span-2" : ""
+                          } ${
                             active
                               ? "bg-[#006837]/10 dark:bg-[#006837]/25 border border-[#006837]/25"
                               : "hover:bg-slate-50 dark:hover:bg-slate-800/70 border border-transparent"
                           }`}
                         >
                           <div
-                            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                               pole.icon === "handshake"
                                 ? "bg-[#006837]/12 text-[#006837] dark:text-emerald-400"
                                 : pole.icon === "graduation"
@@ -285,22 +288,22 @@ export default function PublicNavbar() {
                                       : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
                             }`}
                           >
-                            {pole.icon === "handshake" && <Handshake className="w-4.5 h-4.5" />}
-                            {pole.icon === "graduation" && <GraduationCap className="w-4.5 h-4.5" />}
-                            {pole.icon === "sprout" && <Sprout className="w-4.5 h-4.5" />}
-                            {pole.icon === "scale" && <Scale className="w-4.5 h-4.5" />}
-                            {pole.icon === "forum" && <MessageSquare className="w-4.5 h-4.5" />}
+                            {pole.icon === "handshake" && <Handshake className="w-4 h-4" />}
+                            {pole.icon === "graduation" && <GraduationCap className="w-4 h-4" />}
+                            {pole.icon === "sprout" && <Sprout className="w-4 h-4" />}
+                            {pole.icon === "scale" && <Scale className="w-4 h-4" />}
+                            {pole.icon === "forum" && <MessageSquare className="w-4 h-4" />}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-[13.5px] font-bold text-slate-900 dark:text-white group-hover:text-[#006837] dark:group-hover:text-emerald-300">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="text-[12.5px] font-bold text-slate-900 dark:text-white group-hover:text-[#006837] dark:group-hover:text-emerald-300 leading-tight">
                                 {pole.label}
                               </span>
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                              <span className="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
                                 {pole.badge}
                               </span>
                             </div>
-                            <p className="text-[11.5px] leading-snug text-slate-500 dark:text-slate-400 mt-0.5">
+                            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
                               {pole.desc}
                             </p>
                           </div>
