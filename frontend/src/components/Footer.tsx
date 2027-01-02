@@ -53,6 +53,7 @@ export default function Footer() {
               <li><Link href="/employabilite-jeunes" className="hover:text-[#006837] font-semibold transition-colors">Employabilité des jeunes</Link></li>
               <li><Link href="/economie-sociale-solidaire" className="hover:text-[#006837] font-semibold transition-colors">Économie sociale &amp; solidaire (ESS)</Link></li>
               <li><Link href="/cadre-juridique-protection-sociale" className="hover:text-[#006837] font-semibold transition-colors">Cadre juridique de la protection sociale</Link></li>
+              <li><Link href="/forum" className="hover:text-[#006837] font-semibold transition-colors">Forum de la protection sociale</Link></li>
               <li><Link href="/recherche" className="hover:text-[#006837] transition-colors">Recherche</Link></li>
               <li><Link href="/accessibilite" className="hover:text-[#006837] font-semibold transition-colors">Accessibilité &amp; inclusion</Link></li>
             </ul>

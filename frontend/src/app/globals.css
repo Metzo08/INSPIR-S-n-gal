@@ -16,6 +16,9 @@
   --card: #ffffff;
   --card-border: #e2e8f0;
   --muted: #64748b;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
 }
 
 @theme inline {
