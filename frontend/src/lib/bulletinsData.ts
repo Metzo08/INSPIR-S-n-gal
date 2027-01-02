@@ -822,7 +822,7 @@ export const CVC_REGIONS: CVCRegion[] = [
       "Collecte périodique de données communautaires sur les programmes de protection sociale",
       "Diffusion d'observations et recommandations aux autorités locales et OSC",
     ],
-    image: r2MediaUrl("/bulletins/b3/p9_33.jpg"),
+    image: r2MediaUrl("/bulletins/b3/p3_14.jpg"),
     lat: 15.6144,
     lng: -16.2286,
   },
