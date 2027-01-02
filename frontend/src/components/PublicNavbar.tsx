@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Handshake, GraduationCap, Sprout } from "lucide-react";
+import { ChevronDown, Handshake, GraduationCap, Sprout, Scale } from "lucide-react";
 import { getToken, getStoredUser, clearSession, AuthUser } from "@/lib/api";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -44,6 +44,13 @@ const POLE_ITEMS = [
     desc: "Mutuelles, coopératives, GIE, formalisation de l'informel & diagnostic ESS",
     badge: "ESS",
     icon: "sprout" as const,
+  },
+  {
+    href: "/cadre-juridique-protection-sociale",
+    label: "Cadre juridique de la protection sociale",
+    desc: "Constitution, lois nationales, CSS, IPRES, SEN-CSU, règlement UEMOA et normes OIT",
+    badge: "Juridique",
+    icon: "scale" as const,
   },
 ];
 
@@ -240,7 +247,7 @@ export default function PublicNavbar() {
                       Dynamiques Stratégiques 2027-2031
                     </span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#2b99d6]/12 text-[#2b99d6]">
-                      3 pôles actifs
+                      4 pôles actifs
                     </span>
                   </div>
                   <div className="space-y-1">
@@ -264,12 +271,15 @@ export default function PublicNavbar() {
                                 ? "bg-[#006837]/12 text-[#006837] dark:text-emerald-400"
                                 : pole.icon === "graduation"
                                   ? "bg-[#2b99d6]/15 text-[#2b99d6]"
-                                  : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                                  : pole.icon === "scale"
+                                    ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
+                                    : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
                             }`}
                           >
                             {pole.icon === "handshake" && <Handshake className="w-4.5 h-4.5" />}
                             {pole.icon === "graduation" && <GraduationCap className="w-4.5 h-4.5" />}
                             {pole.icon === "sprout" && <Sprout className="w-4.5 h-4.5" />}
+                            {pole.icon === "scale" && <Scale className="w-4.5 h-4.5" />}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-2">
